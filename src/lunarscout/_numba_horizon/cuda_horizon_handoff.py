@@ -10,7 +10,7 @@ import numpy as np
 from ..errors import HorizonGenerationError
 from .cuda_backend import (
     CudaSession, _build_kernels, _CANDIDATE_FAILURE_BASE, _CANDIDATE_FAILURE_STRIDE,
-    _CANDIDATE_FAILURE_UNIT, _HANDOFF_ENTRY, _HANDOFF_FITTED, _HANDOFF_PREFIX, _HANDOFF_TAIL,
+    _CANDIDATE_FAILURE_UNIT, _HANDOFF_ENTRY, _HANDOFF_FITTED, _HANDOFF_PREFIX, _HANDOFF_RECOVERY, _HANDOFF_TAIL,
 )
 from .geometry import build_dem_segment_contexts, local_projection, observer_frames, projection_coefficients
 
@@ -114,6 +114,7 @@ _GUARD_STAGES = {
     _HANDOFF_FITTED: "fitted_march",
     _HANDOFF_PREFIX: "direct_prefix",
     _HANDOFF_TAIL: "exit_bridge",
+    _HANDOFF_RECOVERY: "culled_interval_recovery",
 }
 
 

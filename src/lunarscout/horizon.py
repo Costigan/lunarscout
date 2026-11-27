@@ -191,7 +191,7 @@ def _run_horizon_pipeline(
         HorizonBuffers,
         SegmentTensor,
     )
-    from ._numba_horizon.cuda_backend import CudaSession
+    from ._numba_horizon.cuda_horizon_prefix import PrefixReplacementCudaSession
     from ._numba_horizon.file_format import AZIMUTH_COUNT, HorizonTileStore, PATCH_SIZE
     from ._numba_horizon.generator import generate_patch_horizons
     from ._numba_horizon.geometry import (
@@ -208,12 +208,8 @@ def _run_horizon_pipeline(
     primary = dems[0]
     if _benchmark_session_factory is not None:
         session = _benchmark_session_factory(device_id=0, production_concurrency=2)
-    elif len(dems) > 1:
-        from ._numba_horizon.cuda_horizon_handoff import HandoffCudaSession
-
-        session = HandoffCudaSession(dems, device_id=0, production_concurrency=2)
     else:
-        session = CudaSession(device_id=0, production_concurrency=2)
+        session = PrefixReplacementCudaSession(dems, device_id=0, production_concurrency=2)
     # Building each max pyramid on the GPU takes about 0.3 s for a 30,400 px
     # DEM, mostly the host-to-device copy, so no on-disk cache is kept.
     pyramids = tuple(session.build_max_pyramid(dem) for dem in dems)

@@ -1,0 +1,4767 @@
+{
+  "before": {
+    "stage": "before supplemental prefix measure",
+    "device": {
+      "index": "0",
+      "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "utilization.gpu": "8",
+      "power.draw": "24.45",
+      "pstate": "P4"
+    },
+    "compute_pids": [],
+    "graphics_pids": [
+      "5013"
+    ]
+  },
+  "smoke": {
+    "rays": 32,
+    "boundary_metres": 21.144550323486328,
+    "existing_maxima_preserved": 31
+  },
+  "trials": [
+    {
+      "round": 1,
+      "name": "baseline",
+      "tiles": 5,
+      "warmed_seconds_per_tile": 5.509350579994498,
+      "total_seconds_per_tile": 9.136077051598113,
+      "hashes": {
+        "horizon_07168_00000_000.cbin": "b66b1623c49b048bbaf2cf76eaa85ed8a48a7f599dfac066d20b79c93dc1177a",
+        "horizon_09984_30080_000.cbin": "2b9c8f6e8d8f4f870ea649945fffdd6da2a56f0d2add599b3bda3121cb891c01",
+        "horizon_30208_06400_000.cbin": "e23d82b610a6c249ed8f00d4f4741ab4c4e5d085e41024bddae6218ff4fe4821",
+        "horizon_07040_17024_000.cbin": "fd5e9b5d1cd663e2019a280ad5344ce1ff2b4aa756de0fe39dd7495d34557a0e",
+        "horizon_05888_24320_000.cbin": "7f0660c313c536290923ed01912eec3e4e7dde85c37d26c8258cd3eea79da959"
+      },
+      "before": {
+        "stage": "before supplemental prefix 1 baseline",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "10",
+          "power.draw": "33.09",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      },
+      "after": {
+        "stage": "after supplemental prefix 1 baseline",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "10",
+          "power.draw": "100.90",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "name": "supplement",
+      "tiles": 5,
+      "warmed_seconds_per_tile": 5.664442328596488,
+      "total_seconds_per_tile": 6.946236064203549,
+      "hashes": {
+        "horizon_07168_00000_000.cbin": "3a86810fe60e7657ffc38aac85830d44e6c1197be8969c354a4137a7646f737a",
+        "horizon_09984_30080_000.cbin": "2354c4d428178395244b276656d0a7e22ea947d9cc082ba997528355a62887dd",
+        "horizon_30208_06400_000.cbin": "060ef6b6f4a821f8f97b5802adee7e0b04e8a9925fd5c3428c5604a77dc2ff7d",
+        "horizon_07040_17024_000.cbin": "91d1127310f6dce49484c916886a94c2dcf3385669ea2347dc15721fef9b3d62",
+        "horizon_05888_24320_000.cbin": "68200b57f83907c2ff1a247f8d95be5b7ead97d8ea99371ee08cd6b30a56f4ad"
+      },
+      "before": {
+        "stage": "before supplemental prefix 1 supplement",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "10",
+          "power.draw": "86.79",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      },
+      "after": {
+        "stage": "after supplemental prefix 1 supplement",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "7",
+          "power.draw": "95.54",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "name": "supplement",
+      "tiles": 5,
+      "warmed_seconds_per_tile": 5.530796880600974,
+      "total_seconds_per_tile": 6.792546583199874,
+      "hashes": {
+        "horizon_07168_00000_000.cbin": "3a86810fe60e7657ffc38aac85830d44e6c1197be8969c354a4137a7646f737a",
+        "horizon_09984_30080_000.cbin": "2354c4d428178395244b276656d0a7e22ea947d9cc082ba997528355a62887dd",
+        "horizon_30208_06400_000.cbin": "060ef6b6f4a821f8f97b5802adee7e0b04e8a9925fd5c3428c5604a77dc2ff7d",
+        "horizon_07040_17024_000.cbin": "91d1127310f6dce49484c916886a94c2dcf3385669ea2347dc15721fef9b3d62",
+        "horizon_05888_24320_000.cbin": "68200b57f83907c2ff1a247f8d95be5b7ead97d8ea99371ee08cd6b30a56f4ad"
+      },
+      "before": {
+        "stage": "before supplemental prefix 2 supplement",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "7",
+          "power.draw": "89.91",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      },
+      "after": {
+        "stage": "after supplemental prefix 2 supplement",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "25",
+          "power.draw": "95.54",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "name": "baseline",
+      "tiles": 5,
+      "warmed_seconds_per_tile": 5.293607523600803,
+      "total_seconds_per_tile": 6.481415294000181,
+      "hashes": {
+        "horizon_07168_00000_000.cbin": "b66b1623c49b048bbaf2cf76eaa85ed8a48a7f599dfac066d20b79c93dc1177a",
+        "horizon_09984_30080_000.cbin": "2b9c8f6e8d8f4f870ea649945fffdd6da2a56f0d2add599b3bda3121cb891c01",
+        "horizon_30208_06400_000.cbin": "e23d82b610a6c249ed8f00d4f4741ab4c4e5d085e41024bddae6218ff4fe4821",
+        "horizon_07040_17024_000.cbin": "fd5e9b5d1cd663e2019a280ad5344ce1ff2b4aa756de0fe39dd7495d34557a0e",
+        "horizon_05888_24320_000.cbin": "7f0660c313c536290923ed01912eec3e4e7dde85c37d26c8258cd3eea79da959"
+      },
+      "before": {
+        "stage": "before supplemental prefix 2 baseline",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "25",
+          "power.draw": "85.57",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      },
+      "after": {
+        "stage": "after supplemental prefix 2 baseline",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "94",
+          "power.draw": "95.40",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "409514"
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "tile": {
+        "tile_x": 0,
+        "tile_y": 7168,
+        "site": 6,
+        "stratum": "outermost_posts",
+        "coordinates": [
+          7223,
+          0
+        ]
+      },
+      "horizon_changes": {
+        "supplement": {
+          "values": 23592960,
+          "mean_abs_deg": 0.0024341824397904727,
+          "max_abs_deg": 4.6250810623168945,
+          "max_location": [
+            33,
+            10,
+            971
+          ],
+          "value_at_max": 17.53746223449707,
+          "control_at_max": 12.912381172180176,
+          "above_0_05": 349511,
+          "above_0_5": 2125
+        }
+      },
+      "lighting_changes": [
+        {
+          "row": 7168,
+          "column": 0,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 346,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2127.0650018518354,
+                "production_sun_hours": 2127.0650018518354
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7168,
+          "column": 31,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 553,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 18759.54871799826,
+                "production_sun_hours": 18759.54871799826
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7168,
+          "column": 63,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 522,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 20701.599708042166,
+                "production_sun_hours": 20701.599708042166
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7168,
+          "column": 95,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 470,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 24181.922156547327,
+                "production_sun_hours": 24181.922156547327
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7168,
+          "column": 127,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 468,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26473.99663620304,
+                "production_sun_hours": 26473.99663620304
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7199,
+          "column": 0,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 344,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2626.401144711359,
+                "production_sun_hours": 2626.401144711359
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7199,
+          "column": 31,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 412,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 22105.6711603594,
+                "production_sun_hours": 22105.6711603594
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7199,
+          "column": 63,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 427,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 23100.205456271768,
+                "production_sun_hours": 23100.205456271768
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7199,
+          "column": 95,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 441,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 25710.17600552497,
+                "production_sun_hours": 25710.17600552497
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7199,
+          "column": 127,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 548,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 3,
+                "relative_fail_sensitive": 3,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.1851783141028136,
+                "absolute_sun_hours": 0.1851783141028136,
+                "reference_sun_hours": 25825.250871852622,
+                "production_sun_hours": 25825.06569353852
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7223,
+          "column": 0,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 468,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26816.849772613197,
+                "production_sun_hours": 26816.849772613197
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7231,
+          "column": 0,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 475,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26727.76910925696,
+                "production_sun_hours": 26727.76910925696
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7231,
+          "column": 31,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 471,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26656.827777440834,
+                "production_sun_hours": 26656.827777440834
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7231,
+          "column": 63,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 471,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26490.573731912475,
+                "production_sun_hours": 26490.573731912475
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7231,
+          "column": 95,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 462,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26563.052658360684,
+                "production_sun_hours": 26563.052658360684
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7231,
+          "column": 127,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 2525,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 257,
+                "relative_fail_sensitive": 257,
+                "false_lit": 0,
+                "false_dark": 5,
+                "signed_sun_hours": -36.319242927231244,
+                "absolute_sun_hours": 36.319242927231244,
+                "reference_sun_hours": 22571.083128955703,
+                "production_sun_hours": 22534.76388602847
+              },
+              "earth_los_changed": 4,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7263,
+          "column": 0,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 316,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2493.5455662986496,
+                "production_sun_hours": 2493.5455662986496
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7263,
+          "column": 31,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 460,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26395.66566623332,
+                "production_sun_hours": 26395.66566623332
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7263,
+          "column": 63,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 464,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26327.464064746615,
+                "production_sun_hours": 26327.464064746615
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7263,
+          "column": 95,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 546,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26019.619022290863,
+                "production_sun_hours": 26019.619022290863
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7263,
+          "column": 127,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 2539,
+                "material": 126,
+                "material_sensitive": 126,
+                "relative_fail": 482,
+                "relative_fail_sensitive": 482,
+                "false_lit": 0,
+                "false_dark": 17,
+                "signed_sun_hours": -69.95177715559839,
+                "absolute_sun_hours": 69.95177715559839,
+                "reference_sun_hours": 21783.751417756604,
+                "production_sun_hours": 21713.799640601006
+              },
+              "earth_los_changed": 9,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7295,
+          "column": 0,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 385,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 13079.808044027763,
+                "production_sun_hours": 13079.808044027763
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7295,
+          "column": 31,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 369,
+                "material": 42,
+                "material_sensitive": 42,
+                "relative_fail": 110,
+                "relative_fail_sensitive": 110,
+                "false_lit": 0,
+                "false_dark": 6,
+                "signed_sun_hours": -12.313999637379311,
+                "absolute_sun_hours": 12.313999637379311,
+                "reference_sun_hours": 12702.950890843844,
+                "production_sun_hours": 12690.636891206464
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7295,
+          "column": 63,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 434,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 1,
+                "relative_fail_sensitive": 1,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.24916851706802845,
+                "absolute_sun_hours": 0.24916851706802845,
+                "reference_sun_hours": 17464.436579480243,
+                "production_sun_hours": 17464.187410963175
+              },
+              "earth_los_changed": 3,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7295,
+          "column": 95,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1744,
+                "material": 445,
+                "material_sensitive": 445,
+                "relative_fail": 633,
+                "relative_fail_sensitive": 633,
+                "false_lit": 0,
+                "false_dark": 69,
+                "signed_sun_hours": -157.17377201336058,
+                "absolute_sun_hours": 157.17377201336058,
+                "reference_sun_hours": 20389.166648499515,
+                "production_sun_hours": 20231.992876486154
+              },
+              "earth_los_changed": 31,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7295,
+          "column": 127,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 531,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 25416.51177945864,
+                "production_sun_hours": 25416.51177945864
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      ],
+      "audited_reference_pixel": {
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.001308831441055212,
+            "max_abs_deg": 0.02045157692214028,
+            "max_location": [
+              460
+            ],
+            "value_at_max": 2.9587695598602295,
+            "control_at_max": 2.9792211367823698,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 469,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 49,
+              "relative_fail_sensitive": 49,
+              "false_lit": 1,
+              "false_dark": 0,
+              "signed_sun_hours": 2.48996360028832,
+              "absolute_sun_hours": 2.9161849812298897,
+              "reference_sun_hours": 26814.35980901291,
+              "production_sun_hours": 26816.849772613197
+            },
+            "earth_los_changed": 0,
+            "earth_steps": 35064
+          }
+        },
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.001308831441055212,
+            "max_abs_deg": 0.02045157692214028,
+            "max_location": [
+              460
+            ],
+            "value_at_max": 2.9587695598602295,
+            "control_at_max": 2.9792211367823698,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 469,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 49,
+              "relative_fail_sensitive": 49,
+              "false_lit": 1,
+              "false_dark": 0,
+              "signed_sun_hours": 2.48996360028832,
+              "absolute_sun_hours": 2.9161849812298897,
+              "reference_sun_hours": 26814.35980901291,
+              "production_sun_hours": 26816.849772613197
+            },
+            "earth_los_changed": 0,
+            "earth_steps": 35064
+          }
+        }
+      }
+    },
+    {
+      "tile": {
+        "tile_x": 30080,
+        "tile_y": 9984,
+        "site": 42,
+        "stratum": "upper_right_edge",
+        "coordinates": [
+          10091,
+          30143
+        ]
+      },
+      "horizon_changes": {
+        "supplement": {
+          "values": 23592960,
+          "mean_abs_deg": 0.0038743423739470966,
+          "max_abs_deg": 1.2466812133789062,
+          "max_location": [
+            21,
+            127,
+            1336
+          ],
+          "value_at_max": 18.721580505371094,
+          "control_at_max": 17.474899291992188,
+          "above_0_05": 661643,
+          "above_0_5": 1887
+        }
+      },
+      "lighting_changes": [
+        {
+          "row": 9984,
+          "column": 30080,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1285,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 18940.802138550047,
+                "production_sun_hours": 18940.802138550047
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 9984,
+          "column": 30111,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1675,
+                "material": 293,
+                "material_sensitive": 293,
+                "relative_fail": 378,
+                "relative_fail_sensitive": 378,
+                "false_lit": 0,
+                "false_dark": 44,
+                "signed_sun_hours": -97.5292116428027,
+                "absolute_sun_hours": 97.5292116428027,
+                "reference_sun_hours": 11599.229176973982,
+                "production_sun_hours": 11501.69996533118
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 9984,
+          "column": 30143,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1925,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 13712.023943104956,
+                "production_sun_hours": 13712.023943104956
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 9984,
+          "column": 30175,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 0,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 0.0,
+                "production_sun_hours": 0.0
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 9984,
+          "column": 30207,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1165,
+                "material": 69,
+                "material_sensitive": 69,
+                "relative_fail": 128,
+                "relative_fail_sensitive": 128,
+                "false_lit": 0,
+                "false_dark": 9,
+                "signed_sun_hours": -15.836953600941342,
+                "absolute_sun_hours": 15.836953600941342,
+                "reference_sun_hours": 16117.34020768015,
+                "production_sun_hours": 16101.503254079209
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10015,
+          "column": 30080,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 844,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 22178.78825901536,
+                "production_sun_hours": 22178.78825901536
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10015,
+          "column": 30111,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1481,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 14107.785005425372,
+                "production_sun_hours": 14107.785005425372
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10015,
+          "column": 30143,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1192,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 4,
+                "relative_fail_sensitive": 4,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.23955361358821392,
+                "absolute_sun_hours": 0.23955361358821392,
+                "reference_sun_hours": 22019.263849235635,
+                "production_sun_hours": 22019.024295622046
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10015,
+          "column": 30175,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1369,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 74,
+                "relative_fail_sensitive": 74,
+                "false_lit": 0,
+                "false_dark": 2,
+                "signed_sun_hours": -5.852185977972113,
+                "absolute_sun_hours": 5.852185977972113,
+                "reference_sun_hours": 23223.159814405655,
+                "production_sun_hours": 23217.307628427683
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10015,
+          "column": 30207,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 984,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 6408.271250967606,
+                "production_sun_hours": 6408.271250967606
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10047,
+          "column": 30080,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 528,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 26822.785633789434,
+                "production_sun_hours": 26822.785633789434
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10047,
+          "column": 30111,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 797,
+                "material": 39,
+                "material_sensitive": 39,
+                "relative_fail": 55,
+                "relative_fail_sensitive": 55,
+                "false_lit": 0,
+                "false_dark": 15,
+                "signed_sun_hours": -12.062941716052592,
+                "absolute_sun_hours": 12.062941716052592,
+                "reference_sun_hours": 26797.366680206847,
+                "production_sun_hours": 26785.303738490795
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10047,
+          "column": 30143,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 673,
+                "material": 28,
+                "material_sensitive": 28,
+                "relative_fail": 59,
+                "relative_fail_sensitive": 59,
+                "false_lit": 0,
+                "false_dark": 6,
+                "signed_sun_hours": -6.323523242383089,
+                "absolute_sun_hours": 6.323523242383089,
+                "reference_sun_hours": 29122.20322982858,
+                "production_sun_hours": 29115.879706586198
+              },
+              "earth_los_changed": 23,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10047,
+          "column": 30175,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1120,
+                "material": 85,
+                "material_sensitive": 85,
+                "relative_fail": 143,
+                "relative_fail_sensitive": 143,
+                "false_lit": 0,
+                "false_dark": 12,
+                "signed_sun_hours": -17.895036532419,
+                "absolute_sun_hours": 17.895036532419,
+                "reference_sun_hours": 27023.398470695574,
+                "production_sun_hours": 27005.503434163154
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10047,
+          "column": 30207,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1086,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 13,
+                "relative_fail_sensitive": 13,
+                "false_lit": 0,
+                "false_dark": 2,
+                "signed_sun_hours": -1.0055539456079714,
+                "absolute_sun_hours": 1.0055539456079714,
+                "reference_sun_hours": 25012.68042059026,
+                "production_sun_hours": 25011.67486664465
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10079,
+          "column": 30080,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 483,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 31897.292754956463,
+                "production_sun_hours": 31897.292754956463
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10079,
+          "column": 30111,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 500,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 12,
+                "relative_fail_sensitive": 12,
+                "false_lit": 0,
+                "false_dark": 1,
+                "signed_sun_hours": -0.856233328289818,
+                "absolute_sun_hours": 0.856233328289818,
+                "reference_sun_hours": 31158.23270102148,
+                "production_sun_hours": 31157.37646769319
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10079,
+          "column": 30143,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 804,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 32172.61280526314,
+                "production_sun_hours": 32172.61280526314
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10079,
+          "column": 30175,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 543,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 3,
+                "relative_fail_sensitive": 3,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.20708909397944808,
+                "absolute_sun_hours": 0.20708909397944808,
+                "reference_sun_hours": 22763.646682649756,
+                "production_sun_hours": 22763.439593555777
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10079,
+          "column": 30207,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 591,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 2,
+                "relative_fail_sensitive": 2,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.17683403193950653,
+                "absolute_sun_hours": 0.17683403193950653,
+                "reference_sun_hours": 25877.153147211386,
+                "production_sun_hours": 25876.976313179446
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10091,
+          "column": 30143,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 539,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 30145.48018736999,
+                "production_sun_hours": 30145.48018736999
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10111,
+          "column": 30080,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 512,
+                "material": 55,
+                "material_sensitive": 55,
+                "relative_fail": 85,
+                "relative_fail_sensitive": 85,
+                "false_lit": 0,
+                "false_dark": 15,
+                "signed_sun_hours": -15.481134628149448,
+                "absolute_sun_hours": 15.481134628149448,
+                "reference_sun_hours": 32458.36880361088,
+                "production_sun_hours": 32442.88766898273
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10111,
+          "column": 30111,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 545,
+                "material": 129,
+                "material_sensitive": 129,
+                "relative_fail": 154,
+                "relative_fail_sensitive": 154,
+                "false_lit": 0,
+                "false_dark": 17,
+                "signed_sun_hours": -34.696650926809525,
+                "absolute_sun_hours": 34.696650926809525,
+                "reference_sun_hours": 31755.470237315196,
+                "production_sun_hours": 31720.773586388386
+              },
+              "earth_los_changed": 81,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10111,
+          "column": 30143,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 764,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.11744525283575058,
+                "absolute_sun_hours": 0.11744525283575058,
+                "reference_sun_hours": 32612.63561939815,
+                "production_sun_hours": 32612.518174145313
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10111,
+          "column": 30175,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 949,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 24657.09886793007,
+                "production_sun_hours": 24657.09886793007
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 10111,
+          "column": 30207,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 758,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 29761.252326523536,
+                "production_sun_hours": 29761.252326523536
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      ],
+      "audited_reference_pixel": {
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.014575613641654142,
+            "max_abs_deg": 0.2240884106173251,
+            "max_location": [
+              1439
+            ],
+            "value_at_max": 3.8285470008850098,
+            "control_at_max": 4.052635411502335,
+            "above_0_05": 126,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 554,
+              "material": 45,
+              "material_sensitive": 45,
+              "relative_fail": 146,
+              "relative_fail_sensitive": 146,
+              "false_lit": 4,
+              "false_dark": 0,
+              "signed_sun_hours": 17.103906881529838,
+              "absolute_sun_hours": 17.23376574413851,
+              "reference_sun_hours": 30128.37628048846,
+              "production_sun_hours": 30145.48018736999
+            },
+            "earth_los_changed": 10,
+            "earth_steps": 35064
+          }
+        },
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.014727373545443208,
+            "max_abs_deg": 0.2240884106173251,
+            "max_location": [
+              1439
+            ],
+            "value_at_max": 3.8285470008850098,
+            "control_at_max": 4.052635411502335,
+            "above_0_05": 126,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 554,
+              "material": 45,
+              "material_sensitive": 45,
+              "relative_fail": 146,
+              "relative_fail_sensitive": 146,
+              "false_lit": 4,
+              "false_dark": 0,
+              "signed_sun_hours": 17.103906881529838,
+              "absolute_sun_hours": 17.23376574413851,
+              "reference_sun_hours": 30128.37628048846,
+              "production_sun_hours": 30145.48018736999
+            },
+            "earth_los_changed": 10,
+            "earth_steps": 35064
+          }
+        }
+      }
+    },
+    {
+      "tile": {
+        "tile_x": 6400,
+        "tile_y": 30208,
+        "site": 70,
+        "stratum": "other_edges",
+        "coordinates": [
+          30287,
+          6521
+        ]
+      },
+      "horizon_changes": {
+        "supplement": {
+          "values": 23592960,
+          "mean_abs_deg": 0.006346518457222158,
+          "max_abs_deg": 26.627399444580078,
+          "max_location": [
+            127,
+            54,
+            962
+          ],
+          "value_at_max": 30.964078903198242,
+          "control_at_max": 4.3366804122924805,
+          "above_0_05": 647052,
+          "above_0_5": 31596
+        }
+      },
+      "lighting_changes": [
+        {
+          "row": 30208,
+          "column": 6400,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 314,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 22670.164168977528,
+                "production_sun_hours": 22670.164168977528
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30208,
+          "column": 6431,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 702,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 15,
+                "relative_fail_sensitive": 15,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.9443560696672648,
+                "absolute_sun_hours": 0.9443560696672648,
+                "reference_sun_hours": 18705.587191247032,
+                "production_sun_hours": 18704.642835177365
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30208,
+          "column": 6463,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 413,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 17658.564381426317,
+                "production_sun_hours": 17658.564381426317
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30208,
+          "column": 6495,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 534,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 16692.87059489703,
+                "production_sun_hours": 16692.87059489703
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30208,
+          "column": 6527,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 528,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 15616.680452504326,
+                "production_sun_hours": 15616.680452504326
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30239,
+          "column": 6400,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 300,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 23250.389733354375,
+                "production_sun_hours": 23250.389733354375
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30239,
+          "column": 6431,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 408,
+                "material": 7,
+                "material_sensitive": 7,
+                "relative_fail": 14,
+                "relative_fail_sensitive": 14,
+                "false_lit": 0,
+                "false_dark": 1,
+                "signed_sun_hours": -1.581765650829766,
+                "absolute_sun_hours": 1.581765650829766,
+                "reference_sun_hours": 19505.857412284255,
+                "production_sun_hours": 19504.275646633425
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30239,
+          "column": 6463,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 480,
+                "material": 59,
+                "material_sensitive": 59,
+                "relative_fail": 72,
+                "relative_fail_sensitive": 72,
+                "false_lit": 0,
+                "false_dark": 12,
+                "signed_sun_hours": -23.645962737500668,
+                "absolute_sun_hours": 23.645962737500668,
+                "reference_sun_hours": 16894.92089321444,
+                "production_sun_hours": 16871.27493047694
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30239,
+          "column": 6495,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 545,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 16822.933149832883,
+                "production_sun_hours": 16822.933149832883
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30239,
+          "column": 6527,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 556,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 29,
+                "relative_fail_sensitive": 29,
+                "false_lit": 0,
+                "false_dark": 1,
+                "signed_sun_hours": -2.311012305872282,
+                "absolute_sun_hours": 2.311012305872282,
+                "reference_sun_hours": 15066.08148960257,
+                "production_sun_hours": 15063.770477296697
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30271,
+          "column": 6400,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 360,
+                "material": 57,
+                "material_sensitive": 57,
+                "relative_fail": 98,
+                "relative_fail_sensitive": 98,
+                "false_lit": 0,
+                "false_dark": 7,
+                "signed_sun_hours": -16.27136425045319,
+                "absolute_sun_hours": 16.27136425045319,
+                "reference_sun_hours": 23779.308645186946,
+                "production_sun_hours": 23763.037280936493
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30271,
+          "column": 6431,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 321,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 12,
+                "relative_fail_sensitive": 12,
+                "false_lit": 0,
+                "false_dark": 1,
+                "signed_sun_hours": -1.0824314402416348,
+                "absolute_sun_hours": 1.0824314402416348,
+                "reference_sun_hours": 21617.14208879572,
+                "production_sun_hours": 21616.05965735548
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30271,
+          "column": 6463,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 413,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 20848.092345737205,
+                "production_sun_hours": 20848.092345737205
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30271,
+          "column": 6495,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 406,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 76,
+                "relative_fail_sensitive": 76,
+                "false_lit": 0,
+                "false_dark": 3,
+                "signed_sun_hours": -5.822795349988155,
+                "absolute_sun_hours": 5.822795349988155,
+                "reference_sun_hours": 18480.308887410094,
+                "production_sun_hours": 18474.486092060106
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30271,
+          "column": 6527,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 507,
+                "material": 2,
+                "material_sensitive": 2,
+                "relative_fail": 54,
+                "relative_fail_sensitive": 54,
+                "false_lit": 0,
+                "false_dark": 3,
+                "signed_sun_hours": -3.784747142693959,
+                "absolute_sun_hours": 3.784747142693959,
+                "reference_sun_hours": 18249.690710836847,
+                "production_sun_hours": 18245.905963694153
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30287,
+          "column": 6521,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 569,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 41,
+                "relative_fail_sensitive": 41,
+                "false_lit": 0,
+                "false_dark": 2,
+                "signed_sun_hours": -2.8829576506841477,
+                "absolute_sun_hours": 2.8829576506841477,
+                "reference_sun_hours": 24734.33489930989,
+                "production_sun_hours": 24731.45194165921
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30303,
+          "column": 6400,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 251,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 25765.654097891675,
+                "production_sun_hours": 25765.654097891675
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30303,
+          "column": 6431,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 324,
+                "material": 46,
+                "material_sensitive": 46,
+                "relative_fail": 70,
+                "relative_fail_sensitive": 70,
+                "false_lit": 0,
+                "false_dark": 11,
+                "signed_sun_hours": -13.491614698490594,
+                "absolute_sun_hours": 13.491614698490594,
+                "reference_sun_hours": 22213.491758290562,
+                "production_sun_hours": 22200.00014359207
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30303,
+          "column": 6463,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 343,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 23472.59414130819,
+                "production_sun_hours": 23472.59414130819
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30303,
+          "column": 6495,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 390,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 28974.588242801954,
+                "production_sun_hours": 28974.588242801954
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30303,
+          "column": 6527,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 401,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.0002889647148549557,
+                "absolute_sun_hours": 0.0002889647148549557,
+                "reference_sun_hours": 28747.282098558215,
+                "production_sun_hours": 28747.2818095935
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30335,
+          "column": 6400,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 361,
+                "material": 18,
+                "material_sensitive": 18,
+                "relative_fail": 24,
+                "relative_fail_sensitive": 24,
+                "false_lit": 0,
+                "false_dark": 9,
+                "signed_sun_hours": -4.973178718937561,
+                "absolute_sun_hours": 4.973178718937561,
+                "reference_sun_hours": 24498.09478934144,
+                "production_sun_hours": 24493.121610622504
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30335,
+          "column": 6431,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 235,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 25018.05228545837,
+                "production_sun_hours": 25018.05228545837
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30335,
+          "column": 6463,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 313,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -0.005594752728939056,
+                "absolute_sun_hours": 0.005594752728939056,
+                "reference_sun_hours": 25181.247728343515,
+                "production_sun_hours": 25181.242133590786
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30335,
+          "column": 6495,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 525,
+                "material": 269,
+                "material_sensitive": 269,
+                "relative_fail": 285,
+                "relative_fail_sensitive": 285,
+                "false_lit": 0,
+                "false_dark": 170,
+                "signed_sun_hours": -286.19766561314464,
+                "absolute_sun_hours": 286.19766561314464,
+                "reference_sun_hours": 27493.449487114674,
+                "production_sun_hours": 27207.25182150153
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 30335,
+          "column": 6527,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 730,
+                "material": 226,
+                "material_sensitive": 226,
+                "relative_fail": 243,
+                "relative_fail_sensitive": 243,
+                "false_lit": 0,
+                "false_dark": 111,
+                "signed_sun_hours": -250.85617900639772,
+                "absolute_sun_hours": 250.85617900639772,
+                "reference_sun_hours": 30615.406508297398,
+                "production_sun_hours": 30364.550329291
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      ],
+      "audited_reference_pixel": {
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.016445437759175965,
+            "max_abs_deg": 0.1472362318493987,
+            "max_location": [
+              1221
+            ],
+            "value_at_max": 7.895138263702393,
+            "control_at_max": 7.747902031852994,
+            "above_0_05": 207,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 594,
+              "material": 156,
+              "material_sensitive": 156,
+              "relative_fail": 207,
+              "relative_fail_sensitive": 207,
+              "false_lit": 3,
+              "false_dark": 27,
+              "signed_sun_hours": -53.45630675499069,
+              "absolute_sun_hours": 53.99496980485765,
+              "reference_sun_hours": 24784.908248414198,
+              "production_sun_hours": 24731.45194165921
+            },
+            "earth_los_changed": 0,
+            "earth_steps": 35064
+          }
+        },
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.021646538346974185,
+            "max_abs_deg": 0.14740268038445503,
+            "max_location": [
+              1420
+            ],
+            "value_at_max": 5.162205696105957,
+            "control_at_max": 5.309608376490412,
+            "above_0_05": 275,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 596,
+              "material": 156,
+              "material_sensitive": 156,
+              "relative_fail": 231,
+              "relative_fail_sensitive": 231,
+              "false_lit": 5,
+              "false_dark": 27,
+              "signed_sun_hours": -50.573349104306544,
+              "absolute_sun_hours": 55.312081993048196,
+              "reference_sun_hours": 24784.908248414198,
+              "production_sun_hours": 24734.33489930989
+            },
+            "earth_los_changed": 0,
+            "earth_steps": 35064
+          }
+        }
+      }
+    },
+    {
+      "tile": {
+        "tile_x": 17024,
+        "tile_y": 7040,
+        "site": 90,
+        "stratum": "rugged_interior",
+        "coordinates": [
+          7051,
+          17121
+        ]
+      },
+      "horizon_changes": {
+        "supplement": {
+          "values": 23592960,
+          "mean_abs_deg": 0.01153800491342412,
+          "max_abs_deg": 3.0289621353149414,
+          "max_location": [
+            60,
+            5,
+            847
+          ],
+          "value_at_max": 10.191656112670898,
+          "control_at_max": 7.162693977355957,
+          "above_0_05": 1243431,
+          "above_0_5": 51563
+        }
+      },
+      "lighting_changes": [
+        {
+          "row": 7040,
+          "column": 17024,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 705,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 7019.568156676418,
+                "production_sun_hours": 7019.568156676418
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7040,
+          "column": 17055,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 742,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 8205.900726763946,
+                "production_sun_hours": 8205.900726763946
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7040,
+          "column": 17087,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 880,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 9706.007436249754,
+                "production_sun_hours": 9706.007436249754
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7040,
+          "column": 17119,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1064,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 11733.553144367037,
+                "production_sun_hours": 11733.553144367037
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7040,
+          "column": 17151,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1045,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 13295.475625892199,
+                "production_sun_hours": 13295.475625892199
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7051,
+          "column": 17121,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1080,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 11836.896501835723,
+                "production_sun_hours": 11836.896501835723
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7071,
+          "column": 17024,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 738,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 7292.767552838777,
+                "production_sun_hours": 7292.767552838777
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7071,
+          "column": 17055,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 779,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 8351.793685386263,
+                "production_sun_hours": 8351.793685386263
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7071,
+          "column": 17087,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 950,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 10006.423330459213,
+                "production_sun_hours": 10006.423330459213
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7071,
+          "column": 17119,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1072,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 11783.554857037438,
+                "production_sun_hours": 11783.554857037438
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7071,
+          "column": 17151,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1058,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 13414.63218066856,
+                "production_sun_hours": 13414.63218066856
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7103,
+          "column": 17024,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 748,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 8080.313881125905,
+                "production_sun_hours": 8080.313881125905
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7103,
+          "column": 17055,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 949,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 9239.544796696555,
+                "production_sun_hours": 9239.544796696555
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7103,
+          "column": 17087,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 985,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 10799.742812167678,
+                "production_sun_hours": 10799.742812167678
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7103,
+          "column": 17119,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1101,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 12074.299939128148,
+                "production_sun_hours": 12074.299939128148
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7103,
+          "column": 17151,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 997,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 22,
+                "relative_fail_sensitive": 22,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -1.18796163238585,
+                "absolute_sun_hours": 1.18796163238585,
+                "reference_sun_hours": 11804.912425803894,
+                "production_sun_hours": 11803.724464171508
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7135,
+          "column": 17024,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1026,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 9599.246392117173,
+                "production_sun_hours": 9599.246392117173
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7135,
+          "column": 17055,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 997,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 10618.726598478679,
+                "production_sun_hours": 10618.726598478679
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7135,
+          "column": 17087,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1087,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 11635.570428937666,
+                "production_sun_hours": 11635.570428937666
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7135,
+          "column": 17119,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1157,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 10099.096097377515,
+                "production_sun_hours": 10099.096097377515
+              },
+              "earth_los_changed": 87,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7135,
+          "column": 17151,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 979,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 8397.608941355531,
+                "production_sun_hours": 8397.608941355531
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7167,
+          "column": 17024,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1050,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 10258.302290770216,
+                "production_sun_hours": 10258.302290770216
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7167,
+          "column": 17055,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1031,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 11196.869476175896,
+                "production_sun_hours": 11196.869476175896
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7167,
+          "column": 17087,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 923,
+                "material": 103,
+                "material_sensitive": 103,
+                "relative_fail": 135,
+                "relative_fail_sensitive": 135,
+                "false_lit": 0,
+                "false_dark": 30,
+                "signed_sun_hours": -42.76831185568881,
+                "absolute_sun_hours": 42.76831185568881,
+                "reference_sun_hours": 7814.204484727525,
+                "production_sun_hours": 7771.436172871836
+              },
+              "earth_los_changed": 38,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7167,
+          "column": 17119,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 798,
+                "material": 162,
+                "material_sensitive": 162,
+                "relative_fail": 175,
+                "relative_fail_sensitive": 175,
+                "false_lit": 0,
+                "false_dark": 17,
+                "signed_sun_hours": -49.462883765794686,
+                "absolute_sun_hours": 49.462883765794686,
+                "reference_sun_hours": 3807.123751596606,
+                "production_sun_hours": 3757.660867830811
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 7167,
+          "column": 17151,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1110,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 12812.20119453549,
+                "production_sun_hours": 12812.20119453549
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      ],
+      "audited_reference_pixel": {
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.016779224223436768,
+            "max_abs_deg": 0.25232758737285366,
+            "max_location": [
+              133
+            ],
+            "value_at_max": 20.958585739135742,
+            "control_at_max": 21.210913326508596,
+            "above_0_05": 164,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 1081,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 29,
+              "relative_fail_sensitive": 29,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.9553384952321267,
+              "absolute_sun_hours": 1.4453948941752515,
+              "reference_sun_hours": 11835.94116334049,
+              "production_sun_hours": 11836.896501835723
+            },
+            "earth_los_changed": 3,
+            "earth_steps": 35064
+          }
+        },
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.02193400654680193,
+            "max_abs_deg": 0.25232758737285366,
+            "max_location": [
+              133
+            ],
+            "value_at_max": 20.958585739135742,
+            "control_at_max": 21.210913326508596,
+            "above_0_05": 246,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 1081,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 29,
+              "relative_fail_sensitive": 29,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.9553384952321267,
+              "absolute_sun_hours": 1.4453948941752515,
+              "reference_sun_hours": 11835.94116334049,
+              "production_sun_hours": 11836.896501835723
+            },
+            "earth_los_changed": 3,
+            "earth_steps": 35064
+          }
+        }
+      }
+    },
+    {
+      "tile": {
+        "tile_x": 24320,
+        "tile_y": 5888,
+        "site": 165,
+        "stratum": "other_interior",
+        "coordinates": [
+          6010,
+          24348
+        ]
+      },
+      "horizon_changes": {
+        "supplement": {
+          "values": 23592960,
+          "mean_abs_deg": 0.0010450260189827532,
+          "max_abs_deg": 1.7334518432617188,
+          "max_location": [
+            99,
+            70,
+            720
+          ],
+          "value_at_max": 11.081271171569824,
+          "control_at_max": 9.347819328308105,
+          "above_0_05": 172738,
+          "above_0_5": 969
+        }
+      },
+      "lighting_changes": [
+        {
+          "row": 5888,
+          "column": 24320,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1081,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 3568.020753166871,
+                "production_sun_hours": 3568.020753166871
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5888,
+          "column": 24351,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 998,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2997.111673686366,
+                "production_sun_hours": 2997.111673686366
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5888,
+          "column": 24383,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 743,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2212.625102209102,
+                "production_sun_hours": 2212.625102209102
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5888,
+          "column": 24415,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 636,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 1736.8414349453888,
+                "production_sun_hours": 1736.8414349453888
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5888,
+          "column": 24447,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 630,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 1539.1790314086684,
+                "production_sun_hours": 1539.1790314086684
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5919,
+          "column": 24320,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1132,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 4222.635930052424,
+                "production_sun_hours": 4222.635930052424
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5919,
+          "column": 24351,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1084,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 3633.8607970754674,
+                "production_sun_hours": 3633.8607970754674
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5919,
+          "column": 24383,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 992,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2884.880265840824,
+                "production_sun_hours": 2884.880265840824
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5919,
+          "column": 24415,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 716,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2296.937137101216,
+                "production_sun_hours": 2296.937137101216
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5919,
+          "column": 24447,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 600,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 1898.0005642174801,
+                "production_sun_hours": 1898.0005642174801
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5951,
+          "column": 24320,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1187,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 4770.526284407883,
+                "production_sun_hours": 4770.526284407883
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5951,
+          "column": 24351,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1130,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 4324.150868693292,
+                "production_sun_hours": 4324.150868693292
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5951,
+          "column": 24383,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1110,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 3737.5393652940984,
+                "production_sun_hours": 3737.5393652940984
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5951,
+          "column": 24415,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1056,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2964.5869515711966,
+                "production_sun_hours": 2964.5869515711966
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5951,
+          "column": 24447,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 649,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 2289.71996049022,
+                "production_sun_hours": 2289.71996049022
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5983,
+          "column": 24320,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1188,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 5344.284740689414,
+                "production_sun_hours": 5344.284740689414
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5983,
+          "column": 24351,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1198,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 4964.707998133443,
+                "production_sun_hours": 4964.707998133443
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5983,
+          "column": 24383,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 912,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 3931.8851913192193,
+                "production_sun_hours": 3931.8851913192193
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5983,
+          "column": 24415,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1141,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 12,
+                "relative_fail_sensitive": 12,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": -1.1148826917633414,
+                "absolute_sun_hours": 1.1148826917633414,
+                "reference_sun_hours": 4011.0325372125517,
+                "production_sun_hours": 4009.9176545207883
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 5983,
+          "column": 24447,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1180,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 3635.9853865263103,
+                "production_sun_hours": 3635.9853865263103
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 6010,
+          "column": 24348,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1230,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 5537.463805446336,
+                "production_sun_hours": 5537.463805446336
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 6015,
+          "column": 24320,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1221,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 5915.946339477865,
+                "production_sun_hours": 5915.946339477865
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 6015,
+          "column": 24351,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1218,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 5556.849652297546,
+                "production_sun_hours": 5556.849652297546
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 6015,
+          "column": 24383,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1218,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 5053.0724031793,
+                "production_sun_hours": 5053.0724031793
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 6015,
+          "column": 24415,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1178,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 4801.454866154323,
+                "production_sun_hours": 4801.454866154323
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        },
+        {
+          "row": 6015,
+          "column": 24447,
+          "changes": {
+            "supplement": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 1165,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 43,
+                "relative_fail_sensitive": 43,
+                "false_lit": 0,
+                "false_dark": 1,
+                "signed_sun_hours": -2.80094020703109,
+                "absolute_sun_hours": 2.80094020703109,
+                "reference_sun_hours": 4590.648404153799,
+                "production_sun_hours": 4587.847463946768
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      ],
+      "audited_reference_pixel": {
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0006584223180810968,
+            "max_abs_deg": 0.00874103800071957,
+            "max_location": [
+              504
+            ],
+            "value_at_max": 3.469954490661621,
+            "control_at_max": 3.4786955286623407,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 1230,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 34,
+              "relative_fail_sensitive": 34,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.7225615222232591,
+              "absolute_sun_hours": 1.3961313292638806,
+              "reference_sun_hours": 5536.7412439241125,
+              "production_sun_hours": 5537.463805446336
+            },
+            "earth_los_changed": 0,
+            "earth_steps": 35064
+          }
+        },
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0006584223180810968,
+            "max_abs_deg": 0.00874103800071957,
+            "max_location": [
+              504
+            ],
+            "value_at_max": 3.469954490661621,
+            "control_at_max": 3.4786955286623407,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "lighting": {
+            "sun": {
+              "steps": 35064,
+              "sensitive": 1230,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 34,
+              "relative_fail_sensitive": 34,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.7225615222232591,
+              "absolute_sun_hours": 1.3961313292638806,
+              "reference_sun_hours": 5536.7412439241125,
+              "production_sun_hours": 5537.463805446336
+            },
+            "earth_los_changed": 0,
+            "earth_steps": 35064
+          }
+        }
+      }
+    }
+  ],
+  "regression": {
+    "row": 5888,
+    "column": 24371,
+    "azimuth_bin": 27,
+    "reference_deg": 11.787130412530447,
+    "baseline": 11.516160011291504,
+    "supplement": 11.516160011291504
+  },
+  "decreasing_horizon_bins": 0,
+  "after": {
+    "stage": "after supplemental prefix measure",
+    "device": {
+      "index": "0",
+      "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "utilization.gpu": "0",
+      "power.draw": "17.78",
+      "pstate": "P5"
+    },
+    "compute_pids": [
+      "409514"
+    ]
+  },
+  "cpu_holdout": {
+    "pixels": [
+      {
+        "row": 0,
+        "column": 27784,
+        "stratum": "outermost_posts",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.008406523293175561,
+            "max_abs_deg": 0.07817459361257617,
+            "max_location": [
+              1375
+            ],
+            "value_at_max": 2.459791898727417,
+            "control_at_max": 2.537966492339993,
+            "above_0_05": 43,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 542,
+            "material": 63,
+            "material_sensitive": 63,
+            "relative_fail": 108,
+            "relative_fail_sensitive": 108,
+            "false_lit": 12,
+            "false_dark": 0,
+            "signed_sun_hours": 15.49430606054375,
+            "absolute_sun_hours": 15.983539469598327,
+            "reference_sun_hours": 24566.94345723043,
+            "production_sun_hours": 24582.437763290975
+          },
+          "earth_los_changed": 5
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.008406523293175561,
+            "max_abs_deg": 0.07817459361257617,
+            "max_location": [
+              1375
+            ],
+            "value_at_max": 2.459791898727417,
+            "control_at_max": 2.537966492339993,
+            "above_0_05": 43,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 542,
+            "material": 63,
+            "material_sensitive": 63,
+            "relative_fail": 108,
+            "relative_fail_sensitive": 108,
+            "false_lit": 12,
+            "false_dark": 0,
+            "signed_sun_hours": 15.49430606054375,
+            "absolute_sun_hours": 15.983539469598327,
+            "reference_sun_hours": 24566.94345723043,
+            "production_sun_hours": 24582.437763290975
+          },
+          "earth_los_changed": 5
+        }
+      },
+      {
+        "row": 14284,
+        "column": 0,
+        "stratum": "outermost_posts",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0008772731693072427,
+            "max_abs_deg": 0.04982400374365947,
+            "max_location": [
+              593
+            ],
+            "value_at_max": 1.2192144393920898,
+            "control_at_max": 1.2690384431357493,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 1
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0008772714685852746,
+            "max_abs_deg": 0.04982400374365947,
+            "max_location": [
+              593
+            ],
+            "value_at_max": 1.2192144393920898,
+            "control_at_max": 1.2690384431357493,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 1
+        }
+      },
+      {
+        "row": 20639,
+        "column": 0,
+        "stratum": "outermost_posts",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.02033103658824008,
+            "max_abs_deg": 0.260274108019098,
+            "max_location": [
+              969
+            ],
+            "value_at_max": 2.600177049636841,
+            "control_at_max": 2.339902941617743,
+            "above_0_05": 193,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.011549416790034213,
+            "max_abs_deg": 0.260274108019098,
+            "max_location": [
+              969
+            ],
+            "value_at_max": 2.600177049636841,
+            "control_at_max": 2.339902941617743,
+            "above_0_05": 111,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 238,
+        "column": 26781,
+        "stratum": "upper_right_edge",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.023534227109054943,
+            "max_abs_deg": 0.1364724549214369,
+            "max_location": [
+              889
+            ],
+            "value_at_max": 7.470931053161621,
+            "control_at_max": 7.334458598240184,
+            "above_0_05": 287,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 403,
+            "material": 78,
+            "material_sensitive": 78,
+            "relative_fail": 156,
+            "relative_fail_sensitive": 156,
+            "false_lit": 15,
+            "false_dark": 0,
+            "signed_sun_hours": 18.759932986460626,
+            "absolute_sun_hours": 20.142392196692526,
+            "reference_sun_hours": 30463.613992524915,
+            "production_sun_hours": 30482.373925511376
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.015776046186355502,
+            "max_abs_deg": 0.1364724549214369,
+            "max_location": [
+              889
+            ],
+            "value_at_max": 7.470931053161621,
+            "control_at_max": 7.334458598240184,
+            "above_0_05": 186,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 403,
+            "material": 78,
+            "material_sensitive": 78,
+            "relative_fail": 156,
+            "relative_fail_sensitive": 156,
+            "false_lit": 15,
+            "false_dark": 0,
+            "signed_sun_hours": 18.759932986460626,
+            "absolute_sun_hours": 20.142392196692526,
+            "reference_sun_hours": 30463.613992524915,
+            "production_sun_hours": 30482.373925511376
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 15567,
+        "column": 30110,
+        "stratum": "upper_right_edge",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0122495300014091,
+            "max_abs_deg": 0.10411957989344311,
+            "max_location": [
+              342
+            ],
+            "value_at_max": -1.658681035041809,
+            "control_at_max": -1.7628006149352522,
+            "above_0_05": 149,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 562,
+            "material": 100,
+            "material_sensitive": 100,
+            "relative_fail": 193,
+            "relative_fail_sensitive": 193,
+            "false_lit": 7,
+            "false_dark": 10,
+            "signed_sun_hours": -4.477972404449247,
+            "absolute_sun_hours": 26.022474617348053,
+            "reference_sun_hours": 28164.007194909384,
+            "production_sun_hours": 28159.529222504934
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0068645741630103865,
+            "max_abs_deg": 0.10411957989344311,
+            "max_location": [
+              342
+            ],
+            "value_at_max": -1.658681035041809,
+            "control_at_max": -1.7628006149352522,
+            "above_0_05": 75,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 555,
+            "material": 70,
+            "material_sensitive": 70,
+            "relative_fail": 134,
+            "relative_fail_sensitive": 134,
+            "false_lit": 0,
+            "false_dark": 10,
+            "signed_sun_hours": -16.74522199097555,
+            "absolute_sun_hours": 19.53453544306103,
+            "reference_sun_hours": 28164.007194909384,
+            "production_sun_hours": 28147.261972918408
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 209,
+        "column": 28354,
+        "stratum": "upper_right_edge",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0011903085673318121,
+            "max_abs_deg": 0.04007140171981005,
+            "max_location": [
+              773
+            ],
+            "value_at_max": 3.5706655979156494,
+            "control_at_max": 3.6107369996354595,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 456,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 15,
+            "relative_fail_sensitive": 15,
+            "false_lit": 1,
+            "false_dark": 1,
+            "signed_sun_hours": 0.7440765422070399,
+            "absolute_sun_hours": 0.8556064773001708,
+            "reference_sun_hours": 28866.272364333883,
+            "production_sun_hours": 28867.01644087609
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0011903085673318121,
+            "max_abs_deg": 0.04007140171981005,
+            "max_location": [
+              773
+            ],
+            "value_at_max": 3.5706655979156494,
+            "control_at_max": 3.6107369996354595,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 456,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 15,
+            "relative_fail_sensitive": 15,
+            "false_lit": 1,
+            "false_dark": 1,
+            "signed_sun_hours": 0.7440765422070399,
+            "absolute_sun_hours": 0.8556064773001708,
+            "reference_sun_hours": 28866.272364333883,
+            "production_sun_hours": 28867.01644087609
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 16805,
+        "column": 111,
+        "stratum": "other_edges",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.010921622002756187,
+            "max_abs_deg": 0.14435692837846936,
+            "max_location": [
+              1179
+            ],
+            "value_at_max": 8.33307933807373,
+            "control_at_max": 8.188722409695261,
+            "above_0_05": 97,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 747,
+            "material": 134,
+            "material_sensitive": 134,
+            "relative_fail": 231,
+            "relative_fail_sensitive": 231,
+            "false_lit": 1,
+            "false_dark": 14,
+            "signed_sun_hours": -33.021964599291096,
+            "absolute_sun_hours": 40.98590725057875,
+            "reference_sun_hours": 23206.114393603202,
+            "production_sun_hours": 23173.09242900391
+          },
+          "earth_los_changed": 2
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.008237586704345313,
+            "max_abs_deg": 0.14435692837846936,
+            "max_location": [
+              1179
+            ],
+            "value_at_max": 8.33307933807373,
+            "control_at_max": 8.188722409695261,
+            "above_0_05": 78,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 746,
+            "material": 139,
+            "material_sensitive": 139,
+            "relative_fail": 200,
+            "relative_fail_sensitive": 200,
+            "false_lit": 0,
+            "false_dark": 15,
+            "signed_sun_hours": -36.49982991095749,
+            "absolute_sun_hours": 39.624875435983995,
+            "reference_sun_hours": 23206.114393603202,
+            "production_sun_hours": 23169.614563692245
+          },
+          "earth_los_changed": 2
+        }
+      },
+      {
+        "row": 30288,
+        "column": 29795,
+        "stratum": "other_edges",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.010414480063648762,
+            "max_abs_deg": 0.15910083934536196,
+            "max_location": [
+              78
+            ],
+            "value_at_max": -0.16022217273712158,
+            "control_at_max": -0.001121333391759638,
+            "above_0_05": 45,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 396,
+            "material": 42,
+            "material_sensitive": 42,
+            "relative_fail": 101,
+            "relative_fail_sensitive": 101,
+            "false_lit": 0,
+            "false_dark": 5,
+            "signed_sun_hours": -8.818547668136489,
+            "absolute_sun_hours": 11.070864602949769,
+            "reference_sun_hours": 32415.22194330432,
+            "production_sun_hours": 32406.403395636185
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.008328352023994852,
+            "max_abs_deg": 0.15910083934536196,
+            "max_location": [
+              78
+            ],
+            "value_at_max": -0.16022217273712158,
+            "control_at_max": -0.001121333391759638,
+            "above_0_05": 45,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 396,
+            "material": 42,
+            "material_sensitive": 42,
+            "relative_fail": 99,
+            "relative_fail_sensitive": 99,
+            "false_lit": 0,
+            "false_dark": 6,
+            "signed_sun_hours": -9.354199168359628,
+            "absolute_sun_hours": 11.10105313771055,
+            "reference_sun_hours": 32415.22194330432,
+            "production_sun_hours": 32405.86774413596
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 8648,
+        "column": 92,
+        "stratum": "other_edges",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0020351849643693064,
+            "max_abs_deg": 0.035610773273866414,
+            "max_location": [
+              1185
+            ],
+            "value_at_max": 16.70583152770996,
+            "control_at_max": 16.741442300983827,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0020351849643693064,
+            "max_abs_deg": 0.035610773273866414,
+            "max_location": [
+              1185
+            ],
+            "value_at_max": 16.70583152770996,
+            "control_at_max": 16.741442300983827,
+            "above_0_05": 0,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 10971,
+        "column": 27857,
+        "stratum": "rugged_interior",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.003064602896161549,
+            "max_abs_deg": 0.1432445171688066,
+            "max_location": [
+              1422
+            ],
+            "value_at_max": 28.984954833984375,
+            "control_at_max": 29.12819935115318,
+            "above_0_05": 10,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.003064602896161549,
+            "max_abs_deg": 0.1432445171688066,
+            "max_location": [
+              1422
+            ],
+            "value_at_max": 28.984954833984375,
+            "control_at_max": 29.12819935115318,
+            "above_0_05": 10,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 13192,
+        "column": 14611,
+        "stratum": "rugged_interior",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.06928008132832793,
+            "max_abs_deg": 0.6116584803627045,
+            "max_location": [
+              268
+            ],
+            "value_at_max": 10.829493522644043,
+            "control_at_max": 11.441152003006748,
+            "above_0_05": 517,
+            "above_0_5": 5
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.03726493121724036,
+            "max_abs_deg": 0.5052750260268439,
+            "max_location": [
+              273
+            ],
+            "value_at_max": 10.829493522644043,
+            "control_at_max": 10.324218496617199,
+            "above_0_05": 280,
+            "above_0_5": 1
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 0,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 0,
+            "relative_fail_sensitive": 0,
+            "false_lit": 0,
+            "false_dark": 0,
+            "signed_sun_hours": 0.0,
+            "absolute_sun_hours": 0.0,
+            "reference_sun_hours": 0.0,
+            "production_sun_hours": 0.0
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 2773,
+        "column": 1358,
+        "stratum": "rugged_interior",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.00632536126544606,
+            "max_abs_deg": 0.08020523065234997,
+            "max_location": [
+              1061
+            ],
+            "value_at_max": 16.052736282348633,
+            "control_at_max": 16.132941513000983,
+            "above_0_05": 8,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 447,
+            "material": 1,
+            "material_sensitive": 1,
+            "relative_fail": 82,
+            "relative_fail_sensitive": 82,
+            "false_lit": 0,
+            "false_dark": 3,
+            "signed_sun_hours": -5.176874111042707,
+            "absolute_sun_hours": 6.042780569070601,
+            "reference_sun_hours": 7356.520378104789,
+            "production_sun_hours": 7351.343503993747
+          },
+          "earth_los_changed": 3
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.00565888739399277,
+            "max_abs_deg": 0.08020523065234997,
+            "max_location": [
+              1061
+            ],
+            "value_at_max": 16.052736282348633,
+            "control_at_max": 16.132941513000983,
+            "above_0_05": 8,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 447,
+            "material": 1,
+            "material_sensitive": 1,
+            "relative_fail": 83,
+            "relative_fail_sensitive": 83,
+            "false_lit": 0,
+            "false_dark": 3,
+            "signed_sun_hours": -5.6289788980502635,
+            "absolute_sun_hours": 6.411365636537084,
+            "reference_sun_hours": 7356.520378104789,
+            "production_sun_hours": 7350.891399206739
+          },
+          "earth_los_changed": 3
+        }
+      },
+      {
+        "row": 10973,
+        "column": 526,
+        "stratum": "other_interior",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.0036827099736633268,
+            "max_abs_deg": 0.06482450125835104,
+            "max_location": [
+              582
+            ],
+            "value_at_max": 7.6540422439575195,
+            "control_at_max": 7.718866745215871,
+            "above_0_05": 13,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 652,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 34,
+            "relative_fail_sensitive": 34,
+            "false_lit": 1,
+            "false_dark": 1,
+            "signed_sun_hours": 2.2111817289187456,
+            "absolute_sun_hours": 2.342316964211932,
+            "reference_sun_hours": 23857.074721119272,
+            "production_sun_hours": 23859.28590284819
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.00366003284093358,
+            "max_abs_deg": 0.06482450125835104,
+            "max_location": [
+              582
+            ],
+            "value_at_max": 7.6540422439575195,
+            "control_at_max": 7.718866745215871,
+            "above_0_05": 13,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 652,
+            "material": 0,
+            "material_sensitive": 0,
+            "relative_fail": 34,
+            "relative_fail_sensitive": 34,
+            "false_lit": 1,
+            "false_dark": 1,
+            "signed_sun_hours": 2.2111817289187456,
+            "absolute_sun_hours": 2.342316964211932,
+            "reference_sun_hours": 23857.074721119272,
+            "production_sun_hours": 23859.28590284819
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 14789,
+        "column": 15219,
+        "stratum": "other_interior",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.011881149996283582,
+            "max_abs_deg": 0.22705070575377473,
+            "max_location": [
+              141
+            ],
+            "value_at_max": 2.758873224258423,
+            "control_at_max": 2.9859239300121976,
+            "above_0_05": 127,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 1971,
+            "material": 73,
+            "material_sensitive": 73,
+            "relative_fail": 149,
+            "relative_fail_sensitive": 149,
+            "false_lit": 8,
+            "false_dark": 0,
+            "signed_sun_hours": 18.665156511622627,
+            "absolute_sun_hours": 19.53612640998108,
+            "reference_sun_hours": 12707.549565786438,
+            "production_sun_hours": 12726.21472229806
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.011881149996283582,
+            "max_abs_deg": 0.22705070575377473,
+            "max_location": [
+              141
+            ],
+            "value_at_max": 2.758873224258423,
+            "control_at_max": 2.9859239300121976,
+            "above_0_05": 127,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 1971,
+            "material": 73,
+            "material_sensitive": 73,
+            "relative_fail": 149,
+            "relative_fail_sensitive": 149,
+            "false_lit": 8,
+            "false_dark": 0,
+            "signed_sun_hours": 18.665156511622627,
+            "absolute_sun_hours": 19.53612640998108,
+            "reference_sun_hours": 12707.549565786438,
+            "production_sun_hours": 12726.21472229806
+          },
+          "earth_los_changed": 0
+        }
+      },
+      {
+        "row": 3277,
+        "column": 26357,
+        "stratum": "other_interior",
+        "baseline": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.010858369420908152,
+            "max_abs_deg": 0.3571443179079221,
+            "max_location": [
+              354
+            ],
+            "value_at_max": 13.621936798095703,
+            "control_at_max": 13.979081116003625,
+            "above_0_05": 93,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 467,
+            "material": 112,
+            "material_sensitive": 112,
+            "relative_fail": 154,
+            "relative_fail_sensitive": 154,
+            "false_lit": 1,
+            "false_dark": 20,
+            "signed_sun_hours": -27.764416272286326,
+            "absolute_sun_hours": 31.304165365174413,
+            "reference_sun_hours": 29644.077995688072,
+            "production_sun_hours": 29616.313579415786
+          },
+          "earth_los_changed": 0
+        },
+        "supplement": {
+          "horizon": {
+            "values": 1440,
+            "mean_abs_deg": 0.010661976256984984,
+            "max_abs_deg": 0.3571443179079221,
+            "max_location": [
+              354
+            ],
+            "value_at_max": 13.621936798095703,
+            "control_at_max": 13.979081116003625,
+            "above_0_05": 93,
+            "above_0_5": 0
+          },
+          "sun": {
+            "steps": 35064,
+            "sensitive": 466,
+            "material": 113,
+            "material_sensitive": 113,
+            "relative_fail": 138,
+            "relative_fail_sensitive": 138,
+            "false_lit": 0,
+            "false_dark": 20,
+            "signed_sun_hours": -29.145600665011443,
+            "absolute_sun_hours": 30.15182829357218,
+            "reference_sun_hours": 29644.077995688072,
+            "production_sun_hours": 29614.93239502306
+          },
+          "earth_los_changed": 0
+        }
+      }
+    ],
+    "timestamps": 35064
+  }
+}

@@ -57,10 +57,13 @@ _CANDIDATE_FAILURE_STRIDE = 16
 _DIRECT_START, _DIRECT_RANGE, _DIRECT_RESOLUTION, _DIRECT_BUDGET = range(1, 5)
 _FITTED_RANGE, _FITTED_RESOLUTION, _FITTED_STALL, _FITTED_BUDGET = range(5, 9)
 _HANDOFF_PREFIX, _HANDOFF_ENTRY, _HANDOFF_TAIL, _HANDOFF_FITTED = range(9, 13)
+_HANDOFF_RECOVERY = 13
+_REPLACEMENT_RECOVERY_LIMIT = 4096
 
 
 def _build_kernels(cuda, *, candidate=False, traversal_only=False,
-                   regular_grid=False, trace_traversal=False, handoff=False, handoff_prefix=False):
+                   regular_grid=False, trace_traversal=False, handoff=False, handoff_prefix=False,
+                   replace_prefix=False, prefix_recovery=False):
     from numba import float32, int32
     from numba.cuda import libdevice
 
@@ -702,6 +705,20 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
 
         handoff_position, exit_distance, direct_sample = build_handoff_geometry(cuda)
 
+    @cuda.jit(device=True, inline=True)
+    def fitted_chord(s, x, y, start_x, start_y, resolution, s_start_chord, c1, c2, c3):
+        if s < float32(0.5):
+            return float32(s * float32(1000.0))
+        planar_x = (x - start_x) * resolution
+        planar_y = (y - start_y) * resolution
+        planar_m = math.sqrt(planar_x * planar_x + planar_y * planar_y)
+        planar_m2 = float32(planar_m * planar_m)
+        planar_m3 = float32(planar_m2 * planar_m)
+        chord = float32(c1 * planar_m)
+        chord = float32(chord + float32(c2 * planar_m2))
+        chord = float32(chord + float32(c3 * planar_m3))
+        return float32(s_start_chord * float32(1000.0) + chord)
+
     @cuda.jit(device=True)
     def hierarchy_maximum(
         start_x, start_y, a1, a2, a3, a4, b1, b2, b3, b4,
@@ -710,6 +727,7 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
         initial, sample_start, sample_end, grid_origin=float32(0),
         grid_spacing=float32(0), exclusive_stop=False, trace=None, trace_ray=-1,
         trace_window=True, fitted_reached=None, direct_geometry=None,
+        replacement=None, recover=False,
     ):
         if math.isnan(initial) or (candidate and initial >= float32(_CANDIDATE_FAILURE_BASE)):
             # An earlier DEM pass hit the step limit; keep the marker.
@@ -791,18 +809,11 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
                 last_inside = s
             if handoff and direct_geometry is not None:
                 true_m = s*float32(1000)*math.sqrt(float32(2)/(norm*(norm + float32(1))))
-            elif s < float32(0.5):
-                true_m = float32(s * float32(1000.0))
             else:
-                planar_x = (pixel_x - start_x) * map_resolution
-                planar_y = (pixel_y - start_y) * map_resolution
-                planar_m = math.sqrt(planar_x * planar_x + planar_y * planar_y)
-                planar_m2 = float32(planar_m * planar_m)
-                planar_m3 = float32(planar_m2 * planar_m)
-                chord = float32(chord_c1 * planar_m)
-                chord = float32(chord + float32(chord_c2 * planar_m2))
-                chord = float32(chord + float32(chord_c3 * planar_m3))
-                true_m = float32(s_start_chord * float32(1000.0) + chord)
+                true_m = fitted_chord(
+                    s, pixel_x, pixel_y, start_x, start_y, map_resolution,
+                    s_start_chord, chord_c1, chord_c2, chord_c3,
+                )
             footprint = float32(true_m * float32(0.004363323129985824))
             level = levels.shape[0] - 1
             while level > 0:
@@ -912,6 +923,42 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
                         distance_to_exit + float32(0.0001)
                         if distance_to_exit > float32(0.0) else fallback
                     )
+                    if prefix_recovery:
+                        lo = max(s, float32(.04))
+                        hi = min(stop, float32(s + distance_to_exit))
+                        if lo <= hi:
+                            if not recover:
+                                replacement[1] = max(replacement[1], possible)
+                            elif possible > replacement[0]:
+                                interval_step = float32(map_resolution * float32(.00025))
+                                steps = int(math.ceil((hi-lo)/interval_step))
+                                if steps + 1 > replacement[2]:
+                                    replacement[2] = float32(-1)
+                                    return float32(np.nan)
+                                replacement[2] -= float32(steps + 1)
+                                for i in range(steps + 1):
+                                    sample = min(hi, float32(lo + float32(i)*interval_step))
+                                    if direct_geometry is not None:
+                                        distance = sample*float32(1000)
+                                        x, y, n = handoff_position(
+                                            distance, r0, u0, u1, denom, v0, v1, v2, x0, y0,
+                                        )
+                                        extra = direct_sample(
+                                            level0, x, y, n, distance, ax, ay, observer_z, radius, r0,
+                                        )
+                                    else:
+                                        d = sample - s_start
+                                        x = evaluate(start_x, a1, a2, a3, a4, d)
+                                        y = evaluate(start_y, b1, b2, b3, b4, d)
+                                        height = bilinear(level0, x, y)
+                                        extra = float32(-np.inf)
+                                        if valid_elevation(height):
+                                            chord = fitted_chord(
+                                                sample, x, y, start_x, start_y, map_resolution,
+                                                s_start_chord, chord_c1, chord_c2, chord_c3,
+                                            )
+                                            extra = far_field_slope(chord, observer_z, radius, height)
+                                    replacement[0] = max(replacement[0], extra)
                     if regular_grid:
                         s = next_grid_sample(s, float32(s + distance_to_exit),
                                              grid_origin, grid_spacing)
@@ -935,6 +982,8 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
                             slope = far_field_slope(true_m, observer_z, radius, height)
                             if slope > current:
                                 current = slope
+                    if replace_prefix and (not prefix_recovery or not recover) and s >= float32(.04):
+                        replacement[0] = max(replacement[0], slope)
                     if regular_grid:
                         s = next_grid_sample(s, s, grid_origin, grid_spacing)
                         break
@@ -1018,7 +1067,7 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
     if handoff:
         @cuda.jit(device=True)
         def direct_bridge(terrain, mips, levels, start, stop, step, radius, observer_z,
-                          resolution, pass_index, geometry, best):
+                          resolution, pass_index, geometry, best, replacement, recover):
             if stop < start:
                 return best
             r0, u0, u1, denominator, v0, v1, v2, x0, y0, ax, ay = geometry
@@ -1033,17 +1082,22 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
                     zero, zero, zero, zero, zero, zero, zero, zero, zero, zero,
                     lo, hi, lo, float32(1), zero, zero, terrain, mips, levels,
                     observer_z, radius, resolution, pass_index, best, lo, hi,
-                    zero, zero, False, None, -1, True, reached, geometry,
+                    zero, zero, False, None, -1, True, reached, geometry, replacement, recover,
                 )
                 if math.isnan(best):
                     return best
                 x, y, norm = handoff_position(stop, r0, u0, u1, denominator, v0, v1, v2, x0, y0)
-                return max(best, direct_sample(terrain, x, y, norm, stop, ax, ay, observer_z, radius, r0))
+                measured = direct_sample(terrain, x, y, norm, stop, ax, ay, observer_z, radius, r0)
+                if replace_prefix and (not prefix_recovery or not recover) and stop >= float32(40):
+                    replacement[0] = max(replacement[0], measured)
+                return max(best, measured)
             for i in range(count + 1):
                 d = min(stop, start + float32(i)*step)
                 x, y, norm = handoff_position(d, r0, u0, u1, denominator, v0, v1, v2, x0, y0)
                 measured = direct_sample(terrain, x, y, norm, d, ax, ay, observer_z, radius, r0)
                 best = max(best, measured)
+                if replace_prefix and (not prefix_recovery or not recover) and d >= float32(40):
+                    replacement[0] = max(replacement[0], measured)
             return best
 
     @cuda.jit(device=True)
@@ -1183,6 +1237,7 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
         active_levels, active_map, active_projection, tile_column, tile_row,
         tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
         output, geometry, anchors, azimuths, handoffs, prefix_metres, range_limit,
+        corrected=None, rejected=None, recover=False,
     ):
         linear_index = cuda.grid(1)
         pixel_count = tile_width * tile_height
@@ -1194,6 +1249,10 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
         azimuth = linear_index // pixel_count
         row = pixel // tile_width
         column = pixel % tile_width
+        if prefix_recovery and recover and not rejected[pixel, azimuth] > corrected[pixel, azimuth]:
+            return
+        if replace_prefix and not prefix_recovery and pass_index == 0:
+            corrected[pixel, azimuth] = float32(-np.inf)
         # Production files are always 128x128, including partial DEM edge
         # patches. Keep the established square segment/interpolation layout but
         # leave padded observer threads at the initialized -infinity sentinel.
@@ -1308,6 +1367,15 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
             float32(active_column_resolution + active_row_resolution)
             * float32(0.5)
         )
+        replacement = None
+        if replace_prefix:
+            if prefix_recovery:
+                replacement = cuda.local.array(3, dtype=float32)
+                replacement[1] = rejected[pixel, azimuth]
+                replacement[2] = float32(_REPLACEMENT_RECOVERY_LIMIT)
+            else:
+                replacement = cuda.local.array(1, dtype=float32)
+            replacement[0] = corrected[pixel, azimuth]
         if handoff:
             initial = output[pixel, azimuth]
             if math.isnan(initial) or initial >= float32(_CANDIDATE_FAILURE_BASE):
@@ -1346,7 +1414,7 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
                 prefix_end = min(inner_end, prefix_metres)
                 current = direct_bridge(active_level0, active_mips, active_levels,
                                         start, prefix_end, map_resolution*float32(.025), radius,
-                                        observer_z, map_resolution, pass_index, direct, current)
+                                        observer_z, map_resolution, pass_index, direct, current, replacement, recover)
                 if math.isnan(current):
                     output[pixel, azimuth] = float32(marker + _HANDOFF_PREFIX * _CANDIDATE_FAILURE_UNIT)
                     return
@@ -1369,15 +1437,23 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
             if fit_start >= fit_stop:
                 current = direct_bridge(active_level0, active_mips, active_levels,
                                         prefix_end, inner_end, bridge_step, radius, observer_z,
-                                        map_resolution, pass_index, direct, current)
+                                        map_resolution, pass_index, direct, current, replacement, recover)
+                if replace_prefix:
+                    corrected[pixel, azimuth] = replacement[0]
+                    if prefix_recovery:
+                        rejected[pixel, azimuth] = replacement[1]
+                        if replacement[2] < 0:
+                            corrected[pixel, azimuth] = float32(marker + _HANDOFF_RECOVERY * _CANDIDATE_FAILURE_UNIT)
                 output[pixel, azimuth] = (float32(marker + _HANDOFF_ENTRY * _CANDIDATE_FAILURE_UNIT)
                                           if math.isnan(current) else current)
                 return
             if fit_start > prefix_end:
                 current = direct_bridge(active_level0, active_mips, active_levels,
                                         prefix_end, fit_start, bridge_step, radius, observer_z,
-                                        map_resolution, pass_index, direct, current)
+                                        map_resolution, pass_index, direct, current, replacement, recover)
                 if math.isnan(current):
+                    if prefix_recovery and replacement[2] < 0:
+                        corrected[pixel, azimuth] = float32(marker + _HANDOFF_RECOVERY * _CANDIDATE_FAILURE_UNIT)
                     output[pixel, azimuth] = float32(marker + _HANDOFF_ENTRY * _CANDIDATE_FAILURE_UNIT)
                     return
             reached = cuda.local.array(1, dtype=float32)
@@ -1386,15 +1462,24 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
                     s_start, s_end, s_start_chord, chord_c1, chord_c2, chord_c3,
                     active_level0, active_mips, active_levels, observer_z, radius, map_resolution,
                     pass_index, current, fit_start*float32(.001), fit_stop*float32(.001),
-                    float32(0), float32(0), False, None, -1, True, reached,
+                    float32(0), float32(0), False, None, -1, True, reached, None,
+                    replacement, recover,
             )
             if math.isnan(current):
+                if prefix_recovery and replacement[2] < 0:
+                    corrected[pixel, azimuth] = float32(marker + _HANDOFF_RECOVERY * _CANDIDATE_FAILURE_UNIT)
                 output[pixel, azimuth] = float32(marker + _HANDOFF_FITTED * _CANDIDATE_FAILURE_UNIT)
                 return
             trail = max(fit_start, reached[0]*float32(1000)-map_resolution)
             current = direct_bridge(active_level0, active_mips, active_levels,
                                     trail, inner_end, bridge_step, radius, observer_z,
-                                    map_resolution, pass_index, direct, current)
+                                    map_resolution, pass_index, direct, current, replacement, recover)
+            if replace_prefix:
+                corrected[pixel, azimuth] = replacement[0]
+                if prefix_recovery:
+                    rejected[pixel, azimuth] = replacement[1]
+                    if replacement[2] < 0:
+                        corrected[pixel, azimuth] = float32(marker + _HANDOFF_RECOVERY * _CANDIDATE_FAILURE_UNIT)
             output[pixel, azimuth] = (float32(marker + _HANDOFF_TAIL * _CANDIDATE_FAILURE_UNIT)
                                       if math.isnan(current) else current)
             return
@@ -1404,9 +1489,43 @@ def _build_kernels(cuda, *, candidate=False, traversal_only=False,
             active_level0, active_mips, active_levels, observer_z,
             active_projection[0], map_resolution, pass_index,
             output[pixel, azimuth], s_start, s_end,
+            float32(0), float32(0), False, None, -1, True, None, None, replacement,
         )
+        if replace_prefix:
+            corrected[pixel, azimuth] = replacement[0]
 
-    if handoff:
+    if prefix_recovery:
+        @cuda.jit(max_registers=_PRODUCTION_MAX_REGISTERS)
+        def subpatch_hierarchy_kernel(
+            segments, primary_level0, primary_map, active_level0, active_mips,
+            active_levels, active_map, active_projection, tile_column, tile_row,
+            tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+            output, geometry, anchors, azimuths, handoffs, prefix_metres, range_limit,
+            corrected, rejected, recover,
+        ):
+            subpatch_hierarchy_impl(
+                segments, primary_level0, primary_map, active_level0, active_mips,
+                active_levels, active_map, active_projection, tile_column, tile_row,
+                tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+                output, geometry, anchors, azimuths, handoffs, prefix_metres, range_limit,
+                corrected, rejected, recover,
+            )
+    elif replace_prefix:
+        @cuda.jit(max_registers=_PRODUCTION_MAX_REGISTERS)
+        def subpatch_hierarchy_kernel(
+            segments, primary_level0, primary_map, active_level0, active_mips,
+            active_levels, active_map, active_projection, tile_column, tile_row,
+            tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+            output, geometry, anchors, azimuths, handoffs, range_limit, corrected,
+        ):
+            subpatch_hierarchy_impl(
+                segments, primary_level0, primary_map, active_level0, active_mips,
+                active_levels, active_map, active_projection, tile_column, tile_row,
+                tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+                output, geometry, anchors, azimuths, handoffs, float32(0), range_limit,
+                corrected,
+            )
+    elif handoff:
         @cuda.jit(max_registers=_PRODUCTION_MAX_REGISTERS)
         def subpatch_hierarchy_kernel(
             segments, primary_level0, primary_map, active_level0, active_mips,

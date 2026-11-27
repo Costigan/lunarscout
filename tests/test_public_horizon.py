@@ -110,13 +110,13 @@ def test_public_horizon_facade_reports_cuda_and_returns_directory(
 def test_public_horizon_routes_verbose_timings_to_stdout(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verbose: bool,
 ) -> None:
-    from lunarscout._numba_horizon import cuda_backend, pipeline
+    from lunarscout._numba_horizon import cuda_horizon_prefix, pipeline
 
     dem = _write_dem(tmp_path / "dem.tif")
     calls = []
     monkeypatch.setattr(
-        cuda_backend, "CudaSession",
-        lambda **_kwargs: SimpleNamespace(build_max_pyramid=lambda _dem: object()),
+        cuda_horizon_prefix, "PrefixReplacementCudaSession",
+        lambda *_args, **_kwargs: SimpleNamespace(build_max_pyramid=lambda _dem: object()),
     )
     # No pending patches avoids CUDA warmup while exercising the real public
     # facade and its production pipeline binding.
@@ -511,11 +511,11 @@ def test_public_horizon_is_exact_around_the_pole(tmp_path: Path) -> None:
 
 
 def _fake_gpu_failing_at(monkeypatch: pytest.MonkeyPatch, failing_tile_x: int, error):
-    from lunarscout._numba_horizon import cuda_backend, generator
+    from lunarscout._numba_horizon import cuda_horizon_prefix, generator
 
     monkeypatch.setattr(
-        cuda_backend, "CudaSession",
-        lambda **_kwargs: SimpleNamespace(build_max_pyramid=lambda _dem: object()),
+        cuda_horizon_prefix, "PrefixReplacementCudaSession",
+        lambda *_args, **_kwargs: SimpleNamespace(build_max_pyramid=lambda _dem: object()),
     )
 
     def fake_generate(_session, _segments, _pyramids, *, tile_column, tile_row, **_kwargs):

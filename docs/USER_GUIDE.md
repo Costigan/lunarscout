@@ -928,6 +928,27 @@ pixel-major layout with azimuth samples contiguous within each pixel:
 horizon[pixel_y, pixel_x, azimuth_index]
 ```
 
+The generator uses direct terrain samples in the first 40 metres of each
+ray and retains the fitted march's existing samples from 40 metres onward.
+For nested DEMs, the direct samples follow each ray's coverage boundaries.
+Use `overwrite=True` to regenerate existing tiles with this sampling.
+
+**Horizon and lighting accuracy.** At one reference pixel per tile on 15
+held-out tiles at 0 m observer height, mean absolute horizon error fell
+from 0.01300 to 0.00384 degrees against direct spherical ray tracing.
+Across 525,960 pixel-time observations per lighting measure, Sun-fraction
+errors above five percentage points fell from 603 to 216, and Earth
+line-of-sight errors fell from 11 to 9. See the
+[holdout accuracy report](horizon-prefix-replacement.md#15-tile-holdout).
+
+The production generator reproduced all 20 pilot and holdout tiles byte for
+byte against the tested replacement, including the horizon set by a crest
+508 m away. At 1.5 and 10 m observer heights, horizon and lighting accuracy
+matched the previous generator at the preselected audit pixels. On each of
+the seven raised-height tiles with changed horizons, the largest angular
+change moved closer to the direct reference. See the
+[production verification report](horizon-prefix-replacement.md#production-verification).
+
 **Directory layout and file naming.**  Horizon tiles are organised in
 row-major directories below the scenario ``horizons/`` root.  The directory
 hiearchy mirrors the DEM grid: a tile at pixel origin

@@ -191,7 +191,7 @@ def horizon_delta(profile, control):
                 above_0_5=int(np.count_nonzero(delta > .5)))
 
 
-def compare_outputs(directories, selected, primary, vectors, hours, audit_profiles, *, sampled=True):
+def compare_outputs(directories, selected, primary, vectors, hours, audit_profiles, *, sampled=True, observer_height_m=0):
     stores = {name: HorizonTileStore(path) for name, path in directories.items()}
     sun, earth = vectors
     session = LightmapCpuSession()
@@ -199,7 +199,7 @@ def compare_outputs(directories, selected, primary, vectors, hours, audit_profil
     for descriptor in selected:
         x, y = descriptor["tile_x"], descriptor["tile_y"]
         height, width = min(128, primary.height-y), min(128, primary.width-x)
-        arrays = {name: read_horizon_tile(store.find_existing_path(y, x, 0))[:height, :width]
+        arrays = {name: read_horizon_tile(store.find_existing_path(y, x, observer_height_m))[:height, :width]
                   for name, store in stores.items()}
         if not all(np.isfinite(a).all() for a in arrays.values()):
             raise ValueError(f"Nonfinite serialized horizons at ({x}, {y})")
@@ -296,7 +296,7 @@ def measure(cuda, output, *, production=False):
     evidence = output.with_suffix("")
     evidence.mkdir()
     buffer = None if production else buffer_probe(cuda, 128*128*1440)
-    factories = dict(baseline=CudaSession, handoff=None) if production else dict(
+    factories = dict(baseline=CudaSession, handoff=lambda **kw: HandoffCudaSession(dems, **kw)) if production else dict(
         baseline=TimedBaseline,
         handoff=lambda **kw: HandoffCudaSession(dems, record_measurements=True, **kw),
         handoff_40m=lambda **kw: HandoffCudaSession(dems, prefix_metres=40, record_measurements=True, **kw),

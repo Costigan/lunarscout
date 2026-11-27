@@ -32,6 +32,39 @@ assert result["crossings_metres"][0] < 40 < result["crossings_metres"][1]
     assert completed.returncode == 0, completed.stdout + completed.stderr
 
 
+def test_supplemental_prefix_preserves_fitted_maxima_and_crosses_dem():
+    scripts = Path(__file__).resolve().parents[1] / "scripts" / "numba_horizon"
+    program = """
+from numba import cuda
+from benchmark_supplemental_prefix import smoke
+
+result = smoke(cuda, simulator=True)
+assert result["existing_maxima_preserved"] == 31
+"""
+    env = dict(os.environ, NUMBA_ENABLE_CUDASIM="1", NUMBA_NUM_THREADS="2",
+               PYTHONPATH=os.pathsep.join((str(scripts), os.environ.get("PYTHONPATH", ""))))
+    completed = subprocess.run([sys.executable, "-c", program], env=env,
+                               capture_output=True, text=True, timeout=60)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+
+def test_prefix_replacement_can_recover_culled_terrain_without_changing_control():
+    scripts = Path(__file__).resolve().parents[1] / "scripts" / "numba_horizon"
+    program = """
+from numba import cuda
+from benchmark_prefix_replacement import smoke
+
+result = smoke(cuda)
+assert 0 < result["post_40_slope"] < result["recovered_slope"] < result["control_slope"]
+assert result["additional_samples"] > 0
+"""
+    env = dict(os.environ, NUMBA_ENABLE_CUDASIM="1", NUMBA_NUM_THREADS="2",
+               PYTHONPATH=os.pathsep.join((str(scripts), os.environ.get("PYTHONPATH", ""))))
+    completed = subprocess.run([sys.executable, "-c", program], env=env,
+                               capture_output=True, text=True, timeout=60)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+
 def test_antipodal_projection_marks_observer_outside():
     matrix = np.array([[1., 0, 0], [0, 1., 0], [0, 0, 1.], [0, 0, 0]])
     frames = np.array([[0., 0, -1, 1, 0, 0, 0, 1, 0]])

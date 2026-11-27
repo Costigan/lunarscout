@@ -1,0 +1,2229 @@
+{
+  "before": {
+    "stage": "before prefix replacement production",
+    "device": {
+      "index": "0",
+      "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "utilization.gpu": "0",
+      "power.draw": "24.30",
+      "pstate": "P0"
+    },
+    "compute_pids": []
+  },
+  "parity": {
+    "pilot": {
+      "tiles": 5,
+      "seconds_per_tile": 5.293357952596852,
+      "hashes": {
+        "horizon_07168_00000_000.cbin": "37104cc4333e13117bfff8271ecad301c9a308b85249d50235bb3c469312e8e5",
+        "horizon_09984_30080_000.cbin": "f6c22475b91075ed6b7204476256d4495f38531a17e6a967c53ddda5bdac46c1",
+        "horizon_07040_17024_000.cbin": "ca9d15eb809af4b773ae93c2b0a7f19e14f7d107418d12ad901a664ed0467854",
+        "horizon_30208_06400_000.cbin": "af264953e2c75acae88fe1b4cd732e28263dbefb02e45eb71b872ed6bf0c9fdf",
+        "horizon_05888_24320_000.cbin": "334ce8182b782842936bb34a45ebba414f1c7975f23160762bd81cd18fd786a1"
+      },
+      "before": {
+        "stage": "before prefix production validation pilot",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "0",
+          "power.draw": "38.27",
+          "pstate": "P5"
+        },
+        "compute_pids": []
+      },
+      "after": {
+        "stage": "after prefix production validation pilot",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "0",
+          "power.draw": "94.29",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "434827"
+        ]
+      }
+    },
+    "holdout": {
+      "tiles": 15,
+      "seconds_per_tile": 5.0690138428666005,
+      "hashes": {
+        "horizon_00000_27776_000.cbin": "7cdec9acf17d557df28aa4c76904e15963009822818b75791a0d64054713bf52",
+        "horizon_14208_00000_000.cbin": "b39fe409d90f78e48b7b9133c8b8b4e619b2933cbde9d06cd220143cff2fe4e5",
+        "horizon_20608_00000_000.cbin": "d0278e412b239bded0ee122ed1ab2d5df16db7cc903d03c910dc1f2ff92c020f",
+        "horizon_00128_26752_000.cbin": "0c9b6ed7218a5ab82ec6d21d36e0e63ef4b7abab8c3c96e5b4fafd8e2bc69221",
+        "horizon_15488_30080_000.cbin": "ad0739c21d179f8479079e87fddc3f58163c95348f332e613da07f95714725e6",
+        "horizon_00128_28288_000.cbin": "fcb20fa2158da908c52d42a9d8963a62863bb2465a124e2874aa68f878ddfcc2",
+        "horizon_16768_00000_000.cbin": "89b02944c56c8f33c50e5bb80120a5c347d4180aef1e86cf011a22788aa92416",
+        "horizon_30208_29696_000.cbin": "47476b5bb85457a6212efe5389a11fcedd88f7d014264a3c8736308b8cf3ed4d",
+        "horizon_08576_00000_000.cbin": "00cfb19f45f14bb10de362901f511fd0ce02d4adff93157fb8d0a4dc74c2fe4f",
+        "horizon_10880_27776_000.cbin": "57a6fb4fb6ad97cbc7da4550daeb5d160353421f15ab1bc0c8f77ab7205343b9",
+        "horizon_13184_14592_000.cbin": "a3c77acafde523a0889cbc0d0352422a2486bd3dd8fe8631c7a2ee0f8bf69913",
+        "horizon_02688_01280_000.cbin": "9132f1ac4f11b71cb8b5711f6e68400ecb606d342e5871bdc86ea8f88c7c05fd",
+        "horizon_10880_00512_000.cbin": "b073b2bb86205ae85b58d1603d361d443ecba6f832f6a989a3ca4de27c59f9f8",
+        "horizon_14720_15104_000.cbin": "4b006d4b19a1d3c3f54067ce750b9c6e0b5858e40db4a8756ef1351993115c17",
+        "horizon_03200_26240_000.cbin": "5d636f4a84fa0ab7e640a46bdfded2031526ef4fd171f5fc524b2d1de9c8b5e1"
+      },
+      "before": {
+        "stage": "before prefix production validation holdout",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "0",
+          "power.draw": "83.04",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "434827"
+        ]
+      },
+      "after": {
+        "stage": "after prefix production validation holdout",
+        "device": {
+          "index": "0",
+          "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "utilization.gpu": "3",
+          "power.draw": "67.12",
+          "pstate": "P0"
+        },
+        "compute_pids": [
+          "434827"
+        ]
+      }
+    }
+  },
+  "raised": {
+    "1.5": {
+      "baseline": {
+        "tiles": 5,
+        "seconds_per_tile": 4.981629957602126,
+        "hashes": {
+          "horizon_00000_27776_015.cbin": "122f793dcd722dcffd3af3271f01aed3297417d9d5eaf86359eb5b70062797f7",
+          "horizon_00128_26752_015.cbin": "e83c01be947bd3cf2ad34375beba6be88d23105014002629989a9966b0c5d575",
+          "horizon_16768_00000_015.cbin": "f5aa3c23319cee2a25b0ac80e0faaf8b8b22b8b2ce731aaf10e60b89c7a59e46",
+          "horizon_10880_27776_015.cbin": "95505fdf046d579f85e6ba89da7a0af40d6e7ee218cd2f4eaa53a7ce5edc5962",
+          "horizon_10880_00512_015.cbin": "2eec5ace2b19129cd56304a270ba1fd76cda8baefff5e28d5255062639cfd8a0"
+        },
+        "before": {
+          "stage": "before prefix production validation 1.5m-baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "3",
+            "power.draw": "38.54",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        },
+        "after": {
+          "stage": "after prefix production validation 1.5m-baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "3",
+            "power.draw": "105.03",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        }
+      },
+      "production": {
+        "tiles": 5,
+        "seconds_per_tile": 5.16663820539834,
+        "hashes": {
+          "horizon_00000_27776_015.cbin": "8b34b97bf63cd58a1e6386b98803e2b15a880a5c70ed8346956eed0d6e74600a",
+          "horizon_00128_26752_015.cbin": "28fc9e39cd3f4d59feeab9ffb5dd1d3aecf79394c99d634540902c3e63141da1",
+          "horizon_10880_27776_015.cbin": "c4ceb2fdb5c68632f5ad57d8e7183115fd14e09f29def2c8421464bfe1b27b9d",
+          "horizon_16768_00000_015.cbin": "680181c5efac5e38accec0f6b7607fcfa2119265ec4d69359ea4eaebcd9cc37d",
+          "horizon_10880_00512_015.cbin": "78f92d58655bab783ca1e7d732d678cc39c21513c1ee6ba96c8fcd83e14bb22d"
+        },
+        "before": {
+          "stage": "before prefix production validation 1.5m-production",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "3",
+            "power.draw": "90.06",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        },
+        "after": {
+          "stage": "after prefix production validation 1.5m-production",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "102.84",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "tile": {
+            "tile_x": 27776,
+            "tile_y": 0,
+            "site": 4,
+            "stratum": "outermost_posts",
+            "coordinates": [
+              0,
+              27784
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.0006967013198594903,
+              "max_abs_deg": 1.6754655838012695,
+              "max_location": [
+                46,
+                11,
+                22
+              ],
+              "value_at_max": 10.130619049072266,
+              "control_at_max": 8.455153465270996,
+              "above_0_05": 87902,
+              "above_0_5": 3191
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 0,
+              "column": 27784,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 537,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 24756.3503761827,
+                    "production_sun_hours": 24756.3503761827
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.007728889516363401,
+                "max_abs_deg": 0.07012768295387417,
+                "max_location": [
+                  1375
+                ],
+                "value_at_max": 2.3514511585235596,
+                "control_at_max": 2.4215788414774337,
+                "above_0_05": 46,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 549,
+                  "material": 73,
+                  "material_sensitive": 73,
+                  "relative_fail": 111,
+                  "relative_fail_sensitive": 111,
+                  "false_lit": 6,
+                  "false_dark": 0,
+                  "signed_sun_hours": 17.26760184302111,
+                  "absolute_sun_hours": 17.68870000835159,
+                  "reference_sun_hours": 24739.08277433968,
+                  "production_sun_hours": 24756.3503761827
+                },
+                "earth_los_changed": 2,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.007728889516363401,
+                "max_abs_deg": 0.07012768295387417,
+                "max_location": [
+                  1375
+                ],
+                "value_at_max": 2.3514511585235596,
+                "control_at_max": 2.4215788414774337,
+                "above_0_05": 46,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 549,
+                  "material": 73,
+                  "material_sensitive": 73,
+                  "relative_fail": 111,
+                  "relative_fail_sensitive": 111,
+                  "false_lit": 6,
+                  "false_dark": 0,
+                  "signed_sun_hours": 17.26760184302111,
+                  "absolute_sun_hours": 17.68870000835159,
+                  "reference_sun_hours": 24739.08277433968,
+                  "production_sun_hours": 24756.3503761827
+                },
+                "earth_los_changed": 2,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 26752,
+            "tile_y": 128,
+            "site": 36,
+            "stratum": "upper_right_edge",
+            "coordinates": [
+              238,
+              26781
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.0011804061602054914,
+              "max_abs_deg": 1.6739397048950195,
+              "max_location": [
+                46,
+                65,
+                1109
+              ],
+              "value_at_max": 11.108736991882324,
+              "control_at_max": 9.434797286987305,
+              "above_0_05": 140628,
+              "above_0_5": 6490
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 238,
+              "column": 26781,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 387,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 30881.265426492057,
+                    "production_sun_hours": 30881.265426492057
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.007073798403778493,
+                "max_abs_deg": 0.07436934410723772,
+                "max_location": [
+                  958
+                ],
+                "value_at_max": 6.541642665863037,
+                "control_at_max": 6.616012009970275,
+                "above_0_05": 22,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 396,
+                  "material": 74,
+                  "material_sensitive": 74,
+                  "relative_fail": 100,
+                  "relative_fail_sensitive": 100,
+                  "false_lit": 8,
+                  "false_dark": 0,
+                  "signed_sun_hours": 15.92791927504004,
+                  "absolute_sun_hours": 16.361576609750045,
+                  "reference_sun_hours": 30865.337507217017,
+                  "production_sun_hours": 30881.265426492057
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.007073798403778493,
+                "max_abs_deg": 0.07436934410723772,
+                "max_location": [
+                  958
+                ],
+                "value_at_max": 6.541642665863037,
+                "control_at_max": 6.616012009970275,
+                "above_0_05": 22,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 396,
+                  "material": 74,
+                  "material_sensitive": 74,
+                  "relative_fail": 100,
+                  "relative_fail_sensitive": 100,
+                  "false_lit": 8,
+                  "false_dark": 0,
+                  "signed_sun_hours": 15.92791927504004,
+                  "absolute_sun_hours": 16.361576609750045,
+                  "reference_sun_hours": 30865.337507217017,
+                  "production_sun_hours": 30881.265426492057
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 0,
+            "tile_y": 16768,
+            "site": 56,
+            "stratum": "other_edges",
+            "coordinates": [
+              16805,
+              111
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.00039151297923893934,
+              "max_abs_deg": 1.4938812255859375,
+              "max_location": [
+                2,
+                63,
+                1287
+              ],
+              "value_at_max": 20.44892692565918,
+              "control_at_max": 18.955045700073242,
+              "above_0_05": 49274,
+              "above_0_5": 1802
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 16805,
+              "column": 111,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 745,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 25985.442532343397,
+                    "production_sun_hours": 25985.442532343397
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0031684974102009532,
+                "max_abs_deg": 0.05250884862370686,
+                "max_location": [
+                  1183
+                ],
+                "value_at_max": 6.198309421539307,
+                "control_at_max": 6.2508182701630135,
+                "above_0_05": 4,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 749,
+                  "material": 5,
+                  "material_sensitive": 5,
+                  "relative_fail": 66,
+                  "relative_fail_sensitive": 66,
+                  "false_lit": 6,
+                  "false_dark": 0,
+                  "signed_sun_hours": 5.669033161009793,
+                  "absolute_sun_hours": 5.692895141075496,
+                  "reference_sun_hours": 25979.77349918239,
+                  "production_sun_hours": 25985.442532343397
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0031684974102009532,
+                "max_abs_deg": 0.05250884862370686,
+                "max_location": [
+                  1183
+                ],
+                "value_at_max": 6.198309421539307,
+                "control_at_max": 6.2508182701630135,
+                "above_0_05": 4,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 749,
+                  "material": 5,
+                  "material_sensitive": 5,
+                  "relative_fail": 66,
+                  "relative_fail_sensitive": 66,
+                  "false_lit": 6,
+                  "false_dark": 0,
+                  "signed_sun_hours": 5.669033161009793,
+                  "absolute_sun_hours": 5.692895141075496,
+                  "reference_sun_hours": 25979.77349918239,
+                  "production_sun_hours": 25985.442532343397
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 27776,
+            "tile_y": 10880,
+            "site": 103,
+            "stratum": "rugged_interior",
+            "coordinates": [
+              10971,
+              27857
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.0018658557032485608,
+              "max_abs_deg": 4.220710754394531,
+              "max_location": [
+                6,
+                99,
+                595
+              ],
+              "value_at_max": 23.050630569458008,
+              "control_at_max": 18.829919815063477,
+              "above_0_05": 168088,
+              "above_0_5": 18377
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 10971,
+              "column": 27857,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 0,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 0.0,
+                    "production_sun_hours": 0.0
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.002524266647715121,
+                "max_abs_deg": 0.14045245175303123,
+                "max_location": [
+                  1422
+                ],
+                "value_at_max": 28.952909469604492,
+                "control_at_max": 29.093361921357523,
+                "above_0_05": 7,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 0,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 0,
+                  "relative_fail_sensitive": 0,
+                  "false_lit": 0,
+                  "false_dark": 0,
+                  "signed_sun_hours": 0.0,
+                  "absolute_sun_hours": 0.0,
+                  "reference_sun_hours": 0.0,
+                  "production_sun_hours": 0.0
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.002524266647715121,
+                "max_abs_deg": 0.14045245175303123,
+                "max_location": [
+                  1422
+                ],
+                "value_at_max": 28.952909469604492,
+                "control_at_max": 29.093361921357523,
+                "above_0_05": 7,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 0,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 0,
+                  "relative_fail_sensitive": 0,
+                  "false_lit": 0,
+                  "false_dark": 0,
+                  "signed_sun_hours": 0.0,
+                  "absolute_sun_hours": 0.0,
+                  "reference_sun_hours": 0.0,
+                  "production_sun_hours": 0.0
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 512,
+            "tile_y": 10880,
+            "site": 191,
+            "stratum": "other_interior",
+            "coordinates": [
+              10973,
+              526
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.00039745817842984366,
+              "max_abs_deg": 1.532029151916504,
+              "max_location": [
+                115,
+                54,
+                1196
+              ],
+              "value_at_max": 1.0132144689559937,
+              "control_at_max": -0.5188146829605103,
+              "above_0_05": 45720,
+              "above_0_5": 2540
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 10973,
+              "column": 526,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 653,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 23866.36363191255,
+                    "production_sun_hours": 23866.36363191255
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0015360890042851365,
+                "max_abs_deg": 0.023507006140877085,
+                "max_location": [
+                  688
+                ],
+                "value_at_max": 2.841273307800293,
+                "control_at_max": 2.86478031394117,
+                "above_0_05": 0,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 653,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 37,
+                  "relative_fail_sensitive": 37,
+                  "false_lit": 2,
+                  "false_dark": 0,
+                  "signed_sun_hours": 2.164279144577449,
+                  "absolute_sun_hours": 2.8257610783330165,
+                  "reference_sun_hours": 23864.199352767973,
+                  "production_sun_hours": 23866.36363191255
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0015360890042851365,
+                "max_abs_deg": 0.023507006140877085,
+                "max_location": [
+                  688
+                ],
+                "value_at_max": 2.841273307800293,
+                "control_at_max": 2.86478031394117,
+                "above_0_05": 0,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 653,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 37,
+                  "relative_fail_sensitive": 37,
+                  "false_lit": 2,
+                  "false_dark": 0,
+                  "signed_sun_hours": 2.164279144577449,
+                  "absolute_sun_hours": 2.8257610783330165,
+                  "reference_sun_hours": 23864.199352767973,
+                  "production_sun_hours": 23866.36363191255
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            }
+          }
+        }
+      ]
+    },
+    "10.0": {
+      "baseline": {
+        "tiles": 5,
+        "seconds_per_tile": 5.011168295395327,
+        "hashes": {
+          "horizon_00000_27776_100.cbin": "07f279220fb60b0ca055b5d68076c239c07aac9ebefde6e667a8945f0b3d9e8f",
+          "horizon_00128_26752_100.cbin": "37c51078f024b610fc360c648fc6859e1c7d0bd334847c82853cc938172e05bf",
+          "horizon_16768_00000_100.cbin": "3440ec6837694846f3a885545c01c3297b55a784468a1feed2b8603e591925f5",
+          "horizon_10880_27776_100.cbin": "751a2d9671ec0a093f85d9683c315db52f8f7fcecb364422a67cef90e1217073",
+          "horizon_10880_00512_100.cbin": "4eb7a0c916ac9b2ce0016494dbf62ff068cb256216a7c2b487fa89e9d4349cfa"
+        },
+        "before": {
+          "stage": "before prefix production validation 10m-baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "10.48",
+            "pstate": "P8"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        },
+        "after": {
+          "stage": "after prefix production validation 10m-baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "97.86",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        }
+      },
+      "production": {
+        "tiles": 5,
+        "seconds_per_tile": 5.188288928795373,
+        "hashes": {
+          "horizon_00000_27776_100.cbin": "07f279220fb60b0ca055b5d68076c239c07aac9ebefde6e667a8945f0b3d9e8f",
+          "horizon_00128_26752_100.cbin": "90cfba298a0bb6b145e28bd60471f1842f4764665d45487587bc3ec8e3fd3266",
+          "horizon_16768_00000_100.cbin": "3440ec6837694846f3a885545c01c3297b55a784468a1feed2b8603e591925f5",
+          "horizon_10880_27776_100.cbin": "36095dca633197e5e05d95d5b3d7a7725ed0f5a34a67d07c70a5c430e1e177b1",
+          "horizon_10880_00512_100.cbin": "4eb7a0c916ac9b2ce0016494dbf62ff068cb256216a7c2b487fa89e9d4349cfa"
+        },
+        "before": {
+          "stage": "before prefix production validation 10m-production",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "87.07",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        },
+        "after": {
+          "stage": "after prefix production validation 10m-production",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "100",
+            "power.draw": "93.71",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "434827"
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "tile": {
+            "tile_x": 27776,
+            "tile_y": 0,
+            "site": 4,
+            "stratum": "outermost_posts",
+            "coordinates": [
+              0,
+              27784
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.0,
+              "max_abs_deg": 0.0,
+              "max_location": [
+                0,
+                0,
+                0
+              ],
+              "value_at_max": 3.4318063259124756,
+              "control_at_max": 3.4318063259124756,
+              "above_0_05": 0,
+              "above_0_5": 0
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 0,
+              "column": 27784,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 543,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 25474.12870410736,
+                    "production_sun_hours": 25474.12870410736
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.007444699606889086,
+                "max_abs_deg": 0.1025645927768819,
+                "max_location": [
+                  27
+                ],
+                "value_at_max": 4.533524513244629,
+                "control_at_max": 4.636089106021511,
+                "above_0_05": 60,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 544,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 74,
+                  "relative_fail_sensitive": 74,
+                  "false_lit": 0,
+                  "false_dark": 1,
+                  "signed_sun_hours": -0.8879669527304941,
+                  "absolute_sun_hours": 5.234069275240472,
+                  "reference_sun_hours": 25475.01667106009,
+                  "production_sun_hours": 25474.12870410736
+                },
+                "earth_los_changed": 2,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.007444699606889086,
+                "max_abs_deg": 0.1025645927768819,
+                "max_location": [
+                  27
+                ],
+                "value_at_max": 4.533524513244629,
+                "control_at_max": 4.636089106021511,
+                "above_0_05": 60,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 544,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 74,
+                  "relative_fail_sensitive": 74,
+                  "false_lit": 0,
+                  "false_dark": 1,
+                  "signed_sun_hours": -0.8879669527304941,
+                  "absolute_sun_hours": 5.234069275240472,
+                  "reference_sun_hours": 25475.01667106009,
+                  "production_sun_hours": 25474.12870410736
+                },
+                "earth_los_changed": 2,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 26752,
+            "tile_y": 128,
+            "site": 36,
+            "stratum": "upper_right_edge",
+            "coordinates": [
+              238,
+              26781
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 2.7520127332536504e-07,
+              "max_abs_deg": 0.11597061157226562,
+              "max_location": [
+                124,
+                10,
+                1291
+              ],
+              "value_at_max": 5.008087635040283,
+              "control_at_max": 4.892117023468018,
+              "above_0_05": 70,
+              "above_0_5": 0
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 238,
+              "column": 26781,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 443,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 31992.507096639514,
+                    "production_sun_hours": 31992.507096639514
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0037363634877247685,
+                "max_abs_deg": 0.07110364347117937,
+                "max_location": [
+                  1091
+                ],
+                "value_at_max": 3.071687936782837,
+                "control_at_max": 3.1427915802540163,
+                "above_0_05": 8,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 446,
+                  "material": 18,
+                  "material_sensitive": 18,
+                  "relative_fail": 54,
+                  "relative_fail_sensitive": 54,
+                  "false_lit": 2,
+                  "false_dark": 0,
+                  "signed_sun_hours": 5.1283977839921135,
+                  "absolute_sun_hours": 5.791181223030435,
+                  "reference_sun_hours": 31987.378698855522,
+                  "production_sun_hours": 31992.507096639514
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0037363634877247685,
+                "max_abs_deg": 0.07110364347117937,
+                "max_location": [
+                  1091
+                ],
+                "value_at_max": 3.071687936782837,
+                "control_at_max": 3.1427915802540163,
+                "above_0_05": 8,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 446,
+                  "material": 18,
+                  "material_sensitive": 18,
+                  "relative_fail": 54,
+                  "relative_fail_sensitive": 54,
+                  "false_lit": 2,
+                  "false_dark": 0,
+                  "signed_sun_hours": 5.1283977839921135,
+                  "absolute_sun_hours": 5.791181223030435,
+                  "reference_sun_hours": 31987.378698855522,
+                  "production_sun_hours": 31992.507096639514
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 0,
+            "tile_y": 16768,
+            "site": 56,
+            "stratum": "other_edges",
+            "coordinates": [
+              16805,
+              111
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.0,
+              "max_abs_deg": 0.0,
+              "max_location": [
+                0,
+                0,
+                0
+              ],
+              "value_at_max": 3.47758412361145,
+              "control_at_max": 3.47758412361145,
+              "above_0_05": 0,
+              "above_0_5": 0
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 16805,
+              "column": 111,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 742,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 26064.95563670271,
+                    "production_sun_hours": 26064.95563670271
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0008894659263831217,
+                "max_abs_deg": 0.02041682869965611,
+                "max_location": [
+                  203
+                ],
+                "value_at_max": 0.5340738892555237,
+                "control_at_max": 0.5544907179551798,
+                "above_0_05": 0,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 745,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 53,
+                  "relative_fail_sensitive": 53,
+                  "false_lit": 0,
+                  "false_dark": 0,
+                  "signed_sun_hours": 3.8298197251715465,
+                  "absolute_sun_hours": 3.954856610202114,
+                  "reference_sun_hours": 26061.12581697754,
+                  "production_sun_hours": 26064.95563670271
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0008894659263831217,
+                "max_abs_deg": 0.02041682869965611,
+                "max_location": [
+                  203
+                ],
+                "value_at_max": 0.5340738892555237,
+                "control_at_max": 0.5544907179551798,
+                "above_0_05": 0,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 745,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 53,
+                  "relative_fail_sensitive": 53,
+                  "false_lit": 0,
+                  "false_dark": 0,
+                  "signed_sun_hours": 3.8298197251715465,
+                  "absolute_sun_hours": 3.954856610202114,
+                  "reference_sun_hours": 26061.12581697754,
+                  "production_sun_hours": 26064.95563670271
+                },
+                "earth_los_changed": 1,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 27776,
+            "tile_y": 10880,
+            "site": 103,
+            "stratum": "rugged_interior",
+            "coordinates": [
+              10971,
+              27857
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 6.521637375145575e-05,
+              "max_abs_deg": 2.833643913269043,
+              "max_location": [
+                6,
+                99,
+                547
+              ],
+              "value_at_max": 9.144871711730957,
+              "control_at_max": 6.311227798461914,
+              "above_0_05": 4156,
+              "above_0_5": 806
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 10971,
+              "column": 27857,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 0,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 0.0,
+                    "production_sun_hours": 0.0
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.006793183915923288,
+                "max_abs_deg": 0.18179855029292113,
+                "max_location": [
+                  182
+                ],
+                "value_at_max": 17.661062240600586,
+                "control_at_max": 17.842860790893507,
+                "above_0_05": 9,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 0,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 0,
+                  "relative_fail_sensitive": 0,
+                  "false_lit": 0,
+                  "false_dark": 0,
+                  "signed_sun_hours": 0.0,
+                  "absolute_sun_hours": 0.0,
+                  "reference_sun_hours": 0.0,
+                  "production_sun_hours": 0.0
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.006793183915923288,
+                "max_abs_deg": 0.18179855029292113,
+                "max_location": [
+                  182
+                ],
+                "value_at_max": 17.661062240600586,
+                "control_at_max": 17.842860790893507,
+                "above_0_05": 9,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 0,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 0,
+                  "relative_fail_sensitive": 0,
+                  "false_lit": 0,
+                  "false_dark": 0,
+                  "signed_sun_hours": 0.0,
+                  "absolute_sun_hours": 0.0,
+                  "reference_sun_hours": 0.0,
+                  "production_sun_hours": 0.0
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            }
+          }
+        },
+        {
+          "tile": {
+            "tile_x": 512,
+            "tile_y": 10880,
+            "site": 191,
+            "stratum": "other_interior",
+            "coordinates": [
+              10973,
+              526
+            ]
+          },
+          "horizon_changes": {
+            "production": {
+              "values": 23592960,
+              "mean_abs_deg": 0.0,
+              "max_abs_deg": 0.0,
+              "max_location": [
+                0,
+                0,
+                0
+              ],
+              "value_at_max": 6.878871917724609,
+              "control_at_max": 6.878871917724609,
+              "above_0_05": 0,
+              "above_0_5": 0
+            }
+          },
+          "lighting_changes": [
+            {
+              "row": 10973,
+              "column": 526,
+              "changes": {
+                "production": {
+                  "sun": {
+                    "steps": 35064,
+                    "sensitive": 661,
+                    "material": 0,
+                    "material_sensitive": 0,
+                    "relative_fail": 0,
+                    "relative_fail_sensitive": 0,
+                    "false_lit": 0,
+                    "false_dark": 0,
+                    "signed_sun_hours": 0.0,
+                    "absolute_sun_hours": 0.0,
+                    "reference_sun_hours": 23903.157177852452,
+                    "production_sun_hours": 23903.157177852452
+                  },
+                  "earth_los_changed": 0,
+                  "earth_steps": 35064
+                }
+              }
+            }
+          ],
+          "audited_reference_pixel": {
+            "production": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0045865204853675285,
+                "max_abs_deg": 0.025517787987038076,
+                "max_location": [
+                  174
+                ],
+                "value_at_max": 17.444379806518555,
+                "control_at_max": 17.418862018531517,
+                "above_0_05": 0,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 664,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 83,
+                  "relative_fail_sensitive": 83,
+                  "false_lit": 3,
+                  "false_dark": 2,
+                  "signed_sun_hours": -1.4552217703749193,
+                  "absolute_sun_hours": 6.012201599733089,
+                  "reference_sun_hours": 23904.612399622827,
+                  "production_sun_hours": 23903.157177852452
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            },
+            "baseline": {
+              "horizon": {
+                "values": 1440,
+                "mean_abs_deg": 0.0045865204853675285,
+                "max_abs_deg": 0.025517787987038076,
+                "max_location": [
+                  174
+                ],
+                "value_at_max": 17.444379806518555,
+                "control_at_max": 17.418862018531517,
+                "above_0_05": 0,
+                "above_0_5": 0
+              },
+              "lighting": {
+                "sun": {
+                  "steps": 35064,
+                  "sensitive": 664,
+                  "material": 0,
+                  "material_sensitive": 0,
+                  "relative_fail": 83,
+                  "relative_fail_sensitive": 83,
+                  "false_lit": 3,
+                  "false_dark": 2,
+                  "signed_sun_hours": -1.4552217703749193,
+                  "absolute_sun_hours": 6.012201599733089,
+                  "reference_sun_hours": 23904.612399622827,
+                  "production_sun_hours": 23903.157177852452
+                },
+                "earth_los_changed": 0,
+                "earth_steps": 35064
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "reference_timestamps": 35064,
+  "after": {
+    "stage": "after prefix replacement production",
+    "device": {
+      "index": "0",
+      "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "utilization.gpu": "0",
+      "power.draw": "18.66",
+      "pstate": "P8"
+    },
+    "compute_pids": [
+      "434827"
+    ]
+  },
+  "peak_changes": {
+    "1.5": [
+      {
+        "row": 46,
+        "column": 27787,
+        "azimuth_bin": 22,
+        "baseline_deg": 8.455153465270996,
+        "production_deg": 10.130619049072266,
+        "reference_deg": 10.170314115982503,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.00680396998920617,
+              "max_abs_deg": 0.09561986186264537,
+              "max_location": [
+                1406
+              ],
+              "value_at_max": 5.133213520050049,
+              "control_at_max": 5.228833381912694,
+              "above_0_05": 61,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 705,
+                "material": 93,
+                "material_sensitive": 93,
+                "relative_fail": 175,
+                "relative_fail_sensitive": 175,
+                "false_lit": 12,
+                "false_dark": 0,
+                "signed_sun_hours": 22.013630257140903,
+                "absolute_sun_hours": 22.147069684848248,
+                "reference_sun_hours": 19251.67718901985,
+                "production_sun_hours": 19273.69081927699
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.1275411986481094,
+              "max_abs_deg": 1.715160650711507,
+              "max_location": [
+                22
+              ],
+              "value_at_max": 8.455153465270996,
+              "control_at_max": 10.170314115982503,
+              "above_0_05": 407,
+              "above_0_5": 100
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 853,
+                "material": 362,
+                "material_sensitive": 362,
+                "relative_fail": 429,
+                "relative_fail_sensitive": 429,
+                "false_lit": 160,
+                "false_dark": 0,
+                "signed_sun_hours": 351.2022674221373,
+                "absolute_sun_hours": 351.2794587009414,
+                "reference_sun_hours": 19251.67718901985,
+                "production_sun_hours": 19602.879456441988
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 174,
+        "column": 26817,
+        "azimuth_bin": 1109,
+        "baseline_deg": 9.434797286987305,
+        "production_deg": 11.108736991882324,
+        "reference_deg": 11.109244764863224,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.017874749884018635,
+              "max_abs_deg": 0.2802777581923106,
+              "max_location": [
+                930
+              ],
+              "value_at_max": 12.971892356872559,
+              "control_at_max": 13.25217011506487,
+              "above_0_05": 141,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 326,
+                "material": 23,
+                "material_sensitive": 23,
+                "relative_fail": 46,
+                "relative_fail_sensitive": 46,
+                "false_lit": 4,
+                "false_dark": 0,
+                "signed_sun_hours": 5.800040016067214,
+                "absolute_sun_hours": 6.015524248708971,
+                "reference_sun_hours": 28905.43043857091,
+                "production_sun_hours": 28911.23047858698
+              },
+              "earth_los_changed": 1,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.1062309284282366,
+              "max_abs_deg": 1.6843518791432928,
+              "max_location": [
+                1111
+              ],
+              "value_at_max": 9.321878433227539,
+              "control_at_max": 11.006230312370832,
+              "above_0_05": 299,
+              "above_0_5": 112
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 393,
+                "material": 160,
+                "material_sensitive": 160,
+                "relative_fail": 174,
+                "relative_fail_sensitive": 174,
+                "false_lit": 71,
+                "false_dark": 0,
+                "signed_sun_hours": 124.05976058647502,
+                "absolute_sun_hours": 124.25597134616692,
+                "reference_sun_hours": 28905.43043857091,
+                "production_sun_hours": 29029.490199157386
+              },
+              "earth_los_changed": 1,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 16770,
+        "column": 63,
+        "azimuth_bin": 1287,
+        "baseline_deg": 18.955045700073242,
+        "production_deg": 20.44892692565918,
+        "reference_deg": 20.44867960947045,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.010259362762179144,
+              "max_abs_deg": 0.13907451899525825,
+              "max_location": [
+                1035
+              ],
+              "value_at_max": 15.604113578796387,
+              "control_at_max": 15.743188097791645,
+              "above_0_05": 82,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 493,
+                "material": 38,
+                "material_sensitive": 38,
+                "relative_fail": 108,
+                "relative_fail_sensitive": 108,
+                "false_lit": 9,
+                "false_dark": 1,
+                "signed_sun_hours": 10.577887018051115,
+                "absolute_sun_hours": 11.089056970740785,
+                "reference_sun_hours": 10014.923354155428,
+                "production_sun_hours": 10025.501241173479
+              },
+              "earth_los_changed": 2,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.07007247629010788,
+              "max_abs_deg": 1.4948863847412248,
+              "max_location": [
+                1286
+              ],
+              "value_at_max": 18.990142822265625,
+              "control_at_max": 20.48502920700685,
+              "above_0_05": 224,
+              "above_0_5": 73
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 493,
+                "material": 38,
+                "material_sensitive": 38,
+                "relative_fail": 108,
+                "relative_fail_sensitive": 108,
+                "false_lit": 9,
+                "false_dark": 1,
+                "signed_sun_hours": 10.577887018051115,
+                "absolute_sun_hours": 11.089056970740785,
+                "reference_sun_hours": 10014.923354155428,
+                "production_sun_hours": 10025.501241173479
+              },
+              "earth_los_changed": 2,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 10886,
+        "column": 27875,
+        "azimuth_bin": 595,
+        "baseline_deg": 18.829919815063477,
+        "production_deg": 23.050630569458008,
+        "reference_deg": 23.051244981938535,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.04619382818861914,
+              "max_abs_deg": 0.5034173363030332,
+              "max_location": [
+                988
+              ],
+              "value_at_max": 6.198309421539307,
+              "control_at_max": 6.70172675784234,
+              "above_0_05": 345,
+              "above_0_5": 1
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 0,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 0.0,
+                "production_sun_hours": 0.0
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.31236750801962887,
+              "max_abs_deg": 4.221325166875058,
+              "max_location": [
+                595
+              ],
+              "value_at_max": 18.829919815063477,
+              "control_at_max": 23.051244981938535,
+              "above_0_05": 743,
+              "above_0_5": 214
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 0,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 0.0,
+                "production_sun_hours": 0.0
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 10995,
+        "column": 566,
+        "azimuth_bin": 1196,
+        "baseline_deg": -0.5188146829605103,
+        "production_deg": 1.0132144689559937,
+        "reference_deg": 1.0127529731254725,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.015532233454321724,
+              "max_abs_deg": 0.3037019425612897,
+              "max_location": [
+                190
+              ],
+              "value_at_max": 19.54405403137207,
+              "control_at_max": 19.84775597393336,
+              "above_0_05": 104,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 747,
+                "material": 43,
+                "material_sensitive": 43,
+                "relative_fail": 168,
+                "relative_fail_sensitive": 168,
+                "false_lit": 8,
+                "false_dark": 0,
+                "signed_sun_hours": 15.470124892162858,
+                "absolute_sun_hours": 15.685154507606057,
+                "reference_sun_hours": 18813.01905986073,
+                "production_sun_hours": 18828.489184752892
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.07134251999574691,
+              "max_abs_deg": 1.5315676560859828,
+              "max_location": [
+                1196
+              ],
+              "value_at_max": -0.5188146829605103,
+              "control_at_max": 1.0127529731254725,
+              "above_0_05": 323,
+              "above_0_5": 46
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 797,
+                "material": 218,
+                "material_sensitive": 218,
+                "relative_fail": 298,
+                "relative_fail_sensitive": 298,
+                "false_lit": 58,
+                "false_dark": 0,
+                "signed_sun_hours": 145.1522435406514,
+                "absolute_sun_hours": 145.3423513013695,
+                "reference_sun_hours": 18813.01905986073,
+                "production_sun_hours": 18958.17130340138
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      }
+    ],
+    "10.0": [
+      {
+        "row": 0,
+        "column": 27776,
+        "azimuth_bin": 0,
+        "baseline_deg": 3.4318063259124756,
+        "production_deg": 3.4318063259124756,
+        "reference_deg": 3.4494411812459824,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.005093931308736219,
+              "max_abs_deg": 0.08538086075816453,
+              "max_location": [
+                1378
+              ],
+              "value_at_max": 1.4801477193832397,
+              "control_at_max": 1.5655285801414043,
+              "above_0_05": 15,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 543,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 65,
+                "relative_fail_sensitive": 65,
+                "false_lit": 1,
+                "false_dark": 0,
+                "signed_sun_hours": -1.779851149127353,
+                "absolute_sun_hours": 4.925329573859926,
+                "reference_sun_hours": 25624.875261913054,
+                "production_sun_hours": 25623.095410763926
+              },
+              "earth_los_changed": 2,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.005093931308736219,
+              "max_abs_deg": 0.08538086075816453,
+              "max_location": [
+                1378
+              ],
+              "value_at_max": 1.4801477193832397,
+              "control_at_max": 1.5655285801414043,
+              "above_0_05": 15,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 543,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 65,
+                "relative_fail_sensitive": 65,
+                "false_lit": 1,
+                "false_dark": 0,
+                "signed_sun_hours": -1.779851149127353,
+                "absolute_sun_hours": 4.925329573859926,
+                "reference_sun_hours": 25624.875261913054,
+                "production_sun_hours": 25623.095410763926
+              },
+              "earth_los_changed": 2,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 252,
+        "column": 26762,
+        "azimuth_bin": 1291,
+        "baseline_deg": 4.892117023468018,
+        "production_deg": 5.008087635040283,
+        "reference_deg": 5.0084323998049705,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.014388440026111391,
+              "max_abs_deg": 0.23377433274882553,
+              "max_location": [
+                1426
+              ],
+              "value_at_max": 1.5121921300888062,
+              "control_at_max": 1.7459664628376317,
+              "above_0_05": 96,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 400,
+                "material": 67,
+                "material_sensitive": 67,
+                "relative_fail": 147,
+                "relative_fail_sensitive": 147,
+                "false_lit": 5,
+                "false_dark": 0,
+                "signed_sun_hours": 18.251023892848025,
+                "absolute_sun_hours": 18.515408808529173,
+                "reference_sun_hours": 29484.344391402676,
+                "production_sun_hours": 29502.595415295524
+              },
+              "earth_los_changed": 33,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.018889495459818863,
+              "max_abs_deg": 0.23377433274882553,
+              "max_location": [
+                1426
+              ],
+              "value_at_max": 1.5121921300888062,
+              "control_at_max": 1.7459664628376317,
+              "above_0_05": 168,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 400,
+                "material": 67,
+                "material_sensitive": 67,
+                "relative_fail": 147,
+                "relative_fail_sensitive": 147,
+                "false_lit": 5,
+                "false_dark": 0,
+                "signed_sun_hours": 18.251023892848025,
+                "absolute_sun_hours": 18.515408808529173,
+                "reference_sun_hours": 29484.344391402676,
+                "production_sun_hours": 29502.595415295524
+              },
+              "earth_los_changed": 234,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 16768,
+        "column": 0,
+        "azimuth_bin": 0,
+        "baseline_deg": 3.47758412361145,
+        "production_deg": 3.47758412361145,
+        "reference_deg": 3.477383117749642,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.0016755698538842437,
+              "max_abs_deg": 0.0547053572068017,
+              "max_location": [
+                856
+              ],
+              "value_at_max": 3.2563250064849854,
+              "control_at_max": 3.311030363691787,
+              "above_0_05": 3,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 740,
+                "material": 8,
+                "material_sensitive": 8,
+                "relative_fail": 69,
+                "relative_fail_sensitive": 69,
+                "false_lit": 3,
+                "false_dark": 0,
+                "signed_sun_hours": 6.108367109169194,
+                "absolute_sun_hours": 6.1252438365118,
+                "reference_sun_hours": 25512.099759132914,
+                "production_sun_hours": 25518.208126242083
+              },
+              "earth_los_changed": 6,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.0016755698538842437,
+              "max_abs_deg": 0.0547053572068017,
+              "max_location": [
+                856
+              ],
+              "value_at_max": 3.2563250064849854,
+              "control_at_max": 3.311030363691787,
+              "above_0_05": 3,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 740,
+                "material": 8,
+                "material_sensitive": 8,
+                "relative_fail": 69,
+                "relative_fail_sensitive": 69,
+                "false_lit": 3,
+                "false_dark": 0,
+                "signed_sun_hours": 6.108367109169194,
+                "absolute_sun_hours": 6.1252438365118,
+                "reference_sun_hours": 25512.099759132914,
+                "production_sun_hours": 25518.208126242083
+              },
+              "earth_los_changed": 6,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 10886,
+        "column": 27875,
+        "azimuth_bin": 547,
+        "baseline_deg": 6.311227798461914,
+        "production_deg": 9.144871711730957,
+        "reference_deg": 9.145514239987088,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.03536165264416342,
+              "max_abs_deg": 0.6447861405258664,
+              "max_location": [
+                1068
+              ],
+              "value_at_max": 14.737388610839844,
+              "control_at_max": 15.38217475136571,
+              "above_0_05": 265,
+              "above_0_5": 8
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 0,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 0.0,
+                "production_sun_hours": 0.0
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.2514154023416693,
+              "max_abs_deg": 2.886024402412991,
+              "max_location": [
+                551
+              ],
+              "value_at_max": 6.015198230743408,
+              "control_at_max": 8.901222633156399,
+              "above_0_05": 556,
+              "above_0_5": 180
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 0,
+                "material": 0,
+                "material_sensitive": 0,
+                "relative_fail": 0,
+                "relative_fail_sensitive": 0,
+                "false_lit": 0,
+                "false_dark": 0,
+                "signed_sun_hours": 0.0,
+                "absolute_sun_hours": 0.0,
+                "reference_sun_hours": 0.0,
+                "production_sun_hours": 0.0
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      },
+      {
+        "row": 10880,
+        "column": 512,
+        "azimuth_bin": 0,
+        "baseline_deg": 6.878871917724609,
+        "production_deg": 6.878871917724609,
+        "reference_deg": 6.8518397088542855,
+        "reference_pixel": {
+          "production": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.008488818855106233,
+              "max_abs_deg": 0.049908468282261254,
+              "max_location": [
+                76
+              ],
+              "value_at_max": 15.063936233520508,
+              "control_at_max": 15.014027765238247,
+              "above_0_05": 0,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 512,
+                "material": 80,
+                "material_sensitive": 80,
+                "relative_fail": 127,
+                "relative_fail_sensitive": 127,
+                "false_lit": 0,
+                "false_dark": 5,
+                "signed_sun_hours": -12.765666587532905,
+                "absolute_sun_hours": 14.813971677598602,
+                "reference_sun_hours": 21159.979998572227,
+                "production_sun_hours": 21147.214331984695
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          },
+          "baseline": {
+            "horizon": {
+              "values": 1440,
+              "mean_abs_deg": 0.008488818855106233,
+              "max_abs_deg": 0.049908468282261254,
+              "max_location": [
+                76
+              ],
+              "value_at_max": 15.063936233520508,
+              "control_at_max": 15.014027765238247,
+              "above_0_05": 0,
+              "above_0_5": 0
+            },
+            "lighting": {
+              "sun": {
+                "steps": 35064,
+                "sensitive": 512,
+                "material": 80,
+                "material_sensitive": 80,
+                "relative_fail": 127,
+                "relative_fail_sensitive": 127,
+                "false_lit": 0,
+                "false_dark": 5,
+                "signed_sun_hours": -12.765666587532905,
+                "absolute_sun_hours": 14.813971677598602,
+                "reference_sun_hours": 21159.979998572227,
+                "production_sun_hours": 21147.214331984695
+              },
+              "earth_los_changed": 0,
+              "earth_steps": 35064
+            }
+          }
+        }
+      }
+    ]
+  }
+}
