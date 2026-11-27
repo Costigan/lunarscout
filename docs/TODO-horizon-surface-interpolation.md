@@ -3,6 +3,49 @@
 Status: proposed, not started. CPU-only experiments first; no kernel or GPU
 work until the results are reviewed. Written 2026-10-30.
 
+Follow-up 2026-11-08: the [CPU stepping prototype](numba-horizon-step-cap-experiment.md)
+compares distance caps and slope-triggered backward refinement on synthetic and
+real terrain. It isolates level-0 sampling; the interpolation experiments and
+full fitted-ray/hierarchy validation below remain proposed. Production kernels
+are unchanged.
+
+A second [CPU experiment](numba-horizon-interval-refinement-experiment.md)
+tests explicit terminal-interval sampling and interval-bound triggers, including
+their extra terrain reads and unresolved bounds at the subdivision floor.
+It also leaves production kernels unchanged.
+
+The [CPU hierarchy integration experiment](numba-horizon-hierarchy-terminal-experiment.md)
+then tests terminal sampling with block culling active. It preserves the current
+hierarchy bounds and limits backward refinement to consecutive sampled steps;
+fitted/subpatch validation of the candidate policies, outer-DEM transitions
+and GPU integration remain pending.
+
+The [statistical lighting audit](horizon-lighting-accuracy-audit.md) measures
+the existing production profiles over representative terrain and verifies the
+saved light store and monthly reducers. The fitted-ray diagnostics reproduce
+the three missed crests and identify a primary pass with no samples at one
+last-column ray. The audit supplies an accuracy baseline for candidate profiles.
+
+The [CPU candidate comparison](horizon-lighting-candidate-results.md) also
+replays the current code and the older arithmetic and registration used by the
+saved tiles. A direct 40 m prefix, fitted cell crossings out to 2 km and an
+outermost-post fallback passed both accuracy targets on the 360-site sample.
+The logical-read ratio was 1.030x versus the current CPU replay. An
+[independent 120-pixel CPU confirmation](horizon-lighting-candidate-results.md#independent-120-pixel-cpu-confirmation)
+also cleared both accuracy targets. Actual horizon-generation timing and
+parity of generated CUDA tiles are still needed before replacing the saved
+products.
+
+The [bounded GPU benchmark](horizon-lighting-gpu-benchmark.md) is prepared
+for the 40 m candidate. The two-DEM simulator fixture and offline CUDA
+compilation passed. Device timing and generated-tile lighting checks are pending.
+
+A [fitted-ray stepping comparison](horizon-lighting-fitted-stepping.md)
+replayed terminal and adaptive-plus-terminal policies on the same independent
+120-pixel probability sample. Terminal-only changed little. Adaptive stepping
+recovered most of the three named interior crest misses, but the direct-prefix
+candidate had substantially lower lighting error and fewer estimated reads.
+
 ## Problem
 
 The safe-haven lighting check (`scripts/check_safe_haven_lighting.py`,
@@ -68,13 +111,54 @@ taps).
 
 ## Decisions to make after the CPU results
 
-- Accuracy target (largest per-pixel horizon difference near the Sun against
-  the converged reference) and the GPU slowdown that is acceptable.
+- **All-hours accuracy:** at least 99% of valid pixel-hours must have relative
+  Sun-visible-fraction error at most 5%. A zero reference requires a zero
+  prediction.
+- **Sensitive-hours accuracy:** at least 95% of horizon-sensitive pixel-hours
+  must have absolute Sun-visible-fraction error at most five percentage
+  points. A pixel-hour is sensitive when either calculation gives partial
+  Sun, or the calculations disagree between full Sun and darkness. Carry the
+  original sensitive sample into paired comparisons and track newly affected
+  hours. Use the original time grid and lighting model for both rules.
+  Report weighted estimates, intervals, and downstream impacts on Earth
+  visibility, outages and saved products. See the
+  [statistical lighting-accuracy analysis plan](horizon-lighting-accuracy-analysis-plan.md).
+- **Generation-cost acceptance:** total horizon-generation wall time on the
+  same inputs and hardware must be less than `2.0x` the current algorithm.
+  Include all DEM passes and the complete generation path in the timed scope;
+  report setup/build costs separately and state whether they are amortized.
+- Measure candidate accuracy before recommending a GPU benchmark. Use
+  end-to-end timing on matched hardware to decide whether to regenerate.
 - Whether the new profile becomes the default or stays opt-in (legacy profile
   keeps the C#-parity fixtures and pinned values valid).
 - Approval of a bounded GPU experiment, described to the user first (in-kernel
   iteration caps; `nvidia-smi` utilization, power and P-state before and
   after; see AGENTS.md GPU safety).
+
+## Candidate improvements from the lighting audit
+
+1. **Find the dominant cause on interior rays that affect lighting.** Sample
+   rays contributing to material Sun errors at the audited sites, plus rays
+   producing correct values in the same strata. Compare stored, dense
+   fitted, direct and culling-disabled horizons with aligned pass coverage.
+   Classify misses by step, cull, fit or handoff and weight their lighting
+   impact. Edge strata account for about 4.5% of the baseline's weighted
+   material failures. Even a perfect repair there leaves about 22.8% of the
+   original sensitive hours failing.
+2. **Try localized crest refinement.** Start with grid-line crossings or
+   shorter advances where a near-field step could skip a bilinear crest.
+   For midrange skips, reuse a conservative pyramid bound as a trigger to
+   descend or subdivide only intervals whose terrain could raise the
+   horizon. Include terminal interval sampling as a separate control.
+   Use adaptive plus terminal as an accuracy comparison. Its straight-ray
+   CPU proxy cost 2.14x logical reads on the rugged window and 2.78x on the
+   smoother window. Measure actual generation wall time for any candidate
+   advanced from these tests.
+3. **Repair the fitted primary/outer handoff at DEM edges.** Determine valid
+   entry and exit distances for the actual pixel ray. Check inward rays
+   from outermost posts, outward rays that should start on the outer DEM,
+   and pass coverage without gaps. Compare the last-column diagnostic
+   against the direct reference and replay lighting for the edge strata.
 
 ## If the change proceeds
 

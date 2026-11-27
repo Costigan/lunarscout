@@ -1,0 +1,846 @@
+{
+  "plan": {
+    "precision": "local",
+    "tiles": [
+      {
+        "tile_x": 27776,
+        "tile_y": 0,
+        "site": 4,
+        "stratum": "outermost_posts"
+      },
+      {
+        "tile_x": 26752,
+        "tile_y": 128,
+        "site": 36,
+        "stratum": "upper_right_edge"
+      },
+      {
+        "tile_x": 0,
+        "tile_y": 16768,
+        "site": 56,
+        "stratum": "other_edges"
+      },
+      {
+        "tile_x": 27776,
+        "tile_y": 10880,
+        "site": 103,
+        "stratum": "rugged_interior"
+      },
+      {
+        "tile_x": 512,
+        "tile_y": 10880,
+        "site": 191,
+        "stratum": "other_interior"
+      }
+    ],
+    "timed_rounds": 2,
+    "full_tile_limit_per_invocation": 24,
+    "device_smoke_ray_limit": 64,
+    "direct_prefix_sample_limit": 128,
+    "direct_perimeter_sample_limit": 131072,
+    "boundary_refinement_steps": 32,
+    "before": {
+      "stage": "before benchmark",
+      "device": {
+        "index": "0",
+        "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+        "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "utilization.gpu": "0",
+        "power.draw": "16.08",
+        "pstate": "P4"
+      },
+      "compute_pids": []
+    },
+    "source": {
+      "benchmark_lighting_candidate_gpu.py": "b84b02e814687d2b252e0b1bacf528bd75564df1ddce7903246f665a709ee759",
+      "horizon.py": "77b5332b0564a26442d442a3609d8bdb5fd378480fcd9877e3c964f3f420cd51",
+      "cuda_horizon_candidate.py": "bb57011430702df08db51120ac1ca27f693c9ecc60011564a1b1fef5c29e6eb3",
+      "cuda_backend.py": "021b86657fcddf20b4c4e3b78995434a0bc37fe748d7c4e73bda68ad7998edfe"
+    }
+  },
+  "summary": {
+    "precision": "local",
+    "paired_wall_ratios": [
+      2.627163126845643,
+      2.5373239671155092
+    ],
+    "median_ratio": 2.582243546980576,
+    "paired_steady_ratios": [
+      2.8634965858012693,
+      2.8247819949675983
+    ],
+    "time": {
+      "start": "2024-01-01T00:00:00.000000",
+      "last": "2031-12-31T22:00:00.000000",
+      "steps": 35064,
+      "step_hours": 2.0
+    },
+    "passes_under_2x": false,
+    "trials": [
+      {
+        "round": 1,
+        "method": "baseline",
+        "wall_seconds": 28.079329421991133,
+        "setup_seconds": 5.3589071949827485,
+        "pipeline": {
+          "skipped_patches": 0,
+          "wall_seconds": 22.720422227008385,
+          "preparation_seconds": 2.7518144829955418,
+          "compute_seconds": 37.987602403984056,
+          "finalization_seconds": 0.5220824359857943,
+          "write_seconds": 0.7743748760112794,
+          "maximum_prepared_queue_depth": 2,
+          "maximum_writer_queue_depth": 1,
+          "producer_enqueue_wait_seconds": [
+            1.4015007764101028e-05,
+            1.3344004401005805e-05,
+            8.86899942997843e-06,
+            7.773996912874281e-06,
+            3.9118317410029704
+          ],
+          "consumer_dequeue_wait_seconds": [
+            0.41468428599182516,
+            1.1218142290017568,
+            0.000168760001542978,
+            0.0006910680094733834,
+            0.00022802900639362633
+          ],
+          "writer_enqueue_wait_seconds": [
+            1.4258999726735055e-05,
+            1.3924989616498351e-05,
+            1.671000791247934e-05,
+            1.4899997040629387e-05,
+            1.4873003237880766e-05
+          ],
+          "writer_dequeue_wait_seconds": [
+            6.664791001006961,
+            1.253035469999304,
+            7.383267799988971,
+            0.8555882290092995,
+            5.266105425005662
+          ]
+        },
+        "before": {
+          "stage": "before round 1 baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "24.13",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "after": {
+          "stage": "after round 1 baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "100",
+            "power.draw": "117.01",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "output_bytes": 122764089,
+        "lighting_spot_checks": [
+          {
+            "site": 4,
+            "mean_abs_angle_deg": 0.07004957646131516,
+            "max_abs_angle_deg": 11.375157356262207,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 695,
+              "material": 286,
+              "material_sensitive": 286,
+              "relative_fail": 340,
+              "relative_fail_sensitive": 340,
+              "false_lit": 165,
+              "false_dark": 0,
+              "signed_sun_hours": 295.68880927711143,
+              "absolute_sun_hours": 296.2057002664951,
+              "reference_sun_hours": 24567.17847526603,
+              "production_sun_hours": 24862.867284543143
+            }
+          },
+          {
+            "site": 36,
+            "mean_abs_angle_deg": 0.023510687053203583,
+            "max_abs_angle_deg": 0.13647222518920898,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 403,
+              "material": 78,
+              "material_sensitive": 78,
+              "relative_fail": 156,
+              "relative_fail_sensitive": 156,
+              "false_lit": 15,
+              "false_dark": 0,
+              "signed_sun_hours": 18.68793362073484,
+              "absolute_sun_hours": 20.071838034986285,
+              "reference_sun_hours": 30463.68599189064,
+              "production_sun_hours": 30482.373925511376
+            }
+          },
+          {
+            "site": 56,
+            "mean_abs_angle_deg": 0.010780105367302895,
+            "max_abs_angle_deg": 0.14435672760009766,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 747,
+              "material": 134,
+              "material_sensitive": 134,
+              "relative_fail": 227,
+              "relative_fail_sensitive": 227,
+              "false_lit": 1,
+              "false_dark": 14,
+              "signed_sun_hours": -33.09264622008777,
+              "absolute_sun_hours": 40.924832415854326,
+              "reference_sun_hours": 23206.2204329675,
+              "production_sun_hours": 23173.127786747413
+            }
+          },
+          {
+            "site": 103,
+            "mean_abs_angle_deg": 0.0030201540794223547,
+            "max_abs_angle_deg": 0.14324378967285156,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 0,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 0,
+              "relative_fail_sensitive": 0,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.0,
+              "absolute_sun_hours": 0.0,
+              "reference_sun_hours": 0.0,
+              "production_sun_hours": 0.0
+            }
+          },
+          {
+            "site": 191,
+            "mean_abs_angle_deg": 0.0036472927313297987,
+            "max_abs_angle_deg": 0.06398677825927734,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 652,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 41,
+              "relative_fail_sensitive": 41,
+              "false_lit": 1,
+              "false_dark": 1,
+              "signed_sun_hours": 2.4370271172683715,
+              "absolute_sun_hours": 2.5741062506731396,
+              "reference_sun_hours": 23857.128711855665,
+              "production_sun_hours": 23859.56573897293
+            }
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "method": "candidate",
+        "wall_seconds": 73.76897888400708,
+        "setup_seconds": 8.709127409005305,
+        "pipeline": {
+          "skipped_patches": 0,
+          "wall_seconds": 65.05985147500178,
+          "preparation_seconds": 2.705284222975024,
+          "compute_seconds": 123.3590624690114,
+          "finalization_seconds": 0.5392556259757839,
+          "write_seconds": 0.5579668100253912,
+          "maximum_prepared_queue_depth": 2,
+          "maximum_writer_queue_depth": 1,
+          "producer_enqueue_wait_seconds": [
+            1.0652991477400064e-05,
+            1.1868003639392555e-05,
+            8.033006452023983e-06,
+            7.274007657542825e-06,
+            2.7321130089985672
+          ],
+          "consumer_dequeue_wait_seconds": [
+            0.37758385798952077,
+            0.8571510559995659,
+            0.0003034170076716691,
+            0.0004054589953739196,
+            0.0006400830025086179
+          ],
+          "writer_enqueue_wait_seconds": [
+            1.5780999092385173e-05,
+            1.1253010598011315e-05,
+            1.1677999282255769e-05,
+            1.4954988728277385e-05,
+            1.2504999176599085e-05
+          ],
+          "writer_dequeue_wait_seconds": [
+            5.440300080997986,
+            3.2582323209935566,
+            46.91034798300825,
+            3.4465726100024767,
+            4.904980376988533
+          ]
+        },
+        "before": {
+          "stage": "before round 1 candidate",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "37.30",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "after": {
+          "stage": "after round 1 candidate",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "100",
+            "power.draw": "113.52",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "output_bytes": 122169256,
+        "lighting_spot_checks": [
+          {
+            "site": 4,
+            "mean_abs_angle_deg": 0.0008091432973742485,
+            "max_abs_angle_deg": 0.008155345916748047,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 531,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 29,
+              "relative_fail_sensitive": 29,
+              "false_lit": 1,
+              "false_dark": 0,
+              "signed_sun_hours": 1.520392709877342,
+              "absolute_sun_hours": 1.5951864370144904,
+              "reference_sun_hours": 24567.17847526603,
+              "production_sun_hours": 24568.69886797591
+            }
+          },
+          {
+            "site": 36,
+            "mean_abs_angle_deg": 0.0009699392830953002,
+            "max_abs_angle_deg": 0.024845361709594727,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 388,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 27,
+              "relative_fail_sensitive": 27,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 1.7750849332951475,
+              "absolute_sun_hours": 2.069380395259941,
+              "reference_sun_hours": 30463.68599189064,
+              "production_sun_hours": 30465.461076823936
+            }
+          },
+          {
+            "site": 56,
+            "mean_abs_angle_deg": 0.0006931682000868022,
+            "max_abs_angle_deg": 0.012787163257598877,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 727,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 15,
+              "relative_fail_sensitive": 15,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 1.443312470219098,
+              "absolute_sun_hours": 1.8023062575375661,
+              "reference_sun_hours": 23206.2204329675,
+              "production_sun_hours": 23207.66374543772
+            }
+          },
+          {
+            "site": 103,
+            "mean_abs_angle_deg": 0.0011810163268819451,
+            "max_abs_angle_deg": 0.1261749267578125,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 0,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 0,
+              "relative_fail_sensitive": 0,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.0,
+              "absolute_sun_hours": 0.0,
+              "reference_sun_hours": 0.0,
+              "production_sun_hours": 0.0
+            }
+          },
+          {
+            "site": 191,
+            "mean_abs_angle_deg": 0.0008451065514236689,
+            "max_abs_angle_deg": 0.014206647872924805,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 652,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 41,
+              "relative_fail_sensitive": 41,
+              "false_lit": 1,
+              "false_dark": 0,
+              "signed_sun_hours": 2.479131644447989,
+              "absolute_sun_hours": 2.594877218683905,
+              "reference_sun_hours": 23857.128711855665,
+              "production_sun_hours": 23859.60784350011
+            }
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "method": "candidate",
+        "wall_seconds": 71.55588060100854,
+        "setup_seconds": 6.034457182016922,
+        "pipeline": {
+          "skipped_patches": 0,
+          "wall_seconds": 65.52142341899162,
+          "preparation_seconds": 2.682300634973217,
+          "compute_seconds": 124.23990677401889,
+          "finalization_seconds": 0.525307955002063,
+          "write_seconds": 0.5632709530036664,
+          "maximum_prepared_queue_depth": 2,
+          "maximum_writer_queue_depth": 1,
+          "producer_enqueue_wait_seconds": [
+            1.1239011655561626e-05,
+            1.2794000213034451e-05,
+            7.4390118243172765e-06,
+            7.69399048294872e-06,
+            2.7855962379981065
+          ],
+          "consumer_dequeue_wait_seconds": [
+            0.3855101190129062,
+            0.8670547850051662,
+            0.00036349099536892027,
+            0.0002581709995865822,
+            0.0002072060015052557
+          ],
+          "writer_enqueue_wait_seconds": [
+            1.2959993910044432e-05,
+            1.3409997336566448e-05,
+            1.7035999917425215e-05,
+            1.4716992154717445e-05,
+            1.4370001736097038e-05
+          ],
+          "writer_dequeue_wait_seconds": [
+            5.469943250995129,
+            3.4148707929998636,
+            47.15431308900588,
+            3.4672958299925085,
+            4.92504010599805
+          ]
+        },
+        "before": {
+          "stage": "before round 2 candidate",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "32.37",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "after": {
+          "stage": "after round 2 candidate",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "100",
+            "power.draw": "110.48",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "output_bytes": 122169256,
+        "lighting_spot_checks": [
+          {
+            "site": 4,
+            "mean_abs_angle_deg": 0.0008091432973742485,
+            "max_abs_angle_deg": 0.008155345916748047,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 531,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 29,
+              "relative_fail_sensitive": 29,
+              "false_lit": 1,
+              "false_dark": 0,
+              "signed_sun_hours": 1.520392709877342,
+              "absolute_sun_hours": 1.5951864370144904,
+              "reference_sun_hours": 24567.17847526603,
+              "production_sun_hours": 24568.69886797591
+            }
+          },
+          {
+            "site": 36,
+            "mean_abs_angle_deg": 0.0009699392830953002,
+            "max_abs_angle_deg": 0.024845361709594727,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 388,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 27,
+              "relative_fail_sensitive": 27,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 1.7750849332951475,
+              "absolute_sun_hours": 2.069380395259941,
+              "reference_sun_hours": 30463.68599189064,
+              "production_sun_hours": 30465.461076823936
+            }
+          },
+          {
+            "site": 56,
+            "mean_abs_angle_deg": 0.0006931682000868022,
+            "max_abs_angle_deg": 0.012787163257598877,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 727,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 15,
+              "relative_fail_sensitive": 15,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 1.443312470219098,
+              "absolute_sun_hours": 1.8023062575375661,
+              "reference_sun_hours": 23206.2204329675,
+              "production_sun_hours": 23207.66374543772
+            }
+          },
+          {
+            "site": 103,
+            "mean_abs_angle_deg": 0.0011810163268819451,
+            "max_abs_angle_deg": 0.1261749267578125,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 0,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 0,
+              "relative_fail_sensitive": 0,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.0,
+              "absolute_sun_hours": 0.0,
+              "reference_sun_hours": 0.0,
+              "production_sun_hours": 0.0
+            }
+          },
+          {
+            "site": 191,
+            "mean_abs_angle_deg": 0.0008451065514236689,
+            "max_abs_angle_deg": 0.014206647872924805,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 652,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 41,
+              "relative_fail_sensitive": 41,
+              "false_lit": 1,
+              "false_dark": 0,
+              "signed_sun_hours": 2.479131644447989,
+              "absolute_sun_hours": 2.594877218683905,
+              "reference_sun_hours": 23857.128711855665,
+              "production_sun_hours": 23859.60784350011
+            }
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "method": "baseline",
+        "wall_seconds": 28.20131821099494,
+        "setup_seconds": 5.0061040189903,
+        "pipeline": {
+          "skipped_patches": 0,
+          "wall_seconds": 23.19521419200464,
+          "preparation_seconds": 3.176438964990666,
+          "compute_seconds": 38.60967859502125,
+          "finalization_seconds": 0.5152673100092215,
+          "write_seconds": 0.5858905260101892,
+          "maximum_prepared_queue_depth": 2,
+          "maximum_writer_queue_depth": 1,
+          "producer_enqueue_wait_seconds": [
+            1.3112003216519952e-05,
+            1.1405005352571607e-05,
+            9.509007213637233e-06,
+            8.931005140766501e-06,
+            3.6901926930004265
+          ],
+          "consumer_dequeue_wait_seconds": [
+            0.42755018299794756,
+            1.3405288829962956,
+            0.00021764700068160892,
+            0.00029647200426552445,
+            0.00021289299183990806
+          ],
+          "writer_enqueue_wait_seconds": [
+            1.3967000995762646e-05,
+            1.4388002455234528e-05,
+            1.436899765394628e-05,
+            1.3892000424675643e-05,
+            1.5753001207485795e-05
+          ],
+          "writer_dequeue_wait_seconds": [
+            6.868725584005006,
+            1.4303296199941542,
+            7.514839954004856,
+            0.9284237230021972,
+            5.35061145099462
+          ]
+        },
+        "before": {
+          "stage": "before round 2 baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "0",
+            "power.draw": "43.17",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "after": {
+          "stage": "after round 2 baseline",
+          "device": {
+            "index": "0",
+            "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+            "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+            "utilization.gpu": "57",
+            "power.draw": "113.86",
+            "pstate": "P0"
+          },
+          "compute_pids": [
+            "190277"
+          ]
+        },
+        "output_bytes": 122764089,
+        "lighting_spot_checks": [
+          {
+            "site": 4,
+            "mean_abs_angle_deg": 0.07004957646131516,
+            "max_abs_angle_deg": 11.375157356262207,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 695,
+              "material": 286,
+              "material_sensitive": 286,
+              "relative_fail": 340,
+              "relative_fail_sensitive": 340,
+              "false_lit": 165,
+              "false_dark": 0,
+              "signed_sun_hours": 295.68880927711143,
+              "absolute_sun_hours": 296.2057002664951,
+              "reference_sun_hours": 24567.17847526603,
+              "production_sun_hours": 24862.867284543143
+            }
+          },
+          {
+            "site": 36,
+            "mean_abs_angle_deg": 0.023510687053203583,
+            "max_abs_angle_deg": 0.13647222518920898,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 403,
+              "material": 78,
+              "material_sensitive": 78,
+              "relative_fail": 156,
+              "relative_fail_sensitive": 156,
+              "false_lit": 15,
+              "false_dark": 0,
+              "signed_sun_hours": 18.68793362073484,
+              "absolute_sun_hours": 20.071838034986285,
+              "reference_sun_hours": 30463.68599189064,
+              "production_sun_hours": 30482.373925511376
+            }
+          },
+          {
+            "site": 56,
+            "mean_abs_angle_deg": 0.010780105367302895,
+            "max_abs_angle_deg": 0.14435672760009766,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 747,
+              "material": 134,
+              "material_sensitive": 134,
+              "relative_fail": 227,
+              "relative_fail_sensitive": 227,
+              "false_lit": 1,
+              "false_dark": 14,
+              "signed_sun_hours": -33.09264622008777,
+              "absolute_sun_hours": 40.924832415854326,
+              "reference_sun_hours": 23206.2204329675,
+              "production_sun_hours": 23173.127786747413
+            }
+          },
+          {
+            "site": 103,
+            "mean_abs_angle_deg": 0.0030201540794223547,
+            "max_abs_angle_deg": 0.14324378967285156,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 0,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 0,
+              "relative_fail_sensitive": 0,
+              "false_lit": 0,
+              "false_dark": 0,
+              "signed_sun_hours": 0.0,
+              "absolute_sun_hours": 0.0,
+              "reference_sun_hours": 0.0,
+              "production_sun_hours": 0.0
+            }
+          },
+          {
+            "site": 191,
+            "mean_abs_angle_deg": 0.0036472927313297987,
+            "max_abs_angle_deg": 0.06398677825927734,
+            "sunlight": {
+              "steps": 35064,
+              "sensitive": 652,
+              "material": 0,
+              "material_sensitive": 0,
+              "relative_fail": 41,
+              "relative_fail_sensitive": 41,
+              "false_lit": 1,
+              "false_dark": 1,
+              "signed_sun_hours": 2.4370271172683715,
+              "absolute_sun_hours": 2.5741062506731396,
+              "reference_sun_hours": 23857.128711855665,
+              "production_sun_hours": 23859.56573897293
+            }
+          }
+        ]
+      }
+    ],
+    "pole_special_tiles": 0
+  },
+  "smoke": {
+    "stage": "device-smoke",
+    "precision": "local",
+    "before": {
+      "stage": "before device-smoke",
+      "device": {
+        "index": "0",
+        "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+        "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "utilization.gpu": "8",
+        "power.draw": "23.62",
+        "pstate": "P5"
+      },
+      "compute_pids": [],
+      "graphics_pids": [
+        "5013"
+      ]
+    },
+    "after": {
+      "stage": "after device-smoke",
+      "device": {
+        "index": "0",
+        "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+        "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "utilization.gpu": "0",
+        "power.draw": "24.34",
+        "pstate": "P0"
+      },
+      "compute_pids": [
+        "189855"
+      ]
+    },
+    "checks": {
+      "rays": 64,
+      "dem_passes": 2,
+      "direct_slope_delta": 4.41123670785748e-08,
+      "candidate_angle_delta_deg": 5.958692304020019e-07
+    },
+    "source": {
+      "benchmark_lighting_candidate_gpu.py": "b84b02e814687d2b252e0b1bacf528bd75564df1ddce7903246f665a709ee759",
+      "horizon.py": "77b5332b0564a26442d442a3609d8bdb5fd378480fcd9877e3c964f3f420cd51",
+      "cuda_horizon_candidate.py": "bb57011430702df08db51120ac1ca27f693c9ecc60011564a1b1fef5c29e6eb3",
+      "cuda_backend.py": "021b86657fcddf20b4c4e3b78995434a0bc37fe748d7c4e73bda68ad7998edfe"
+    }
+  },
+  "repeated_tile_hashes": {
+    "baseline": {
+      "tiles": 5,
+      "all_identical": true,
+      "round_1": {
+        "16768/horizon_16768_00000_000.cbin": "e236e2fe3a2e354bb6b50b3adc0fe5a10ac9303fca9f0ef61831e33b538d7fb1",
+        "10880/horizon_10880_00512_000.cbin": "5983e81167577b974e6d8d80b23b2f8c4dc6a3f2265d939581f475c8e6f6d430",
+        "10880/horizon_10880_27776_000.cbin": "1620ae3ae039600587f97029a85b5876e2b08620773d80c0c2bcea6c243b11b5",
+        "00000/horizon_00000_27776_000.cbin": "1fae2bd6aefe3d22aaad087106d7861a1a5be513c1a0f93e20230ddf431cd2c9",
+        "00128/horizon_00128_26752_000.cbin": "d95eebe4bd4b031a24efc1c779e555b9b8243defb9c450f775d166d1e83e679d"
+      },
+      "round_2": {
+        "16768/horizon_16768_00000_000.cbin": "e236e2fe3a2e354bb6b50b3adc0fe5a10ac9303fca9f0ef61831e33b538d7fb1",
+        "10880/horizon_10880_00512_000.cbin": "5983e81167577b974e6d8d80b23b2f8c4dc6a3f2265d939581f475c8e6f6d430",
+        "10880/horizon_10880_27776_000.cbin": "1620ae3ae039600587f97029a85b5876e2b08620773d80c0c2bcea6c243b11b5",
+        "00000/horizon_00000_27776_000.cbin": "1fae2bd6aefe3d22aaad087106d7861a1a5be513c1a0f93e20230ddf431cd2c9",
+        "00128/horizon_00128_26752_000.cbin": "d95eebe4bd4b031a24efc1c779e555b9b8243defb9c450f775d166d1e83e679d"
+      }
+    },
+    "candidate": {
+      "tiles": 5,
+      "all_identical": true,
+      "round_1": {
+        "16768/horizon_16768_00000_000.cbin": "8d7ff9736d2c397b768cb5be8a21ad5a33643c06a554340705abc61fe23db4c9",
+        "10880/horizon_10880_00512_000.cbin": "eb89dc6349f4fcddea442ff76f55d2968b22ae7501facd8701665279356ca4c3",
+        "10880/horizon_10880_27776_000.cbin": "7fc35d926f6dc169569009c9a47a0ec1268b15a35a8365a9303b29652926fd36",
+        "00000/horizon_00000_27776_000.cbin": "05647cb0c8061ab7987d8c0ba9db787aa185e41abaa93d2a4a2258b51d61e85e",
+        "00128/horizon_00128_26752_000.cbin": "bffd5b5c78ba8b0306d199605aa9664e17d326f0e336c916adb80d45081811cb"
+      },
+      "round_2": {
+        "16768/horizon_16768_00000_000.cbin": "8d7ff9736d2c397b768cb5be8a21ad5a33643c06a554340705abc61fe23db4c9",
+        "10880/horizon_10880_00512_000.cbin": "eb89dc6349f4fcddea442ff76f55d2968b22ae7501facd8701665279356ca4c3",
+        "10880/horizon_10880_27776_000.cbin": "7fc35d926f6dc169569009c9a47a0ec1268b15a35a8365a9303b29652926fd36",
+        "00000/horizon_00000_27776_000.cbin": "05647cb0c8061ab7987d8c0ba9db787aa185e41abaa93d2a4a2258b51d61e85e",
+        "00128/horizon_00128_26752_000.cbin": "bffd5b5c78ba8b0306d199605aa9664e17d326f0e336c916adb80d45081811cb"
+      }
+    }
+  }
+}

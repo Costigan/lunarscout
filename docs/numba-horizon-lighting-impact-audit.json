@@ -1,0 +1,6018 @@
+{
+  "source": "/e/lunar_analyst_scenarios/70south/safe_havens/lighting_check/lighting_check.json",
+  "source_format": "lunarscout-safe-haven-lighting-check-v1",
+  "settings": {
+    "window_days": 15.0,
+    "horizon_tolerance_deg": 0.3,
+    "explaining_shifts_deg": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "arithmetic_tolerance": 0.001,
+    "near_horizon_deg": 3.0,
+    "flat_basis": "patch_centre",
+    "trace": {
+      "near_range_m": 5000.0,
+      "near_step_fraction": 0.05,
+      "far_step_fraction": 0.25,
+      "chunk_samples": 16384,
+      "max_range_m": 1000000.0
+    },
+    "seeds": 40,
+    "non_havens": 8,
+    "random_seed": 0,
+    "survival_limit_hours": 72.0,
+    "region": "all",
+    "edge_band_pixels": 256,
+    "seeds_in_region": 483827
+  },
+  "elapsed_seconds": 627.7023233369982,
+  "pixel_count": 48,
+  "seed_count": 40,
+  "non_haven_count": 8,
+  "seed_verdicts": {
+    "match": 15,
+    "within_tolerance": 19,
+    "differs": 6
+  },
+  "non_haven_verdicts": {
+    "match": 8
+  },
+  "planes": {
+    "lit_partial": {
+      "pixel_count": 48,
+      "pixels_with_any_stored_reference_difference": 26,
+      "differing_steps": 92,
+      "unexplained_steps_at_0_3deg": 21,
+      "steps_compared": 22377,
+      "stored_vs_production_differences": 0
+    },
+    "lit_full": {
+      "pixel_count": 48,
+      "pixels_with_any_stored_reference_difference": 25,
+      "differing_steps": 123,
+      "unexplained_steps_at_0_3deg": 11,
+      "steps_compared": 22377,
+      "stored_vs_production_differences": 0
+    },
+    "earth_visible": {
+      "pixel_count": 48,
+      "pixels_with_any_stored_reference_difference": 25,
+      "differing_steps": 149,
+      "unexplained_steps_at_0_3deg": 66,
+      "steps_compared": 22377,
+      "stored_vs_production_differences": 0
+    }
+  },
+  "horizon_summary": {
+    "pixels": 48,
+    "relevant_max_abs_deg": 2.316387176513672,
+    "relevant_median_of_max_abs_deg": 0.20747756958007812,
+    "relevant_mean_signed_deg": -0.02988889115434797
+  },
+  "pixels": [
+    {
+      "kind": "haven",
+      "seed_id": 210034,
+      "month": "2027-06",
+      "row": 8398,
+      "column": 22246,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2027",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -1.798709511756897,
+        "reference_max_deg": 17.938365936279297,
+        "all_mean_abs_deg": 0.2269713032910709,
+        "all_max_abs_deg": 1.0068683624267578,
+        "all_mean_signed_deg": 0.22577114862417855,
+        "relevant_bins": 73,
+        "relevant_max_abs_deg": 0.02896517515182495,
+        "relevant_mean_signed_deg": 0.0005256592787240875
+      },
+      "window": {
+        "first_utc": "2027-05-27T02:00:00.000000Z",
+        "last_utc": "2027-07-05T08:00:00.000000Z",
+        "steps": 472
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 472,
+          "stored_set": 152,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 472,
+          "stored_set": 150,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 472,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-06-11T02:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T10:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-06-11T02:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T10:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 15085,
+        "outage_last": 15196
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-06-11T02:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T10:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 15085,
+        "outage_last": 15196
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-06-11T08:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 15088,
+        "outage_last": 15193
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-06-10T20:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 15082,
+        "outage_last": 15200
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.649813130992698,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 466277,
+      "month": "2031-07",
+      "row": 15367,
+      "column": 13702,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2031",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.6343703269958496,
+        "reference_max_deg": 2.022125720977783,
+        "all_mean_abs_deg": 0.019784027219672377,
+        "all_max_abs_deg": 0.2428966760635376,
+        "all_mean_signed_deg": -0.0162730814022426,
+        "relevant_bins": 555,
+        "relevant_max_abs_deg": 0.2389543056488037,
+        "relevant_mean_signed_deg": -0.01666736099869013
+      },
+      "window": {
+        "first_utc": "2031-06-28T00:00:00.000000Z",
+        "last_utc": "2031-08-14T06:00:00.000000Z",
+        "steps": 568
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 568,
+          "stored_set": 563,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 568,
+          "stored_set": 557,
+          "stored_vs_production": 0,
+          "production_vs_reference": 16,
+          "stored_vs_reference": 16,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 568,
+          "stored_set": 236,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 10.0,
+        "outage_start_utc": "2031-07-13T00:00:00.000000Z",
+        "outage_end_utc": "2031-07-30T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 10.0,
+        "outage_start_utc": "2031-07-13T00:00:00.000000Z",
+        "outage_end_utc": "2031-07-30T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 33000,
+        "outage_last": 33207
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 10.0,
+        "outage_start_utc": "2031-07-13T00:00:00.000000Z",
+        "outage_end_utc": "2031-07-30T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 33000,
+        "outage_last": 33207
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2031-07-13T04:00:00.000000Z",
+        "outage_end_utc": "2031-07-30T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 33002,
+        "outage_last": 33204
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 20.0,
+        "outage_start_utc": "2031-07-12T18:00:00.000000Z",
+        "outage_end_utc": "2031-07-30T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 32997,
+        "outage_last": 33209
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.937854325995431,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 418887,
+      "month": "2030-10",
+      "row": 15495,
+      "column": 15066,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2030",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -2.6555469036102295,
+        "reference_max_deg": 1.9069653749465942,
+        "all_mean_abs_deg": 0.034716864755884876,
+        "all_max_abs_deg": 0.4191880226135254,
+        "all_mean_signed_deg": -0.02680312068138543,
+        "relevant_bins": 497,
+        "relevant_max_abs_deg": 0.4098837375640869,
+        "relevant_mean_signed_deg": -0.02490889987584121
+      },
+      "window": {
+        "first_utc": "2030-09-29T08:00:00.000000Z",
+        "last_utc": "2030-11-14T06:00:00.000000Z",
+        "steps": 552
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 552,
+          "stored_set": 534,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 552,
+          "stored_set": 508,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 552,
+          "stored_set": 269,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 36.0,
+        "outage_start_utc": "2030-10-14T08:00:00.000000Z",
+        "outage_end_utc": "2030-10-30T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 36.0,
+        "outage_start_utc": "2030-10-14T08:00:00.000000Z",
+        "outage_end_utc": "2030-10-30T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 29740,
+        "outage_last": 29931
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 38.0,
+        "outage_start_utc": "2030-10-14T08:00:00.000000Z",
+        "outage_end_utc": "2030-10-30T06:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 29740,
+        "outage_last": 29930
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 24.0,
+        "outage_start_utc": "2030-10-14T14:00:00.000000Z",
+        "outage_end_utc": "2030-10-30T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 29743,
+        "outage_last": 29928
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 78.0,
+        "outage_start_utc": "2030-10-14T02:00:00.000000Z",
+        "outage_end_utc": "2030-10-30T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 29737,
+        "outage_last": 29933
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.144876692997059,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 151926,
+      "month": "2026-07",
+      "row": 6912,
+      "column": 9734,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2026",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -4.496660232543945,
+        "reference_max_deg": 19.682552337646484,
+        "all_mean_abs_deg": 0.19102592971563961,
+        "all_max_abs_deg": 1.2961921691894531,
+        "all_mean_signed_deg": 0.17937018403705832,
+        "relevant_bins": 68,
+        "relevant_max_abs_deg": 0.06601089239120483,
+        "relevant_mean_signed_deg": 0.002284615574514165
+      },
+      "window": {
+        "first_utc": "2026-07-08T20:00:00.000000Z",
+        "last_utc": "2026-08-07T20:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 171,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 169,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2026-07-23T20:00:00.000000Z",
+        "outage_end_utc": "2026-07-23T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2026-07-23T20:00:00.000000Z",
+        "outage_end_utc": "2026-07-23T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11218,
+        "outage_last": 11218
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2026-07-23T20:00:00.000000Z",
+        "outage_end_utc": "2026-07-23T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11218,
+        "outage_last": 11218
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2026-07-23T20:00:00.000000Z",
+        "outage_end_utc": "2026-07-23T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11218,
+        "outage_last": 11218
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 372.0,
+        "outage_start_utc": "2026-07-22T06:00:00.000000Z",
+        "outage_end_utc": "2026-07-24T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 11199,
+        "outage_last": 11228
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.599979067992535,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 245130,
+      "month": "2028-02",
+      "row": 12328,
+      "column": 28407,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2028",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.966135025024414,
+        "reference_max_deg": 8.212364196777344,
+        "all_mean_abs_deg": 0.018484409127914762,
+        "all_max_abs_deg": 0.48612886667251587,
+        "all_mean_signed_deg": 0.0011753646621299493,
+        "relevant_bins": 108,
+        "relevant_max_abs_deg": 0.48612886667251587,
+        "relevant_mean_signed_deg": -0.013805310379851747
+      },
+      "window": {
+        "first_utc": "2028-01-23T14:00:00.000000Z",
+        "last_utc": "2028-02-24T00:00:00.000000Z",
+        "steps": 378
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 378,
+          "stored_set": 146,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 378,
+          "stored_set": 141,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 378,
+          "stored_set": 169,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-02-07T14:00:00.000000Z",
+        "outage_end_utc": "2028-02-09T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-02-07T14:00:00.000000Z",
+        "outage_end_utc": "2028-02-09T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 17983,
+        "outage_last": 18000
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-02-07T14:00:00.000000Z",
+        "outage_end_utc": "2028-02-09T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 17983,
+        "outage_last": 18001
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-02-07T16:00:00.000000Z",
+        "outage_end_utc": "2028-02-08T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 17984,
+        "outage_last": 17997
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 434.0,
+        "outage_start_utc": "2028-02-07T10:00:00.000000Z",
+        "outage_end_utc": "2028-02-22T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17981,
+        "outage_last": 18163
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 12.235144379999838,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 356656,
+      "month": "2029-10",
+      "row": 9098,
+      "column": 15158,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2029",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -4.330776691436768,
+        "reference_max_deg": 3.8071587085723877,
+        "all_mean_abs_deg": 0.025770122109032755,
+        "all_max_abs_deg": 0.4784586429595947,
+        "all_mean_signed_deg": -0.020992875115997674,
+        "relevant_bins": 506,
+        "relevant_max_abs_deg": 0.44614124298095703,
+        "relevant_mean_signed_deg": -0.017553365292403065
+      },
+      "window": {
+        "first_utc": "2029-10-11T14:00:00.000000Z",
+        "last_utc": "2029-11-24T16:00:00.000000Z",
+        "steps": 530
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 530,
+          "stored_set": 397,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 530,
+          "stored_set": 372,
+          "stored_vs_production": 0,
+          "production_vs_reference": 4,
+          "stored_vs_reference": 4,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 530,
+          "stored_set": 313,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 70.0,
+        "outage_start_utc": "2029-10-26T14:00:00.000000Z",
+        "outage_end_utc": "2029-11-09T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 70.0,
+        "outage_start_utc": "2029-10-26T14:00:00.000000Z",
+        "outage_end_utc": "2029-11-09T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25507,
+        "outage_last": 25676
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 70.0,
+        "outage_start_utc": "2029-10-26T14:00:00.000000Z",
+        "outage_end_utc": "2029-11-09T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25507,
+        "outage_last": 25675
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 58.0,
+        "outage_start_utc": "2029-10-26T18:00:00.000000Z",
+        "outage_end_utc": "2029-11-09T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25509,
+        "outage_last": 25673
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 80.0,
+        "outage_start_utc": "2029-10-26T08:00:00.000000Z",
+        "outage_end_utc": "2029-11-09T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25504,
+        "outage_last": 25678
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.862125031999312,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 95244,
+      "month": "2025-08",
+      "row": 1420,
+      "column": 13312,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2025",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -1.6534805297851562,
+        "reference_max_deg": 7.149435043334961,
+        "all_mean_abs_deg": 0.01233964539593823,
+        "all_max_abs_deg": 0.11385416984558105,
+        "all_mean_signed_deg": 0.0052687153664818555,
+        "relevant_bins": 80,
+        "relevant_max_abs_deg": 0.11385416984558105,
+        "relevant_mean_signed_deg": -0.008024092728737742
+      },
+      "window": {
+        "first_utc": "2025-07-20T20:00:00.000000Z",
+        "last_utc": "2025-08-19T20:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 150,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 146,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-08-04T20:00:00.000000Z",
+        "outage_end_utc": "2025-08-04T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-08-04T20:00:00.000000Z",
+        "outage_end_utc": "2025-08-04T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 6982,
+        "outage_last": 6982
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-08-04T20:00:00.000000Z",
+        "outage_end_utc": "2025-08-04T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 6982,
+        "outage_last": 6982
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-08-04T20:00:00.000000Z",
+        "outage_end_utc": "2025-08-04T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 6982,
+        "outage_last": 6982
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-08-04T20:00:00.000000Z",
+        "outage_end_utc": "2025-08-04T22:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 6982,
+        "outage_last": 6982
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 12.244188512995606,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 228968,
+      "month": "2027-11",
+      "row": 9125,
+      "column": 15421,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2027",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.7694437503814697,
+        "reference_max_deg": 4.281457901000977,
+        "all_mean_abs_deg": 0.029309540099994695,
+        "all_max_abs_deg": 0.2609764337539673,
+        "all_mean_signed_deg": -0.01721828954856998,
+        "relevant_bins": 462,
+        "relevant_max_abs_deg": 0.2609764337539673,
+        "relevant_mean_signed_deg": -0.013565266875800116
+      },
+      "window": {
+        "first_utc": "2027-11-02T20:00:00.000000Z",
+        "last_utc": "2027-12-19T16:00:00.000000Z",
+        "steps": 563
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 563,
+          "stored_set": 559,
+          "stored_vs_production": 0,
+          "production_vs_reference": 5,
+          "stored_vs_reference": 5,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 563,
+          "stored_set": 477,
+          "stored_vs_production": 0,
+          "production_vs_reference": 5,
+          "stored_vs_reference": 5,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 563,
+          "stored_set": 246,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 10.0,
+        "outage_start_utc": "2027-11-17T20:00:00.000000Z",
+        "outage_end_utc": "2027-12-04T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 10.0,
+        "outage_start_utc": "2027-11-17T20:00:00.000000Z",
+        "outage_end_utc": "2027-12-04T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17002,
+        "outage_last": 17204
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 18.0,
+        "outage_start_utc": "2027-11-17T20:00:00.000000Z",
+        "outage_end_utc": "2027-12-04T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17002,
+        "outage_last": 17204
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-11-18T00:00:00.000000Z",
+        "outage_end_utc": "2027-12-04T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 17004,
+        "outage_last": 17201
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 174.0,
+        "outage_start_utc": "2027-11-17T16:00:00.000000Z",
+        "outage_end_utc": "2027-12-05T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17000,
+        "outage_last": 17207
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.835130260995356,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 34015,
+      "month": "2024-07",
+      "row": 8191,
+      "column": 13325,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2024",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -2.9025251865386963,
+        "reference_max_deg": 15.004522323608398,
+        "all_mean_abs_deg": 0.0479771399107752,
+        "all_max_abs_deg": 0.5593681335449219,
+        "all_mean_signed_deg": -0.0027106701926337944,
+        "relevant_bins": 123,
+        "relevant_max_abs_deg": 0.06282567977905273,
+        "relevant_mean_signed_deg": -0.0006877894672315295
+      },
+      "window": {
+        "first_utc": "2024-07-01T00:00:00.000000Z",
+        "last_utc": "2024-08-08T02:00:00.000000Z",
+        "steps": 458
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 458,
+          "stored_set": 133,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 458,
+          "stored_set": 129,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 458,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-07-16T00:00:00.000000Z",
+        "outage_end_utc": "2024-07-24T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-07-16T00:00:00.000000Z",
+        "outage_end_utc": "2024-07-24T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 2364,
+        "outage_last": 2461
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-07-16T00:00:00.000000Z",
+        "outage_end_utc": "2024-07-24T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 2364,
+        "outage_last": 2461
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-07-16T06:00:00.000000Z",
+        "outage_end_utc": "2024-07-23T22:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 2367,
+        "outage_last": 2458
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 446.0,
+        "outage_start_utc": "2024-07-15T18:00:00.000000Z",
+        "outage_end_utc": "2024-07-24T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 2361,
+        "outage_last": 2464
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.738510224997299,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 63483,
+      "month": "2025-02",
+      "row": 15038,
+      "column": 15418,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2025",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -1.6123257875442505,
+        "reference_max_deg": 7.661057949066162,
+        "all_mean_abs_deg": 0.04532652221811683,
+        "all_max_abs_deg": 0.4228529930114746,
+        "all_mean_signed_deg": -0.02626997585341289,
+        "relevant_bins": 340,
+        "relevant_max_abs_deg": 0.19527053833007812,
+        "relevant_mean_signed_deg": -0.023858818310477276
+      },
+      "window": {
+        "first_utc": "2025-01-29T04:00:00.000000Z",
+        "last_utc": "2025-03-17T18:00:00.000000Z",
+        "steps": 572
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 572,
+          "stored_set": 286,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 572,
+          "stored_set": 265,
+          "stored_vs_production": 0,
+          "production_vs_reference": 5,
+          "stored_vs_reference": 5,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 572,
+          "stored_set": 230,
+          "stored_vs_production": 0,
+          "production_vs_reference": 6,
+          "stored_vs_reference": 6,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 40.0,
+        "outage_start_utc": "2025-02-13T04:00:00.000000Z",
+        "outage_end_utc": "2025-03-02T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 40.0,
+        "outage_start_utc": "2025-02-13T04:00:00.000000Z",
+        "outage_end_utc": "2025-03-02T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4910,
+        "outage_last": 5121
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 40.0,
+        "outage_start_utc": "2025-02-13T02:00:00.000000Z",
+        "outage_end_utc": "2025-03-02T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4909,
+        "outage_last": 5122
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 36.0,
+        "outage_start_utc": "2025-02-13T08:00:00.000000Z",
+        "outage_end_utc": "2025-03-02T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4912,
+        "outage_last": 5120
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 278.0,
+        "outage_start_utc": "2025-02-12T20:00:00.000000Z",
+        "outage_end_utc": "2025-03-03T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4906,
+        "outage_last": 5125
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.1972123170126,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 40075,
+      "month": "2024-08",
+      "row": 6425,
+      "column": 9984,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": ">24",
+        "year": "2024",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -3.116835594177246,
+        "reference_max_deg": 14.099538803100586,
+        "all_mean_abs_deg": 0.045952517014100316,
+        "all_max_abs_deg": 0.4928865432739258,
+        "all_mean_signed_deg": 0.02605857058014307,
+        "relevant_bins": 100,
+        "relevant_max_abs_deg": 0.10111141204833984,
+        "relevant_mean_signed_deg": 0.0009376437962055206
+      },
+      "window": {
+        "first_utc": "2024-08-01T10:00:00.000000Z",
+        "last_utc": "2024-08-31T10:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 122,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 110,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 42.0,
+        "outage_start_utc": "2024-08-16T10:00:00.000000Z",
+        "outage_end_utc": "2024-08-16T12:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 42.0,
+        "outage_start_utc": "2024-08-16T10:00:00.000000Z",
+        "outage_end_utc": "2024-08-16T12:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 2741,
+        "outage_last": 2741
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 42.0,
+        "outage_start_utc": "2024-08-16T10:00:00.000000Z",
+        "outage_end_utc": "2024-08-16T12:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 2741,
+        "outage_last": 2741
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 38.0,
+        "outage_start_utc": "2024-08-16T10:00:00.000000Z",
+        "outage_end_utc": "2024-08-16T12:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 2741,
+        "outage_last": 2741
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 498.0,
+        "outage_start_utc": "2024-08-15T12:00:00.000000Z",
+        "outage_end_utc": "2024-08-17T06:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 2730,
+        "outage_last": 2750
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.220578600012232,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 468928,
+      "month": "2031-08",
+      "row": 10131,
+      "column": 13031,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2031",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.3897628784179688,
+        "reference_max_deg": 2.2106430530548096,
+        "all_mean_abs_deg": 0.07840445698574412,
+        "all_max_abs_deg": 0.7582930326461792,
+        "all_mean_signed_deg": -0.07679557672571617,
+        "relevant_bins": 337,
+        "relevant_max_abs_deg": 0.752360463142395,
+        "relevant_mean_signed_deg": -0.07808567601247782
+      },
+      "window": {
+        "first_utc": "2031-07-28T08:00:00.000000Z",
+        "last_utc": "2031-09-07T08:00:00.000000Z",
+        "steps": 493
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 493,
+          "stored_set": 461,
+          "stored_vs_production": 0,
+          "production_vs_reference": 23,
+          "stored_vs_reference": 23,
+          "unexplained_vs_reference": 16,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2031-08-21T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T08:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T12:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T14:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-21T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-22T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-22T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-22T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2031-08-22T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            }
+          ]
+        },
+        {
+          "plane": "lit_full",
+          "steps": 493,
+          "stored_set": 400,
+          "stored_vs_production": 0,
+          "production_vs_reference": 12,
+          "stored_vs_reference": 12,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 493,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2031-08-12T08:00:00.000000Z",
+        "outage_end_utc": "2031-08-23T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2031-08-12T08:00:00.000000Z",
+        "outage_end_utc": "2031-08-23T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 33364,
+        "outage_last": 33496
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 68.0,
+        "outage_start_utc": "2031-08-12T08:00:00.000000Z",
+        "outage_end_utc": "2031-08-23T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 33364,
+        "outage_last": 33496
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 38.0,
+        "outage_start_utc": "2031-08-12T14:00:00.000000Z",
+        "outage_end_utc": "2031-08-23T06:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 33367,
+        "outage_last": 33494
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 92.0,
+        "outage_start_utc": "2031-08-12T04:00:00.000000Z",
+        "outage_end_utc": "2031-08-23T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 33362,
+        "outage_last": 33499
+      },
+      "outcome_verdict": "differs",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 1.0,
+      "seconds": 14.093121105004684,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 298393,
+      "month": "2028-12",
+      "row": 9516,
+      "column": 19485,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2028",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -5.276249408721924,
+        "reference_max_deg": 4.498473644256592,
+        "all_mean_abs_deg": 0.03201347575749322,
+        "all_max_abs_deg": 0.5495004653930664,
+        "all_mean_signed_deg": -0.030266762190795916,
+        "relevant_bins": 507,
+        "relevant_max_abs_deg": 0.5390324592590332,
+        "relevant_mean_signed_deg": -0.025516826420640334
+      },
+      "window": {
+        "first_utc": "2028-11-19T00:00:00.000000Z",
+        "last_utc": "2029-01-02T06:00:00.000000Z",
+        "steps": 532
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 532,
+          "stored_set": 458,
+          "stored_vs_production": 0,
+          "production_vs_reference": 4,
+          "stored_vs_reference": 4,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 532,
+          "stored_set": 405,
+          "stored_vs_production": 0,
+          "production_vs_reference": 9,
+          "stored_vs_reference": 9,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 532,
+          "stored_set": 311,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-12-04T00:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T08:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-12-04T00:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T08:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21588,
+        "outage_last": 21759
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-12-04T00:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T08:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21588,
+        "outage_last": 21759
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-12-04T04:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21590,
+        "outage_last": 21757
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-12-03T20:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T14:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21586,
+        "outage_last": 21762
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.485865319002187,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 412415,
+      "month": "2030-07",
+      "row": 15269,
+      "column": 13714,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2030",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.699537515640259,
+        "reference_max_deg": 2.8597779273986816,
+        "all_mean_abs_deg": 0.01695133874462853,
+        "all_max_abs_deg": 0.20769357681274414,
+        "all_mean_signed_deg": -0.013310159535467391,
+        "relevant_bins": 542,
+        "relevant_max_abs_deg": 0.20710182189941406,
+        "relevant_mean_signed_deg": -0.017222998083854347
+      },
+      "window": {
+        "first_utc": "2030-07-10T08:00:00.000000Z",
+        "last_utc": "2030-08-24T12:00:00.000000Z",
+        "steps": 543
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 543,
+          "stored_set": 415,
+          "stored_vs_production": 0,
+          "production_vs_reference": 4,
+          "stored_vs_reference": 4,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 543,
+          "stored_set": 376,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 543,
+          "stored_set": 285,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2030-07-25T08:00:00.000000Z",
+        "outage_end_utc": "2030-08-09T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2030-07-25T08:00:00.000000Z",
+        "outage_end_utc": "2030-08-09T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 28768,
+        "outage_last": 28950
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2030-07-25T08:00:00.000000Z",
+        "outage_end_utc": "2030-08-09T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 28768,
+        "outage_last": 28951
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-07-25T12:00:00.000000Z",
+        "outage_end_utc": "2030-08-09T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 28770,
+        "outage_last": 28949
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 30.0,
+        "outage_start_utc": "2030-07-25T02:00:00.000000Z",
+        "outage_end_utc": "2030-08-09T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 28765,
+        "outage_last": 28953
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.15921042500122,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 307622,
+      "month": "2029-02",
+      "row": 879,
+      "column": 3831,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2029",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -3.417551040649414,
+        "reference_max_deg": 16.950960159301758,
+        "all_mean_abs_deg": 0.11111201678043775,
+        "all_max_abs_deg": 0.6963691711425781,
+        "all_mean_signed_deg": 0.10654274217910521,
+        "relevant_bins": 48,
+        "relevant_max_abs_deg": 0.022076964378356934,
+        "relevant_mean_signed_deg": -3.94769012928009e-05
+      },
+      "window": {
+        "first_utc": "2029-01-19T22:00:00.000000Z",
+        "last_utc": "2029-02-18T22:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 150,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 147,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2029-02-03T22:00:00.000000Z",
+        "outage_end_utc": "2029-02-04T00:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2029-02-03T22:00:00.000000Z",
+        "outage_end_utc": "2029-02-04T00:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 22331,
+        "outage_last": 22331
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2029-02-03T22:00:00.000000Z",
+        "outage_end_utc": "2029-02-04T00:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 22331,
+        "outage_last": 22331
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2029-02-03T22:00:00.000000Z",
+        "outage_end_utc": "2029-02-04T00:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 22331,
+        "outage_last": 22331
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2029-02-03T22:00:00.000000Z",
+        "outage_end_utc": "2029-02-04T00:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 22331,
+        "outage_last": 22331
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 11.237387533998117,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 119999,
+      "month": "2026-01",
+      "row": 15495,
+      "column": 15066,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2026",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -2.6555469036102295,
+        "reference_max_deg": 1.9069653749465942,
+        "all_mean_abs_deg": 0.034716864755884876,
+        "all_max_abs_deg": 0.4191880226135254,
+        "all_mean_signed_deg": -0.02680312068138543,
+        "relevant_bins": 476,
+        "relevant_max_abs_deg": 0.4009263515472412,
+        "relevant_mean_signed_deg": -0.024236944523158662
+      },
+      "window": {
+        "first_utc": "2025-12-22T16:00:00.000000Z",
+        "last_utc": "2026-02-06T20:00:00.000000Z",
+        "steps": 555
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 555,
+          "stored_set": 542,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 555,
+          "stored_set": 531,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 555,
+          "stored_set": 262,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 26.0,
+        "outage_start_utc": "2026-01-06T16:00:00.000000Z",
+        "outage_end_utc": "2026-01-22T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 26.0,
+        "outage_start_utc": "2026-01-06T16:00:00.000000Z",
+        "outage_end_utc": "2026-01-22T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 8840,
+        "outage_last": 9034
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 30.0,
+        "outage_start_utc": "2026-01-06T14:00:00.000000Z",
+        "outage_end_utc": "2026-01-22T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 8839,
+        "outage_last": 9033
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2026-01-06T20:00:00.000000Z",
+        "outage_end_utc": "2026-01-22T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 8842,
+        "outage_last": 9031
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 44.0,
+        "outage_start_utc": "2026-01-06T10:00:00.000000Z",
+        "outage_end_utc": "2026-01-23T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 8837,
+        "outage_last": 9036
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 0.1274695069878362,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 450915,
+      "month": "2031-04",
+      "row": 6426,
+      "column": 9958,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": ">24",
+        "year": "2031",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -3.3723561763763428,
+        "reference_max_deg": 14.13001823425293,
+        "all_mean_abs_deg": 0.06763563639380865,
+        "all_max_abs_deg": 0.49597740173339844,
+        "all_mean_signed_deg": 0.04590485192214449,
+        "relevant_bins": 79,
+        "relevant_max_abs_deg": 0.014366865158081055,
+        "relevant_mean_signed_deg": -6.342424622064904e-06
+      },
+      "window": {
+        "first_utc": "2031-03-20T00:00:00.000000Z",
+        "last_utc": "2031-04-19T00:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 146,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 138,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 42.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 42.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 444.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 38.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 374.0,
+        "outage_start_utc": "2031-04-30T02:00:00.000000Z",
+        "outage_end_utc": "2031-05-02T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 32113,
+        "outage_last": 32143
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.494800382992253,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 13148,
+      "month": "2024-04",
+      "row": 16287,
+      "column": 25450,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2024",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -1.8438869714736938,
+        "reference_max_deg": 5.195552349090576,
+        "all_mean_abs_deg": 0.006436729723322464,
+        "all_max_abs_deg": 0.07239747047424316,
+        "all_mean_signed_deg": 0.0033894256502713283,
+        "relevant_bins": 213,
+        "relevant_max_abs_deg": 0.04227185249328613,
+        "relevant_mean_signed_deg": 0.007310963082761272
+      },
+      "window": {
+        "first_utc": "2024-04-02T06:00:00.000000Z",
+        "last_utc": "2024-05-02T16:00:00.000000Z",
+        "steps": 366
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 366,
+          "stored_set": 140,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 366,
+          "stored_set": 130,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 366,
+          "stored_set": 65,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-17T06:00:00.000000Z",
+        "outage_end_utc": "2024-04-17T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-17T06:00:00.000000Z",
+        "outage_end_utc": "2024-04-17T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 1287,
+        "outage_last": 1292
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-17T08:00:00.000000Z",
+        "outage_end_utc": "2024-04-17T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 1288,
+        "outage_last": 1292
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 434.0,
+        "outage_start_utc": "2024-04-18T08:00:00.000000Z",
+        "outage_end_utc": "2024-05-09T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 1300,
+        "outage_last": 1553
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 454.0,
+        "outage_start_utc": "2024-04-17T04:00:00.000000Z",
+        "outage_end_utc": "2024-05-09T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 1286,
+        "outage_last": 1558
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.036169155995594,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 166006,
+      "month": "2026-11",
+      "row": 2601,
+      "column": 12802,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2026",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.0717251300811768,
+        "reference_max_deg": 13.882317543029785,
+        "all_mean_abs_deg": 0.02742545258224709,
+        "all_max_abs_deg": 0.7109403610229492,
+        "all_mean_signed_deg": -0.005885786225068538,
+        "relevant_bins": 242,
+        "relevant_max_abs_deg": 0.7109403610229492,
+        "relevant_mean_signed_deg": -0.04524970039040281
+      },
+      "window": {
+        "first_utc": "2026-11-08T20:00:00.000000Z",
+        "last_utc": "2026-12-09T16:00:00.000000Z",
+        "steps": 371
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 371,
+          "stored_set": 127,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 371,
+          "stored_set": 113,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 371,
+          "stored_set": 85,
+          "stored_vs_production": 0,
+          "production_vs_reference": 17,
+          "stored_vs_reference": 17,
+          "unexplained_vs_reference": 5,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2026-11-23T14:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.6550636291503906,
+              "threshold": 2.0
+            },
+            {
+              "time": "2026-11-23T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.5932979583740234,
+              "threshold": 2.0
+            },
+            {
+              "time": "2026-11-23T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.5276508331298828,
+              "threshold": 2.0
+            },
+            {
+              "time": "2026-11-24T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.3413076400756836,
+              "threshold": 2.0
+            },
+            {
+              "time": "2026-11-24T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.5520696640014648,
+              "threshold": 2.0
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 18.0,
+        "outage_start_utc": "2026-11-23T20:00:00.000000Z",
+        "outage_end_utc": "2026-11-24T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 18.0,
+        "outage_start_utc": "2026-11-23T20:00:00.000000Z",
+        "outage_end_utc": "2026-11-24T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 12694,
+        "outage_last": 12704
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 18.0,
+        "outage_start_utc": "2026-11-23T02:00:00.000000Z",
+        "outage_end_utc": "2026-11-25T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 12685,
+        "outage_last": 12708
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 14.0,
+        "outage_start_utc": "2026-11-23T14:00:00.000000Z",
+        "outage_end_utc": "2026-11-24T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 12691,
+        "outage_last": 12706
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 414.0,
+        "outage_start_utc": "2026-11-01T20:00:00.000000Z",
+        "outage_end_utc": "2026-11-25T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 12430,
+        "outage_last": 12709
+      },
+      "outcome_verdict": "differs",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 1.0,
+      "seconds": 12.73308663899661,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 420693,
+      "month": "2030-11",
+      "row": 9102,
+      "column": 15378,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2030",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -4.883955001831055,
+        "reference_max_deg": 5.693105697631836,
+        "all_mean_abs_deg": 0.030334068812913353,
+        "all_max_abs_deg": 0.737438440322876,
+        "all_mean_signed_deg": -0.028580828189418147,
+        "relevant_bins": 176,
+        "relevant_max_abs_deg": 0.6953918933868408,
+        "relevant_mean_signed_deg": -0.034764353185892105
+      },
+      "window": {
+        "first_utc": "2030-10-31T06:00:00.000000Z",
+        "last_utc": "2030-12-07T22:00:00.000000Z",
+        "steps": 453
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 453,
+          "stored_set": 242,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 453,
+          "stored_set": 225,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 453,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-11-15T06:00:00.000000Z",
+        "outage_end_utc": "2030-11-23T00:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-11-15T06:00:00.000000Z",
+        "outage_end_utc": "2030-11-23T00:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30123,
+        "outage_last": 30215
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-11-15T04:00:00.000000Z",
+        "outage_end_utc": "2030-11-23T00:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30122,
+        "outage_last": 30215
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-11-15T10:00:00.000000Z",
+        "outage_end_utc": "2030-11-22T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30125,
+        "outage_last": 30212
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-11-14T20:00:00.000000Z",
+        "outage_end_utc": "2030-11-23T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30118,
+        "outage_last": 30217
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.927633016006439,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 60596,
+      "month": "2025-01",
+      "row": 7514,
+      "column": 9250,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": ">24",
+        "year": "2025",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -4.749185085296631,
+        "reference_max_deg": 12.755608558654785,
+        "all_mean_abs_deg": 0.020110916520126112,
+        "all_max_abs_deg": 0.17075490951538086,
+        "all_mean_signed_deg": -0.016381233645531918,
+        "relevant_bins": 104,
+        "relevant_max_abs_deg": 0.16724681854248047,
+        "relevant_mean_signed_deg": -0.00881557703877871
+      },
+      "window": {
+        "first_utc": "2025-01-11T12:00:00.000000Z",
+        "last_utc": "2025-02-10T12:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 161,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 153,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 72.0,
+        "outage_start_utc": "2025-01-26T12:00:00.000000Z",
+        "outage_end_utc": "2025-01-26T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 72.0,
+        "outage_start_utc": "2025-01-26T12:00:00.000000Z",
+        "outage_end_utc": "2025-01-26T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 4698,
+        "outage_last": 4698
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 74.0,
+        "outage_start_utc": "2025-01-26T12:00:00.000000Z",
+        "outage_end_utc": "2025-01-26T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 4698,
+        "outage_last": 4698
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 66.0,
+        "outage_start_utc": "2025-01-26T12:00:00.000000Z",
+        "outage_end_utc": "2025-01-26T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 4698,
+        "outage_last": 4698
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 428.0,
+        "outage_start_utc": "2025-01-26T12:00:00.000000Z",
+        "outage_end_utc": "2025-01-26T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 4698,
+        "outage_last": 4698
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.533245936007006,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 151698,
+      "month": "2026-07",
+      "row": 4127,
+      "column": 26533,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "1-24",
+        "year": "2026",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -3.7601916790008545,
+        "reference_max_deg": 18.174514770507812,
+        "all_mean_abs_deg": 0.10790945063328966,
+        "all_max_abs_deg": 4.127410888671875,
+        "all_mean_signed_deg": -0.08931072459333032,
+        "relevant_bins": 44,
+        "relevant_max_abs_deg": 2.143111228942871,
+        "relevant_mean_signed_deg": -0.19932123442942445
+      },
+      "window": {
+        "first_utc": "2026-07-09T14:00:00.000000Z",
+        "last_utc": "2026-08-08T14:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 164,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 1,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2026-07-24T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            }
+          ]
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 161,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 1,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2026-07-23T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.15518718957901,
+              "threshold": 0.999999
+            }
+          ]
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2026-07-24T14:00:00.000000Z",
+        "outage_end_utc": "2026-07-24T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2026-07-24T14:00:00.000000Z",
+        "outage_end_utc": "2026-07-24T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11227,
+        "outage_last": 11227
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 26.0,
+        "outage_start_utc": "2026-07-24T14:00:00.000000Z",
+        "outage_end_utc": "2026-07-24T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11227,
+        "outage_last": 11227
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 24.0,
+        "outage_start_utc": "2026-07-24T14:00:00.000000Z",
+        "outage_end_utc": "2026-07-24T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11227,
+        "outage_last": 11227
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 26.0,
+        "outage_start_utc": "2026-07-24T14:00:00.000000Z",
+        "outage_end_utc": "2026-07-24T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 11227,
+        "outage_last": 11227
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 2.0,
+      "seconds": 11.887734977004584,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 294492,
+      "month": "2028-11",
+      "row": 9216,
+      "column": 15503,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2028",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -5.017873764038086,
+        "reference_max_deg": 4.907176494598389,
+        "all_mean_abs_deg": 0.005907194253005501,
+        "all_max_abs_deg": 0.08748221397399902,
+        "all_mean_signed_deg": -0.0008042071997705433,
+        "relevant_bins": 411,
+        "relevant_max_abs_deg": 0.0614166259765625,
+        "relevant_mean_signed_deg": 0.0006263718471257356
+      },
+      "window": {
+        "first_utc": "2028-10-21T12:00:00.000000Z",
+        "last_utc": "2028-12-07T10:00:00.000000Z",
+        "steps": 564
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 564,
+          "stored_set": 508,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 564,
+          "stored_set": 443,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 564,
+          "stored_set": 243,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-11-05T12:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-11-05T12:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21246,
+        "outage_last": 21449
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-11-05T12:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21246,
+        "outage_last": 21449
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-11-05T18:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T06:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21249,
+        "outage_last": 21446
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-11-05T06:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21243,
+        "outage_last": 21452
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.873073258000659,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 355271,
+      "month": "2029-10",
+      "row": 308,
+      "column": 8044,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2029",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -1.1064329147338867,
+        "reference_max_deg": 16.937959671020508,
+        "all_mean_abs_deg": 0.05481913538048199,
+        "all_max_abs_deg": 2.316387176513672,
+        "all_mean_signed_deg": -0.04660226139110617,
+        "relevant_bins": 130,
+        "relevant_max_abs_deg": 2.316387176513672,
+        "relevant_mean_signed_deg": -0.4371853090249575
+      },
+      "window": {
+        "first_utc": "2029-10-07T08:00:00.000000Z",
+        "last_utc": "2029-11-08T20:00:00.000000Z",
+        "steps": 391
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 391,
+          "stored_set": 173,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 1,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2029-10-22T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            }
+          ]
+        },
+        {
+          "plane": "lit_full",
+          "steps": 391,
+          "stored_set": 169,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 1,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2029-10-22T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.09017077088356018,
+              "threshold": 0.999999
+            }
+          ]
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 391,
+          "stored_set": 172,
+          "stored_vs_production": 0,
+          "production_vs_reference": 20,
+          "stored_vs_reference": 20,
+          "unexplained_vs_reference": 15,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2029-10-21T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.5581302642822266,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-21T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.4008140563964844,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-21T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2412967681884766,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-21T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.0793514251708984,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-22T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.9153289794921875,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-22T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.7488985061645508,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-22T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.5804061889648438,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-22T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.4096097946166992,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-24T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.3136463165283203,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-25T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.5375680923461914,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-25T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.7612142562866211,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-25T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.983677864074707,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-25T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2056770324707031,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-25T08:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.4264583587646484,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-25T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.6465578079223633,
+              "threshold": 2.0
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 12.0,
+        "outage_start_utc": "2029-10-22T08:00:00.000000Z",
+        "outage_end_utc": "2029-10-24T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 12.0,
+        "outage_start_utc": "2029-10-22T08:00:00.000000Z",
+        "outage_end_utc": "2029-10-24T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25456,
+        "outage_last": 25486
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2029-10-21T12:00:00.000000Z",
+        "outage_end_utc": "2029-10-25T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25446,
+        "outage_last": 25494
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 14.0,
+        "outage_start_utc": "2029-10-21T16:00:00.000000Z",
+        "outage_end_utc": "2029-10-25T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25448,
+        "outage_last": 25493
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2029-10-21T08:00:00.000000Z",
+        "outage_end_utc": "2029-10-25T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25444,
+        "outage_last": 25495
+      },
+      "outcome_verdict": "differs",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 2.0,
+      "seconds": 11.64052508599707,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 231476,
+      "month": "2027-12",
+      "row": 5991,
+      "column": 26886,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2027",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -1.0767042636871338,
+        "reference_max_deg": 13.329169273376465,
+        "all_mean_abs_deg": 0.04827123986194945,
+        "all_max_abs_deg": 0.23926234245300293,
+        "all_mean_signed_deg": 0.005951174930669367,
+        "relevant_bins": 79,
+        "relevant_max_abs_deg": 0.21375370025634766,
+        "relevant_mean_signed_deg": 0.018529257961089098
+      },
+      "window": {
+        "first_utc": "2027-11-27T22:00:00.000000Z",
+        "last_utc": "2027-12-28T00:00:00.000000Z",
+        "steps": 362
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 362,
+          "stored_set": 141,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 362,
+          "stored_set": 138,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 362,
+          "stored_set": 76,
+          "stored_vs_production": 0,
+          "production_vs_reference": 5,
+          "stored_vs_reference": 5,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-12-12T22:00:00.000000Z",
+        "outage_end_utc": "2027-12-13T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-12-12T22:00:00.000000Z",
+        "outage_end_utc": "2027-12-13T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 17303,
+        "outage_last": 17304
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 432.0,
+        "outage_start_utc": "2027-12-13T04:00:00.000000Z",
+        "outage_end_utc": "2028-01-03T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17306,
+        "outage_last": 17555
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 428.0,
+        "outage_start_utc": "2027-12-13T14:00:00.000000Z",
+        "outage_end_utc": "2028-01-02T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17311,
+        "outage_last": 17548
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 436.0,
+        "outage_start_utc": "2027-12-12T18:00:00.000000Z",
+        "outage_end_utc": "2028-01-03T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17301,
+        "outage_last": 17562
+      },
+      "outcome_verdict": "differs",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 12.097554032996413,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 361810,
+      "month": "2029-11",
+      "row": 15035,
+      "column": 15425,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2029",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -2.9019980430603027,
+        "reference_max_deg": 5.091555118560791,
+        "all_mean_abs_deg": 0.036622715500319224,
+        "all_max_abs_deg": 0.35966014862060547,
+        "all_mean_signed_deg": -0.023106104710637333,
+        "relevant_bins": 418,
+        "relevant_max_abs_deg": 0.2526860237121582,
+        "relevant_mean_signed_deg": -0.011927142131039828
+      },
+      "window": {
+        "first_utc": "2029-11-07T04:00:00.000000Z",
+        "last_utc": "2029-12-22T20:00:00.000000Z",
+        "steps": 549
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 549,
+          "stored_set": 348,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 549,
+          "stored_set": 324,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 549,
+          "stored_set": 276,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 44.0,
+        "outage_start_utc": "2029-11-22T04:00:00.000000Z",
+        "outage_end_utc": "2029-12-07T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 44.0,
+        "outage_start_utc": "2029-11-22T04:00:00.000000Z",
+        "outage_end_utc": "2029-12-07T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25826,
+        "outage_last": 26014
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 44.0,
+        "outage_start_utc": "2029-11-22T04:00:00.000000Z",
+        "outage_end_utc": "2029-12-08T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25826,
+        "outage_last": 26015
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 38.0,
+        "outage_start_utc": "2029-11-22T10:00:00.000000Z",
+        "outage_end_utc": "2029-12-07T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25829,
+        "outage_last": 26012
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 58.0,
+        "outage_start_utc": "2029-11-21T22:00:00.000000Z",
+        "outage_end_utc": "2029-12-08T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25823,
+        "outage_last": 26017
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.088445706991479,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 11199,
+      "month": "2024-04",
+      "row": 5375,
+      "column": 10500,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2024",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -3.0425057411193848,
+        "reference_max_deg": 14.88770866394043,
+        "all_mean_abs_deg": 0.06539802992030874,
+        "all_max_abs_deg": 0.5263757705688477,
+        "all_mean_signed_deg": 0.050532657189372304,
+        "relevant_bins": 42,
+        "relevant_max_abs_deg": 0.060773372650146484,
+        "relevant_mean_signed_deg": 0.0012743299871328332
+      },
+      "window": {
+        "first_utc": "2024-04-14T14:00:00.000000Z",
+        "last_utc": "2024-05-14T14:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 158,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 156,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-29T14:00:00.000000Z",
+        "outage_end_utc": "2024-04-29T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-29T14:00:00.000000Z",
+        "outage_end_utc": "2024-04-29T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 1435,
+        "outage_last": 1435
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-29T14:00:00.000000Z",
+        "outage_end_utc": "2024-04-29T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 1435,
+        "outage_last": 1435
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-29T14:00:00.000000Z",
+        "outage_end_utc": "2024-04-29T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 1435,
+        "outage_last": 1435
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2024-04-29T14:00:00.000000Z",
+        "outage_end_utc": "2024-04-29T16:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 1435,
+        "outage_last": 1435
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.415378895006143,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 451167,
+      "month": "2031-04",
+      "row": 7382,
+      "column": 9612,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "1-24",
+        "year": "2031",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -5.065234661102295,
+        "reference_max_deg": 7.122727870941162,
+        "all_mean_abs_deg": 0.026857994575726074,
+        "all_max_abs_deg": 0.4757046699523926,
+        "all_mean_signed_deg": -0.020008387587343652,
+        "relevant_bins": 89,
+        "relevant_max_abs_deg": 0.2982292175292969,
+        "relevant_mean_signed_deg": -0.01986592746433917
+      },
+      "window": {
+        "first_utc": "2031-03-20T00:00:00.000000Z",
+        "last_utc": "2031-04-19T00:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 178,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 166,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 22.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 16.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 28.0,
+        "outage_start_utc": "2031-04-04T00:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T02:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31800,
+        "outage_last": 31800
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.513493475998985,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 299592,
+      "month": "2028-12",
+      "row": 15498,
+      "column": 15067,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2028",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -2.4217777252197266,
+        "reference_max_deg": 1.0459166765213013,
+        "all_mean_abs_deg": 0.02326746467165827,
+        "all_max_abs_deg": 0.29866766929626465,
+        "all_mean_signed_deg": -0.013179287620146675,
+        "relevant_bins": 496,
+        "relevant_max_abs_deg": 0.17131957411766052,
+        "relevant_mean_signed_deg": -0.00905599314982312
+      },
+      "window": {
+        "first_utc": "2028-11-18T08:00:00.000000Z",
+        "last_utc": "2029-01-02T22:00:00.000000Z",
+        "steps": 548
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 548,
+          "stored_set": 544,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 548,
+          "stored_set": 520,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 548,
+          "stored_set": 282,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 8.0,
+        "outage_start_utc": "2028-12-03T08:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 8.0,
+        "outage_start_utc": "2028-12-03T08:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21580,
+        "outage_last": 21767
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 8.0,
+        "outage_start_utc": "2028-12-03T08:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21580,
+        "outage_last": 21766
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-12-03T14:00:00.000000Z",
+        "outage_end_utc": "2028-12-18T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 21583,
+        "outage_last": 21764
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 18.0,
+        "outage_start_utc": "2028-12-03T04:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21578,
+        "outage_last": 21769
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.072381467995001,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 224036,
+      "month": "2027-09",
+      "row": 9493,
+      "column": 19488,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2027",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -4.035839080810547,
+        "reference_max_deg": 3.603332996368408,
+        "all_mean_abs_deg": 0.03955097349704981,
+        "all_max_abs_deg": 0.7104368209838867,
+        "all_mean_signed_deg": -0.034743052996458974,
+        "relevant_bins": 496,
+        "relevant_max_abs_deg": 0.7024857997894287,
+        "relevant_mean_signed_deg": -0.04622680850063203
+      },
+      "window": {
+        "first_utc": "2027-09-10T22:00:00.000000Z",
+        "last_utc": "2027-10-25T00:00:00.000000Z",
+        "steps": 530
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 530,
+          "stored_set": 530,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 530,
+          "stored_set": 512,
+          "stored_vs_production": 0,
+          "production_vs_reference": 6,
+          "stored_vs_reference": 6,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 530,
+          "stored_set": 311,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-09-25T22:00:00.000000Z",
+        "outage_end_utc": "2027-10-10T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-09-25T22:00:00.000000Z",
+        "outage_end_utc": "2027-10-10T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 16367,
+        "outage_last": 16536
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-09-25T20:00:00.000000Z",
+        "outage_end_utc": "2027-10-10T02:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 16366,
+        "outage_last": 16536
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-09-26T00:00:00.000000Z",
+        "outage_end_utc": "2027-10-09T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 16368,
+        "outage_last": 16533
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 24.0,
+        "outage_start_utc": "2027-09-25T16:00:00.000000Z",
+        "outage_end_utc": "2027-10-10T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 16364,
+        "outage_last": 16539
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.734173866003403,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 63115,
+      "month": "2025-02",
+      "row": 9513,
+      "column": 19498,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2025",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -4.9115095138549805,
+        "reference_max_deg": 3.5672152042388916,
+        "all_mean_abs_deg": 0.023346131483251358,
+        "all_max_abs_deg": 0.28382301330566406,
+        "all_mean_signed_deg": -0.01661901392564889,
+        "relevant_bins": 414,
+        "relevant_max_abs_deg": 0.2384347915649414,
+        "relevant_mean_signed_deg": -0.014979379847735742
+      },
+      "window": {
+        "first_utc": "2025-01-30T22:00:00.000000Z",
+        "last_utc": "2025-03-16T16:00:00.000000Z",
+        "steps": 538
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 538,
+          "stored_set": 525,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 538,
+          "stored_set": 483,
+          "stored_vs_production": 0,
+          "production_vs_reference": 5,
+          "stored_vs_reference": 5,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 538,
+          "stored_set": 299,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 26.0,
+        "outage_start_utc": "2025-02-14T22:00:00.000000Z",
+        "outage_end_utc": "2025-03-01T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 26.0,
+        "outage_start_utc": "2025-02-14T22:00:00.000000Z",
+        "outage_end_utc": "2025-03-01T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4931,
+        "outage_last": 5108
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 24.0,
+        "outage_start_utc": "2025-02-14T22:00:00.000000Z",
+        "outage_end_utc": "2025-03-01T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4931,
+        "outage_last": 5108
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-02-15T04:00:00.000000Z",
+        "outage_end_utc": "2025-03-01T14:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 4934,
+        "outage_last": 5106
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 52.0,
+        "outage_start_utc": "2025-02-14T18:00:00.000000Z",
+        "outage_end_utc": "2025-03-01T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4929,
+        "outage_last": 5110
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.649617749004392,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 408916,
+      "month": "2030-06",
+      "row": 16618,
+      "column": 10141,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2030",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": 0.6683395504951477,
+        "reference_max_deg": 18.005382537841797,
+        "all_mean_abs_deg": 0.044538071875770885,
+        "all_max_abs_deg": 0.4691791534423828,
+        "all_mean_signed_deg": -0.0008487960944573085,
+        "relevant_bins": 223,
+        "relevant_max_abs_deg": 0.20905709266662598,
+        "relevant_mean_signed_deg": -0.008105511889863977
+      },
+      "window": {
+        "first_utc": "2030-06-07T10:00:00.000000Z",
+        "last_utc": "2030-07-08T18:00:00.000000Z",
+        "steps": 377
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 377,
+          "stored_set": 55,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 377,
+          "stored_set": 47,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 377,
+          "stored_set": 30,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-06-22T10:00:00.000000Z",
+        "outage_end_utc": "2030-06-23T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-06-22T10:00:00.000000Z",
+        "outage_end_utc": "2030-06-23T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 28373,
+        "outage_last": 28389
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-06-22T08:00:00.000000Z",
+        "outage_end_utc": "2030-06-23T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 28372,
+        "outage_last": 28389
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-06-22T16:00:00.000000Z",
+        "outage_end_utc": "2030-06-23T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 28376,
+        "outage_last": 28385
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 576.0,
+        "outage_start_utc": "2030-06-21T20:00:00.000000Z",
+        "outage_end_utc": "2030-07-17T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 28366,
+        "outage_last": 28667
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.962047654000344,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 356672,
+      "month": "2029-10",
+      "row": 9138,
+      "column": 15429,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2029",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -3.902073383331299,
+        "reference_max_deg": 2.383227825164795,
+        "all_mean_abs_deg": 0.014194149622603113,
+        "all_max_abs_deg": 0.12020683288574219,
+        "all_mean_signed_deg": -0.006766403348430887,
+        "relevant_bins": 377,
+        "relevant_max_abs_deg": 0.11097979545593262,
+        "relevant_mean_signed_deg": -0.006960052996873856
+      },
+      "window": {
+        "first_utc": "2029-10-12T06:00:00.000000Z",
+        "last_utc": "2029-11-23T16:00:00.000000Z",
+        "steps": 510
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 510,
+          "stored_set": 486,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 510,
+          "stored_set": 457,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 510,
+          "stored_set": 353,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 52.0,
+        "outage_start_utc": "2029-10-27T06:00:00.000000Z",
+        "outage_end_utc": "2029-11-08T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 52.0,
+        "outage_start_utc": "2029-10-27T06:00:00.000000Z",
+        "outage_end_utc": "2029-11-08T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25515,
+        "outage_last": 25664
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 50.0,
+        "outage_start_utc": "2029-10-27T06:00:00.000000Z",
+        "outage_end_utc": "2029-11-08T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25515,
+        "outage_last": 25665
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2029-10-27T10:00:00.000000Z",
+        "outage_end_utc": "2029-11-08T16:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 25517,
+        "outage_last": 25663
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 96.0,
+        "outage_start_utc": "2029-10-27T00:00:00.000000Z",
+        "outage_end_utc": "2029-11-08T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25512,
+        "outage_last": 25666
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.79115288099274,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 258215,
+      "month": "2028-04",
+      "row": 2946,
+      "column": 27717,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2028",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -2.173705816268921,
+        "reference_max_deg": 13.68040657043457,
+        "all_mean_abs_deg": 0.06683697171392851,
+        "all_max_abs_deg": 0.4191446304321289,
+        "all_mean_signed_deg": 0.048217362947373964,
+        "relevant_bins": 68,
+        "relevant_max_abs_deg": 0.07800102233886719,
+        "relevant_mean_signed_deg": -0.015509950764038983
+      },
+      "window": {
+        "first_utc": "2028-03-25T12:00:00.000000Z",
+        "last_utc": "2028-04-24T12:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 115,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 112,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-04-09T12:00:00.000000Z",
+        "outage_end_utc": "2028-04-09T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-04-09T12:00:00.000000Z",
+        "outage_end_utc": "2028-04-09T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 18726,
+        "outage_last": 18726
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-04-09T12:00:00.000000Z",
+        "outage_end_utc": "2028-04-09T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 18726,
+        "outage_last": 18726
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-04-09T12:00:00.000000Z",
+        "outage_end_utc": "2028-04-09T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 18726,
+        "outage_last": 18726
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2028-04-09T12:00:00.000000Z",
+        "outage_end_utc": "2028-04-09T14:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 18726,
+        "outage_last": 18726
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 11.082089140007156,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 60972,
+      "month": "2025-01",
+      "row": 10205,
+      "column": 13120,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2025",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -3.9400482177734375,
+        "reference_max_deg": 4.286439418792725,
+        "all_mean_abs_deg": 0.015613257357553164,
+        "all_max_abs_deg": 0.11008763313293457,
+        "all_mean_signed_deg": -0.008196108643702852,
+        "relevant_bins": 570,
+        "relevant_max_abs_deg": 0.10873889923095703,
+        "relevant_mean_signed_deg": -0.007069965590837232
+      },
+      "window": {
+        "first_utc": "2025-01-01T16:00:00.000000Z",
+        "last_utc": "2025-02-18T22:00:00.000000Z",
+        "steps": 580
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 580,
+          "stored_set": 444,
+          "stored_vs_production": 0,
+          "production_vs_reference": 6,
+          "stored_vs_reference": 6,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 580,
+          "stored_set": 339,
+          "stored_vs_production": 0,
+          "production_vs_reference": 2,
+          "stored_vs_reference": 2,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 580,
+          "stored_set": 211,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 4.0,
+        "outage_start_utc": "2025-01-16T16:00:00.000000Z",
+        "outage_end_utc": "2025-02-04T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 4.0,
+        "outage_start_utc": "2025-01-16T16:00:00.000000Z",
+        "outage_end_utc": "2025-02-04T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4580,
+        "outage_last": 4799
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 4.0,
+        "outage_start_utc": "2025-01-16T16:00:00.000000Z",
+        "outage_end_utc": "2025-02-04T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4580,
+        "outage_last": 4800
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2025-01-16T22:00:00.000000Z",
+        "outage_end_utc": "2025-02-03T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 4583,
+        "outage_last": 4797
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 60.0,
+        "outage_start_utc": "2025-01-16T10:00:00.000000Z",
+        "outage_end_utc": "2025-02-04T06:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4577,
+        "outage_last": 4802
+      },
+      "outcome_verdict": "within_tolerance",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.01843465899583,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 127565,
+      "month": "2026-03",
+      "row": 15769,
+      "column": 14786,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2026",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -3.374302387237549,
+        "reference_max_deg": 12.555356979370117,
+        "all_mean_abs_deg": 0.045546055210676666,
+        "all_max_abs_deg": 0.529266357421875,
+        "all_mean_signed_deg": -0.03940407732993157,
+        "relevant_bins": 236,
+        "relevant_max_abs_deg": 0.18635985255241394,
+        "relevant_mean_signed_deg": -0.011196802743173882
+      },
+      "window": {
+        "first_utc": "2026-03-09T12:00:00.000000Z",
+        "last_utc": "2026-04-08T16:00:00.000000Z",
+        "steps": 363
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 363,
+          "stored_set": 130,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 363,
+          "stored_set": 116,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 363,
+          "stored_set": 8,
+          "stored_vs_production": 0,
+          "production_vs_reference": 8,
+          "stored_vs_reference": 8,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2026-03-24T12:00:00.000000Z",
+        "outage_end_utc": "2026-03-24T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2026-03-24T12:00:00.000000Z",
+        "outage_end_utc": "2026-03-24T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 9762,
+        "outage_last": 9764
+      },
+      "reference": {
+        "reason": "no_record",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 448.0,
+        "outage_start_utc": "2026-03-25T14:00:00.000000Z",
+        "outage_end_utc": "2026-04-19T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 9775,
+        "outage_last": 10078
+      },
+      "reference_high": {
+        "reason": "no_record",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "outcome_verdict": "differs",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 15.414041973999701,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 216376,
+      "month": "2027-07",
+      "row": 10540,
+      "column": 23040,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2027",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -1.7526334524154663,
+        "reference_max_deg": 8.520201683044434,
+        "all_mean_abs_deg": 0.018545331648783758,
+        "all_max_abs_deg": 0.1698603630065918,
+        "all_mean_signed_deg": 0.011526315885647717,
+        "relevant_bins": 124,
+        "relevant_max_abs_deg": 0.103329598903656,
+        "relevant_mean_signed_deg": -0.0018734871334726772
+      },
+      "window": {
+        "first_utc": "2027-06-22T02:00:00.000000Z",
+        "last_utc": "2027-08-03T00:00:00.000000Z",
+        "steps": 504
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 504,
+          "stored_set": 176,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 504,
+          "stored_set": 167,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 504,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 2.0,
+        "outage_start_utc": "2027-07-07T02:00:00.000000Z",
+        "outage_end_utc": "2027-07-19T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 2.0,
+        "outage_start_utc": "2027-07-07T02:00:00.000000Z",
+        "outage_end_utc": "2027-07-19T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15397,
+        "outage_last": 15540
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 2.0,
+        "outage_start_utc": "2027-07-07T02:00:00.000000Z",
+        "outage_end_utc": "2027-07-19T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15397,
+        "outage_last": 15540
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2027-07-07T06:00:00.000000Z",
+        "outage_end_utc": "2027-07-18T20:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 15399,
+        "outage_last": 15537
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 10.0,
+        "outage_start_utc": "2027-07-06T22:00:00.000000Z",
+        "outage_end_utc": "2027-07-19T06:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15395,
+        "outage_last": 15542
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.188649026007624,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 59623,
+      "month": "2024-12",
+      "row": 15413,
+      "column": 16097,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2024",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.2519137859344482,
+        "reference_max_deg": 3.6298301219940186,
+        "all_mean_abs_deg": 0.03892604287328949,
+        "all_max_abs_deg": 0.6555974185466766,
+        "all_mean_signed_deg": -0.03623382865868431,
+        "relevant_bins": 416,
+        "relevant_max_abs_deg": 0.6555974185466766,
+        "relevant_mean_signed_deg": -0.05717427732452052
+      },
+      "window": {
+        "first_utc": "2024-12-07T14:00:00.000000Z",
+        "last_utc": "2025-01-21T14:00:00.000000Z",
+        "steps": 541
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 541,
+          "stored_set": 517,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 541,
+          "stored_set": 469,
+          "stored_vs_production": 0,
+          "production_vs_reference": 27,
+          "stored_vs_reference": 27,
+          "unexplained_vs_reference": 8,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2025-01-18T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.27536696195602417,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.1841713935136795,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.2851623594760895,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.24706748127937317,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T08:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.31975257396698,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.34259748458862305,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T12:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.32514944672584534,
+              "threshold": 0.999999
+            },
+            {
+              "time": "2025-01-18T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.41356396675109863,
+              "threshold": 0.999999
+            }
+          ]
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 541,
+          "stored_set": 287,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 40.0,
+        "outage_start_utc": "2024-12-22T14:00:00.000000Z",
+        "outage_end_utc": "2025-01-06T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 40.0,
+        "outage_start_utc": "2024-12-22T14:00:00.000000Z",
+        "outage_end_utc": "2025-01-06T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4279,
+        "outage_last": 4459
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 40.0,
+        "outage_start_utc": "2024-12-22T14:00:00.000000Z",
+        "outage_end_utc": "2025-01-06T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4279,
+        "outage_last": 4459
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 32.0,
+        "outage_start_utc": "2024-12-22T20:00:00.000000Z",
+        "outage_end_utc": "2025-01-06T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4282,
+        "outage_last": 4457
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 48.0,
+        "outage_start_utc": "2024-12-22T10:00:00.000000Z",
+        "outage_end_utc": "2025-01-06T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4277,
+        "outage_last": 4461
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 0.5,
+      "seconds": 13.900330691001727,
+      "ok": false
+    },
+    {
+      "kind": "haven",
+      "seed_id": 450522,
+      "month": "2031-04",
+      "row": 3833,
+      "column": 26910,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2031",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -3.1573567390441895,
+        "reference_max_deg": 9.120793342590332,
+        "all_mean_abs_deg": 0.022845706235481582,
+        "all_max_abs_deg": 0.30977535247802734,
+        "all_mean_signed_deg": 0.01767151818769182,
+        "relevant_bins": 56,
+        "relevant_max_abs_deg": 0.030843257904052734,
+        "relevant_mean_signed_deg": -0.000962975834097181
+      },
+      "window": {
+        "first_utc": "2031-03-20T06:00:00.000000Z",
+        "last_utc": "2031-04-19T06:00:00.000000Z",
+        "steps": 361
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 361,
+          "stored_set": 156,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 361,
+          "stored_set": 152,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 361,
+          "stored_set": 361,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2031-04-04T06:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T08:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2031-04-04T06:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T08:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31803,
+        "outage_last": 31803
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2031-04-04T06:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T08:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31803,
+        "outage_last": 31803
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2031-04-04T06:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T08:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31803,
+        "outage_last": 31803
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2031-04-04T06:00:00.000000Z",
+        "outage_end_utc": "2031-04-04T08:00:00.000000Z",
+        "kind": "earth_never_sets",
+        "outage_first": 31803,
+        "outage_last": 31803
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 11.61735137400683,
+      "ok": true
+    },
+    {
+      "kind": "haven",
+      "seed_id": 424659,
+      "month": "2030-12",
+      "row": 10048,
+      "column": 25908,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2030",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": 2.95283842086792,
+        "reference_max_deg": 9.881272315979004,
+        "all_mean_abs_deg": 0.11547872440682518,
+        "all_max_abs_deg": 1.9445552825927734,
+        "all_mean_signed_deg": -0.0852734484606319,
+        "relevant_bins": 162,
+        "relevant_max_abs_deg": 0.8508977890014648,
+        "relevant_mean_signed_deg": -0.03250704871283637
+      },
+      "window": {
+        "first_utc": "2030-11-18T00:00:00.000000Z",
+        "last_utc": "2030-12-18T10:00:00.000000Z",
+        "steps": 366
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 366,
+          "stored_set": 72,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 366,
+          "stored_set": 68,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 366,
+          "stored_set": 107,
+          "stored_vs_production": 0,
+          "production_vs_reference": 43,
+          "stored_vs_reference": 43,
+          "unexplained_vs_reference": 34,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2030-12-01T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.6604118347167969,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-01T12:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.6001319885253906,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-01T14:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.5434904098510742,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-01T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.4904212951660156,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-01T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.441105842590332,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-01T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.3953227996826172,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-01T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.3817863464355469,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.3713817596435547,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.35931396484375,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.345616340637207,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.3302850723266602,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T08:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.3133468627929688,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2948112487792969,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T12:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2747039794921875,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T14:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.253037452697754,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2298240661621094,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2050914764404297,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.1788501739501953,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-02T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.1511173248291016,
+              "threshold": 2.0
+            },
+            {
+              "time": "2030-12-03T12:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2068901062011719,
+              "threshold": 2.0
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-12-03T00:00:00.000000Z",
+        "outage_end_utc": "2030-12-03T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-12-03T00:00:00.000000Z",
+        "outage_end_utc": "2030-12-03T12:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30336,
+        "outage_last": 30341
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-12-01T02:00:00.000000Z",
+        "outage_end_utc": "2030-12-05T04:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30313,
+        "outage_last": 30361
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 0.0,
+        "outage_start_utc": "2030-12-01T10:00:00.000000Z",
+        "outage_end_utc": "2030-12-04T18:00:00.000000Z",
+        "kind": "outage_sun_lit",
+        "outage_first": 30317,
+        "outage_last": 30356
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 586.0,
+        "outage_start_utc": "2030-12-06T14:00:00.000000Z",
+        "outage_end_utc": "2030-12-25T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 30379,
+        "outage_last": 30608
+      },
+      "outcome_verdict": "differs",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 1.0,
+      "seconds": 13.026905496997642,
+      "ok": false
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 63483,
+      "month": "2025-02",
+      "row": 15036,
+      "column": 15418,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": ">24",
+        "year": "2025",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -1.5648940801620483,
+        "reference_max_deg": 8.632177352905273,
+        "all_mean_abs_deg": 0.04850826169131324,
+        "all_max_abs_deg": 0.39669322967529297,
+        "all_mean_signed_deg": -0.04244696801502464,
+        "relevant_bins": 300,
+        "relevant_max_abs_deg": 0.18925732374191284,
+        "relevant_mean_signed_deg": -0.033891943984975414
+      },
+      "window": {
+        "first_utc": "2025-01-28T18:00:00.000000Z",
+        "last_utc": "2025-03-18T02:00:00.000000Z",
+        "steps": 581
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 581,
+          "stored_set": 206,
+          "stored_vs_production": 0,
+          "production_vs_reference": 12,
+          "stored_vs_reference": 12,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 581,
+          "stored_set": 164,
+          "stored_vs_production": 0,
+          "production_vs_reference": 5,
+          "stored_vs_reference": 5,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 581,
+          "stored_set": 212,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 358.0,
+        "outage_start_utc": "2025-02-12T18:00:00.000000Z",
+        "outage_end_utc": "2025-03-03T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4905,
+        "outage_last": 5125
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 362.0,
+        "outage_start_utc": "2025-02-12T18:00:00.000000Z",
+        "outage_end_utc": "2025-03-03T06:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4905,
+        "outage_last": 5126
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 356.0,
+        "outage_start_utc": "2025-02-13T00:00:00.000000Z",
+        "outage_end_utc": "2025-03-03T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4908,
+        "outage_last": 5123
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 368.0,
+        "outage_start_utc": "2025-02-12T12:00:00.000000Z",
+        "outage_end_utc": "2025-03-03T12:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 4902,
+        "outage_last": 5129
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.05093308800133,
+      "ok": true
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 355271,
+      "month": "2029-10",
+      "row": 308,
+      "column": 8042,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2029",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -1.1398820877075195,
+        "reference_max_deg": 16.761816024780273,
+        "all_mean_abs_deg": 0.04932581930317813,
+        "all_max_abs_deg": 2.71720027923584,
+        "all_mean_signed_deg": -0.04162866553847885,
+        "relevant_bins": 184,
+        "relevant_max_abs_deg": 2.0796804428100586,
+        "relevant_mean_signed_deg": -0.13504564945343073
+      },
+      "window": {
+        "first_utc": "2029-09-18T14:00:00.000000Z",
+        "last_utc": "2029-11-01T00:00:00.000000Z",
+        "steps": 522
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 522,
+          "stored_set": 335,
+          "stored_vs_production": 0,
+          "production_vs_reference": 4,
+          "stored_vs_reference": 4,
+          "unexplained_vs_reference": 3,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2029-09-21T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2029-09-22T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            },
+            {
+              "time": "2029-10-21T08:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.0,
+              "threshold": 0.2
+            }
+          ]
+        },
+        {
+          "plane": "lit_full",
+          "steps": 522,
+          "stored_set": 330,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 1,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2029-10-22T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.7528562545776367,
+              "threshold": 0.999999
+            }
+          ]
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 522,
+          "stored_set": 342,
+          "stored_vs_production": 0,
+          "production_vs_reference": 15,
+          "stored_vs_reference": 15,
+          "unexplained_vs_reference": 12,
+          "unexplained_vs_production": 0,
+          "worst": [
+            {
+              "time": "2029-09-18T16:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.8718099594116211,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-09-18T18:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.0415325164794922,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-09-18T20:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2136058807373047,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-09-18T22:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.387986183166504,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-09-19T00:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.5646038055419922,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T02:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.36867332458496094,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T04:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.5763444900512695,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T06:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.7864246368408203,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T08:00:00.000000Z",
+              "stored": true,
+              "reference_value": 0.9989719390869141,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T10:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.2138957977294922,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T12:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.4311304092407227,
+              "threshold": 2.0
+            },
+            {
+              "time": "2029-10-17T14:00:00.000000Z",
+              "stored": true,
+              "reference_value": 1.650446891784668,
+              "threshold": 2.0
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 348.0,
+        "outage_start_utc": "2029-10-03T14:00:00.000000Z",
+        "outage_end_utc": "2029-10-17T02:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25231,
+        "outage_last": 25392
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 346.0,
+        "outage_start_utc": "2029-10-03T14:00:00.000000Z",
+        "outage_end_utc": "2029-10-17T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25231,
+        "outage_last": 25400
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 342.0,
+        "outage_start_utc": "2029-10-03T20:00:00.000000Z",
+        "outage_end_utc": "2029-10-17T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25234,
+        "outage_last": 25399
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 352.0,
+        "outage_start_utc": "2029-10-03T08:00:00.000000Z",
+        "outage_end_utc": "2029-10-17T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 25228,
+        "outage_last": 25401
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": 2.0,
+      "seconds": 11.520541569989291,
+      "ok": false
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 13148,
+      "month": "2024-04",
+      "row": 16287,
+      "column": 25448,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2024",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -1.749715805053711,
+        "reference_max_deg": 5.183718681335449,
+        "all_mean_abs_deg": 0.022937059961400844,
+        "all_max_abs_deg": 0.4949007034301758,
+        "all_mean_signed_deg": -0.008370802034247997,
+        "relevant_bins": 254,
+        "relevant_max_abs_deg": 0.4949007034301758,
+        "relevant_mean_signed_deg": -0.017145447726324786
+      },
+      "window": {
+        "first_utc": "2024-04-03T00:00:00.000000Z",
+        "last_utc": "2024-05-24T14:00:00.000000Z",
+        "steps": 620
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 620,
+          "stored_set": 246,
+          "stored_vs_production": 0,
+          "production_vs_reference": 7,
+          "stored_vs_reference": 7,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 620,
+          "stored_set": 209,
+          "stored_vs_production": 0,
+          "production_vs_reference": 3,
+          "stored_vs_reference": 3,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 620,
+          "stored_set": 134,
+          "stored_vs_production": 0,
+          "production_vs_reference": 9,
+          "stored_vs_reference": 9,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 452.0,
+        "outage_start_utc": "2024-04-18T00:00:00.000000Z",
+        "outage_end_utc": "2024-05-09T16:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 1296,
+        "outage_last": 1555
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 464.0,
+        "outage_start_utc": "2024-04-18T02:00:00.000000Z",
+        "outage_end_utc": "2024-05-09T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 1297,
+        "outage_last": 1554
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 436.0,
+        "outage_start_utc": "2024-04-18T08:00:00.000000Z",
+        "outage_end_utc": "2024-05-09T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 1300,
+        "outage_last": 1552
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 480.0,
+        "outage_start_utc": "2024-04-17T18:00:00.000000Z",
+        "outage_end_utc": "2024-05-09T22:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 1293,
+        "outage_last": 1558
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.148976224998478,
+      "ok": true
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 299592,
+      "month": "2028-12",
+      "row": 15496,
+      "column": 15067,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2028",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -0.035755038261413574,
+        "reference_max_deg": 5.818298816680908,
+        "all_mean_abs_deg": 0.016525217826089525,
+        "all_max_abs_deg": 0.0895376205444336,
+        "all_mean_signed_deg": 0.0007084128835180713,
+        "relevant_bins": 415,
+        "relevant_max_abs_deg": 0.08290231227874756,
+        "relevant_mean_signed_deg": 0.0005616910000337311
+      },
+      "window": {
+        "first_utc": "2028-11-18T02:00:00.000000Z",
+        "last_utc": "2029-01-03T02:00:00.000000Z",
+        "steps": 553
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 553,
+          "stored_set": 234,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 553,
+          "stored_set": 116,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 553,
+          "stored_set": 269,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 450.0,
+        "outage_start_utc": "2028-12-03T02:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21577,
+        "outage_last": 21769
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 450.0,
+        "outage_start_utc": "2028-12-03T02:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21577,
+        "outage_last": 21769
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 408.0,
+        "outage_start_utc": "2028-12-03T06:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T00:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21579,
+        "outage_last": 21767
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 484.0,
+        "outage_start_utc": "2028-12-02T20:00:00.000000Z",
+        "outage_end_utc": "2028-12-19T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21574,
+        "outage_last": 21772
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 14.01416297799733,
+      "ok": true
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 210034,
+      "month": "2027-06",
+      "row": 8390,
+      "column": 22258,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2027",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -1.7426691055297852,
+        "reference_max_deg": 20.85064697265625,
+        "all_mean_abs_deg": 0.12955571706794825,
+        "all_max_abs_deg": 0.9211502075195312,
+        "all_mean_signed_deg": 0.028301413499543238,
+        "relevant_bins": 70,
+        "relevant_max_abs_deg": 0.41252991557121277,
+        "relevant_mean_signed_deg": 0.008083556007061685
+      },
+      "window": {
+        "first_utc": "2027-05-27T02:00:00.000000Z",
+        "last_utc": "2027-07-06T02:00:00.000000Z",
+        "steps": 481
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 481,
+          "stored_set": 132,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 481,
+          "stored_set": 129,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 481,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 4,
+          "stored_vs_reference": 4,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 440.0,
+        "outage_start_utc": "2027-06-11T02:00:00.000000Z",
+        "outage_end_utc": "2027-06-21T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15085,
+        "outage_last": 15205
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 442.0,
+        "outage_start_utc": "2027-06-11T02:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15085,
+        "outage_last": 15201
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 438.0,
+        "outage_start_utc": "2027-06-11T06:00:00.000000Z",
+        "outage_end_utc": "2027-06-20T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15087,
+        "outage_last": 15195
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 444.0,
+        "outage_start_utc": "2027-06-10T20:00:00.000000Z",
+        "outage_end_utc": "2027-06-21T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 15082,
+        "outage_last": 15207
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.1788801579969,
+      "ok": true
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 228968,
+      "month": "2027-11",
+      "row": 9123,
+      "column": 15421,
+      "strata": {
+        "kind": "outage_in_shadow",
+        "score": "1-24",
+        "year": "2027",
+        "chain": "2-5"
+      },
+      "horizon": {
+        "reference_min_deg": -2.8522725105285645,
+        "reference_max_deg": 2.0190725326538086,
+        "all_mean_abs_deg": 0.02154230112040144,
+        "all_max_abs_deg": 0.20200610160827637,
+        "all_mean_signed_deg": -0.01829542337371903,
+        "relevant_bins": 300,
+        "relevant_max_abs_deg": 0.19255900382995605,
+        "relevant_mean_signed_deg": -0.022676224258417886
+      },
+      "window": {
+        "first_utc": "2027-11-04T14:00:00.000000Z",
+        "last_utc": "2027-12-17T12:00:00.000000Z",
+        "steps": 516
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 516,
+          "stored_set": 442,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 516,
+          "stored_set": 421,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 516,
+          "stored_set": 340,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 150.0,
+        "outage_start_utc": "2027-11-19T14:00:00.000000Z",
+        "outage_end_utc": "2027-12-02T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17023,
+        "outage_last": 17178
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 150.0,
+        "outage_start_utc": "2027-11-19T14:00:00.000000Z",
+        "outage_end_utc": "2027-12-02T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17023,
+        "outage_last": 17178
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 124.0,
+        "outage_start_utc": "2027-11-19T20:00:00.000000Z",
+        "outage_end_utc": "2027-12-02T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17026,
+        "outage_last": 17175
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 182.0,
+        "outage_start_utc": "2027-11-19T10:00:00.000000Z",
+        "outage_end_utc": "2027-12-02T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 17021,
+        "outage_last": 17181
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.761344080005074,
+      "ok": true
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 95244,
+      "month": "2025-08",
+      "row": 1424,
+      "column": 13306,
+      "strata": {
+        "kind": "earth_never_sets",
+        "score": "0",
+        "year": "2025",
+        "chain": "1"
+      },
+      "horizon": {
+        "reference_min_deg": -0.634130597114563,
+        "reference_max_deg": 7.417537689208984,
+        "all_mean_abs_deg": 0.02178173787853868,
+        "all_max_abs_deg": 0.18458080291748047,
+        "all_mean_signed_deg": -0.0018497480531045262,
+        "relevant_bins": 130,
+        "relevant_max_abs_deg": 0.10869073867797852,
+        "relevant_mean_signed_deg": -0.012387207078819091
+      },
+      "window": {
+        "first_utc": "2025-08-13T22:00:00.000000Z",
+        "last_utc": "2025-09-19T08:00:00.000000Z",
+        "steps": 438
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 438,
+          "stored_set": 178,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 438,
+          "stored_set": 172,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 438,
+          "stored_set": 360,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 394.0,
+        "outage_start_utc": "2025-08-28T22:00:00.000000Z",
+        "outage_end_utc": "2025-09-04T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 7271,
+        "outage_last": 7348
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 394.0,
+        "outage_start_utc": "2025-08-28T22:00:00.000000Z",
+        "outage_end_utc": "2025-09-04T10:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 7271,
+        "outage_last": 7348
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 388.0,
+        "outage_start_utc": "2025-08-29T08:00:00.000000Z",
+        "outage_end_utc": "2025-09-04T04:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 7276,
+        "outage_last": 7345
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 402.0,
+        "outage_start_utc": "2025-08-28T16:00:00.000000Z",
+        "outage_end_utc": "2025-09-04T18:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 7268,
+        "outage_last": 7352
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 12.37771912199969,
+      "ok": true
+    },
+    {
+      "kind": "non_haven",
+      "seed_id": 294492,
+      "month": "2028-11",
+      "row": 9214,
+      "column": 15503,
+      "strata": {
+        "kind": "outage_sun_lit",
+        "score": "0",
+        "year": "2028",
+        "chain": "6+"
+      },
+      "horizon": {
+        "reference_min_deg": -1.4568687677383423,
+        "reference_max_deg": 5.092468738555908,
+        "all_mean_abs_deg": 0.02693395376651703,
+        "all_max_abs_deg": 0.20818328857421875,
+        "all_mean_signed_deg": -0.01855962496580711,
+        "relevant_bins": 446,
+        "relevant_max_abs_deg": 0.2078533172607422,
+        "relevant_mean_signed_deg": -0.020723724993563886
+      },
+      "window": {
+        "first_utc": "2028-10-21T10:00:00.000000Z",
+        "last_utc": "2028-12-07T12:00:00.000000Z",
+        "steps": 566
+      },
+      "planes": [
+        {
+          "plane": "lit_partial",
+          "steps": 566,
+          "stored_set": 258,
+          "stored_vs_production": 0,
+          "production_vs_reference": 0,
+          "stored_vs_reference": 0,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "lit_full",
+          "steps": 566,
+          "stored_set": 198,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        },
+        {
+          "plane": "earth_visible",
+          "steps": 566,
+          "stored_set": 239,
+          "stored_vs_production": 0,
+          "production_vs_reference": 1,
+          "stored_vs_reference": 1,
+          "unexplained_vs_reference": 0,
+          "unexplained_vs_production": 0,
+          "worst": []
+        }
+      ],
+      "expected": {
+        "reason": "",
+        "score_hours": null,
+        "outage_start_utc": "",
+        "outage_end_utc": "",
+        "kind": "",
+        "outage_first": -1,
+        "outage_last": -1
+      },
+      "stored": {
+        "reason": "",
+        "score_hours": 412.0,
+        "outage_start_utc": "2028-11-05T10:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21245,
+        "outage_last": 21450
+      },
+      "reference": {
+        "reason": "",
+        "score_hours": 412.0,
+        "outage_start_utc": "2028-11-05T10:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T14:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21245,
+        "outage_last": 21450
+      },
+      "reference_low": {
+        "reason": "",
+        "score_hours": 382.0,
+        "outage_start_utc": "2028-11-05T16:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T08:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21248,
+        "outage_last": 21447
+      },
+      "reference_high": {
+        "reason": "",
+        "score_hours": 498.0,
+        "outage_start_utc": "2028-11-05T04:00:00.000000Z",
+        "outage_end_utc": "2028-11-22T20:00:00.000000Z",
+        "kind": "outage_in_shadow",
+        "outage_first": 21242,
+        "outage_last": 21453
+      },
+      "outcome_verdict": "match",
+      "stored_reproduces_table": true,
+      "explaining_shift_deg": null,
+      "seconds": 13.801241148001282,
+      "ok": true
+    }
+  ]
+}

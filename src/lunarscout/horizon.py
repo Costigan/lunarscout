@@ -8,7 +8,7 @@ from numbers import Real
 from pathlib import Path
 import sys
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -20,6 +20,10 @@ from .errors import (
     OperationCancelledError,
 )
 from .progress import ProgressEvent
+
+if TYPE_CHECKING:
+    from ._numba_horizon.cuda_backend import CudaSession
+    from ._numba_horizon.pipeline import PatchDescriptor, PipelineResult
 
 
 ProgressCallback = Callable[[float], None]
@@ -178,7 +182,9 @@ def _run_horizon_pipeline(
     patch_stride: int = 1,
     verbose: bool = False,
     skip_failed_patches: bool = False,
-) -> None:
+    _benchmark_patches: Sequence[PatchDescriptor] | None = None,
+    _benchmark_session_factory: Callable[..., CudaSession] | None = None,
+) -> PipelineResult:
     """Bind validated public inputs to the selected private production pipeline."""
     from ._numba_horizon.contract import (
         ContractConfiguration,
@@ -200,7 +206,14 @@ def _run_horizon_pipeline(
     )
 
     primary = dems[0]
-    session = CudaSession(device_id=0, production_concurrency=2)
+    if _benchmark_session_factory is not None:
+        session = _benchmark_session_factory(device_id=0, production_concurrency=2)
+    elif len(dems) > 1:
+        from ._numba_horizon.cuda_horizon_handoff import HandoffCudaSession
+
+        session = HandoffCudaSession(dems, device_id=0, production_concurrency=2)
+    else:
+        session = CudaSession(device_id=0, production_concurrency=2)
     # Building each max pyramid on the GPU takes about 0.3 s for a 30,400 px
     # DEM, mostly the host-to-device copy, so no on-disk cache is kept.
     pyramids = tuple(session.build_max_pyramid(dem) for dem in dems)
@@ -216,7 +229,7 @@ def _run_horizon_pipeline(
         )
         for subpatch_size in (1, 8)
     }
-    patches = partition_patches(
+    patches = tuple(_benchmark_patches) if _benchmark_patches is not None else partition_patches(
         enumerate_patches(primary.width, primary.height),
         offset=patch_offset,
         stride=patch_stride,
@@ -311,6 +324,7 @@ def _run_horizon_pipeline(
             code="horizon_patches_failed",
             details={"patches": failures},
         ) from result.failed_patches[0][1]
+    return result
 
 
 def generate_horizons(
@@ -338,7 +352,8 @@ def generate_horizons(
     dem_paths:
         An ordered sequence of DEM files.  The first DEM defines the output
         grid.  Later DEMs extend surrounding terrain coverage.  The
-        cumulative horizon from earlier DEMs participates in hierarchy
+        receiving DEM starts at the preceding DEM's coverage boundary for
+        each ray. The cumulative horizon from earlier DEMs participates in hierarchy
         culling for later DEMs.  Each DEM is read with its declared
         scale/offset applied and normalized to metres above the lunar
         reference sphere (1737.4 km); DEMs stored as radius-from-centre are

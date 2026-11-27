@@ -23,7 +23,18 @@ AZIMUTH_COUNT = 1440
 PIXEL_COUNT = PATCH_SIZE * PATCH_SIZE
 TOTAL_SAMPLES = PIXEL_COUNT * AZIMUTH_COUNT
 RAW_FILE_BYTES = TOTAL_SAMPLES * np.dtype("<f4").itemsize
-MAX_COMPRESSED_BLOCK_BYTES = 2 * AZIMUTH_COUNT
+_LEGACY_CBIN_VERSION = 1
+_ESCAPE_CBIN_VERSION = 2
+_CBIN_VERSION = 3
+_CBIN_MAGIC = b"LCBN"
+_CBIN_HEADER = struct.Struct("<4sHH")
+_CBIN_ROW_OFFSET = np.dtype("<u4")
+_CBIN_INDEX_BYTES = PATCH_SIZE * _CBIN_ROW_OFFSET.itemsize
+_CBIN_INDEXED_HEADER_BYTES = _CBIN_HEADER.size + _CBIN_INDEX_BYTES
+_ABSOLUTE_ESCAPE = 0x3F
+_LEGACY_MAX_COMPRESSED_BLOCK_BYTES = 2 * AZIMUTH_COUNT
+MAX_COMPRESSED_BLOCK_BYTES = 2 + 3 * (AZIMUTH_COUNT - 1)
+_MAX_CBIN_FILE_BYTES = 65535 + PIXEL_COUNT * (2 + MAX_COMPRESSED_BLOCK_BYTES)
 # Lowest horizon elevation a tile reports; the compressed format cannot store less.
 HORIZON_FLOOR_DEG = -50.0
 _SHORT_SCALE = np.float32(32767.0) / np.float32(50.0)
@@ -50,9 +61,12 @@ class HorizonReadTimings:
 
 def _encode_horizons_python(
     degrees: npt.NDArray[np.float32],
+    version: int = _CBIN_VERSION,
 ) -> tuple[npt.NDArray[np.uint8], npt.NDArray[np.uint16]]:
-    """Reference implementation of the C# HorizonCompressor encoder."""
-    encoded = np.empty((degrees.shape[0], MAX_COMPRESSED_BLOCK_BYTES), dtype=np.uint8)
+    """Encode signed 16-bit angles, using absolute escapes in version 2."""
+    max_size = (MAX_COMPRESSED_BLOCK_BYTES if version >= _ESCAPE_CBIN_VERSION
+                else _LEGACY_MAX_COMPRESSED_BLOCK_BYTES)
+    encoded = np.empty((degrees.shape[0], max_size), dtype=np.uint8)
     lengths = np.empty(degrees.shape[0], dtype=np.uint16)
     for horizon_index, horizon in enumerate(degrees):
         output_index = 0
@@ -63,13 +77,17 @@ def _encode_horizons_python(
             scaled = float(np.float32(value) * _SHORT_SCALE)
             quantized = int(np.floor(scaled + 0.5) if scaled >= 0 else np.ceil(scaled - 0.5))
             quantized = max(-32767, min(32767, quantized))
-            if sample_index == 0:
+            delta = quantized - previous
+            if sample_index == 0 or (version >= _ESCAPE_CBIN_VERSION and not -16384 <= delta <= 16383):
+                if sample_index != 0:
+                    encoded[horizon_index, output_index] = _ABSOLUTE_ESCAPE
+                    output_index += 1
                 previous = quantized
                 encoded[horizon_index, output_index] = (quantized >> 8) & 0xFF
                 encoded[horizon_index, output_index + 1] = quantized & 0xFF
                 output_index += 2
                 continue
-            delta = max(-16384, min(16383, quantized - previous))
+            delta = max(-16384, min(16383, delta))
             previous = ((previous + delta + 32768) % 65536) - 32768
             if 0 <= delta < 63:
                 encoded[horizon_index, output_index] = delta
@@ -87,6 +105,8 @@ def _encode_horizons_python(
 
 def _encode_horizons(
     degrees: npt.NDArray[np.float32],
+    *,
+    version: int = _CBIN_VERSION,
 ) -> tuple[npt.NDArray[np.uint8], npt.NDArray[np.uint16]]:
     """Encode pixel-major horizons, compiling the CPU loop lazily when available."""
     global _COMPILED_ENCODER
@@ -99,7 +119,7 @@ def _encode_horizons(
             # Defining this lazily keeps an ordinary ``import lunarscout``
             # independent of Numba while making production compression practical.
             _COMPILED_ENCODER = njit(cache=False)(_encode_horizons_python)
-    return _COMPILED_ENCODER(degrees)
+    return _COMPILED_ENCODER(degrees, version)
 
 
 def _normalize_tile(
@@ -140,94 +160,226 @@ def _write_uncompressed(handle: BinaryIO, degrees: npt.NDArray[np.float32]) -> N
 
 def _write_compressed(handle: BinaryIO, degrees: npt.NDArray[np.float32]) -> None:
     encoded, lengths = _encode_horizons(degrees)
+    row_sizes = lengths.reshape(PATCH_SIZE, PATCH_SIZE).sum(axis=1) + 2 * PATCH_SIZE
+    row_offsets = np.empty(PATCH_SIZE, dtype=_CBIN_ROW_OFFSET)
+    row_offsets[0] = _CBIN_INDEXED_HEADER_BYTES
+    row_offsets[1:] = row_sizes[:-1].cumsum() + _CBIN_INDEXED_HEADER_BYTES
+    handle.write(_CBIN_HEADER.pack(_CBIN_MAGIC, _CBIN_VERSION, _CBIN_INDEXED_HEADER_BYTES))
+    handle.write(row_offsets.tobytes())
     for index, length_value in enumerate(lengths):
         length = int(length_value)
         handle.write(struct.pack("<H", length))
         handle.write(encoded[index, :length].tobytes())
 
 
-def _decode_compressed_payload_into_python(
-    payload: npt.NDArray[np.uint8],
-    output: npt.NDArray[np.float32],
-) -> None:
-    """Decode and structurally validate a complete C# ``.cbin`` payload."""
-    offset = 0
+def _parse_cbin_header(prefix: bytes, name: str) -> tuple[int, int]:
+    """Return the version and the offset of the first block."""
+    if not prefix.startswith(_CBIN_MAGIC):
+        match = _TILE_FILE_PATTERN.fullmatch(Path(name).name)
+        if (match is not None and match.group(4) == "cbin" and len(prefix) >= 2
+                and 2 <= int.from_bytes(prefix[:2], "little") <= _LEGACY_MAX_COMPRESSED_BLOCK_BYTES):
+            return _LEGACY_CBIN_VERSION, 0
+        raise ValueError("unrecognized compressed horizon header or legacy tile filename/first block length is invalid")
+    if len(prefix) < _CBIN_HEADER.size:
+        raise ValueError("compressed horizon header is truncated")
+    _, version, length = _CBIN_HEADER.unpack_from(prefix)
+    if version not in (_ESCAPE_CBIN_VERSION, _CBIN_VERSION):
+        raise ValueError(f"unsupported compressed horizon version {version}")
+    minimum_length = _CBIN_INDEXED_HEADER_BYTES if version == _CBIN_VERSION else _CBIN_HEADER.size
+    if length < minimum_length:
+        raise ValueError("compressed horizon header length is invalid")
+    return version, length
+
+
+def _parse_cbin_row_index(data: bytes, start: int) -> npt.NDArray[np.uint32]:
+    if len(data) != _CBIN_INDEX_BYTES:
+        raise ValueError("compressed horizon row index is truncated")
+    offsets = np.frombuffer(data, dtype=_CBIN_ROW_OFFSET)
+    if offsets[0] != start or np.any(offsets[1:] <= offsets[:-1]):
+        raise ValueError("compressed horizon row offsets are invalid")
+    return offsets
+
+
+def _cbin_payload_layout(payload, name):
+    version, start = _parse_cbin_header(payload[:_CBIN_HEADER.size].tobytes(), name)
+    if version == _CBIN_VERSION:
+        offsets = _parse_cbin_row_index(payload[_CBIN_HEADER.size:_CBIN_INDEXED_HEADER_BYTES].tobytes(), start)
+    else:
+        offsets = np.empty(0, dtype=_CBIN_ROW_OFFSET)
+    return version, start, offsets
+
+
+def _read_cbin_payload(path: Path) -> npt.NDArray[np.uint8]:
+    with path.open("rb") as handle:
+        payload = handle.read(_MAX_CBIN_FILE_BYTES + 1)
+    if len(payload) > _MAX_CBIN_FILE_BYTES:
+        raise ValueError("compressed horizon file exceeds the maximum tile size")
+    return np.frombuffer(payload, dtype=np.uint8)
+
+
+def _decode_compressed_block(payload, offset, block_end, version, output):
+    accumulator = (int(payload[offset]) << 8) | int(payload[offset + 1])
+    if accumulator >= 32768:
+        accumulator -= 65536
+    if version >= _ESCAPE_CBIN_VERSION and accumulator == -32768:
+        raise ValueError("compressed horizon absolute angle is out of range")
+    if output is not None:
+        output[0] = np.float32(accumulator) * _ELEVATION_SCALE
+    offset += 2
+    sample = 1
+    while offset < block_end and sample < AZIMUTH_COUNT:
+        first = int(payload[offset])
+        offset += 1
+        if version >= _ESCAPE_CBIN_VERSION and first == _ABSOLUTE_ESCAPE:
+            if offset + 2 > block_end:
+                raise ValueError("compressed horizon ended inside an absolute angle escape")
+            accumulator = (int(payload[offset]) << 8) | int(payload[offset + 1])
+            if accumulator >= 32768:
+                accumulator -= 65536
+            offset += 2
+        else:
+            if first & 0x80:
+                if offset >= block_end:
+                    raise ValueError("compressed horizon ended inside a two-byte delta")
+                delta = ((first & 0x7F) << 8) | int(payload[offset])
+                if delta & 0x4000:
+                    delta -= 32768
+                offset += 1
+            else:
+                delta = first - 128 if first & 0x40 else first
+            accumulator += delta
+            if version == _LEGACY_CBIN_VERSION:
+                accumulator = ((accumulator + 32768) % 65536) - 32768
+        if version >= _ESCAPE_CBIN_VERSION and not -32767 <= accumulator <= 32767:
+            raise ValueError("compressed horizon angle is out of range")
+        if output is not None:
+            output[sample] = np.float32(accumulator) * _ELEVATION_SCALE
+        sample += 1
+    if sample != AZIMUTH_COUNT or offset != block_end:
+        raise ValueError("compressed horizon block did not decode to 1440 samples")
+
+
+def _decode_compressed_payload_into_python(payload, offset, version, row_offsets, output):
+    """Decode or validate a complete tile without allocating validation output."""
     payload_size = payload.size
+    if offset > payload_size:
+        raise ValueError("compressed horizon header extends past the end of the file")
+    max_size = (MAX_COMPRESSED_BLOCK_BYTES if version >= _ESCAPE_CBIN_VERSION
+                else _LEGACY_MAX_COMPRESSED_BLOCK_BYTES)
     for pixel_index in range(PIXEL_COUNT):
+        if row_offsets.size and pixel_index % PATCH_SIZE == 0:
+            if offset != row_offsets[pixel_index // PATCH_SIZE]:
+                raise ValueError("compressed horizon row offset does not match its block")
         if offset + 2 > payload_size:
             raise ValueError("compressed horizon ended while reading a block length")
         length = int(payload[offset]) | (int(payload[offset + 1]) << 8)
         offset += 2
-        if length < 2 or length > MAX_COMPRESSED_BLOCK_BYTES:
+        if not 2 <= length <= max_size:
             raise ValueError("compressed horizon block length is invalid")
         block_end = offset + length
         if block_end > payload_size:
             raise ValueError("compressed horizon ended inside a block")
-
-        accumulator = (int(payload[offset]) << 8) | int(payload[offset + 1])
-        if accumulator >= 32768:
-            accumulator -= 65536
-        offset += 2
-        output[pixel_index, 0] = np.float32(accumulator) * _ELEVATION_SCALE
-        sample_index = 1
-        while offset < block_end and sample_index < AZIMUTH_COUNT:
-            first = int(payload[offset])
-            offset += 1
-            if first & 0x80:
-                if offset >= block_end:
-                    raise ValueError("compressed horizon ended inside a two-byte delta")
-                high = ((first << 1) & 0x80) | (first & 0x7F)
-                delta = (high << 8) | int(payload[offset])
-                offset += 1
-                if delta >= 32768:
-                    delta -= 65536
-            else:
-                delta = first & 0x7F
-                if delta & 0x40:
-                    delta -= 0x80
-            accumulator = ((accumulator + delta + 32768) % 65536) - 32768
-            output[pixel_index, sample_index] = (
-                np.float32(accumulator) * _ELEVATION_SCALE
-            )
-            sample_index += 1
-        if sample_index != AZIMUTH_COUNT or offset != block_end:
-            raise ValueError("compressed horizon block did not decode to 1440 samples")
+        _decode_compressed_block(payload, offset, block_end, version,
+                                 None if output is None else output[pixel_index])
+        offset = block_end
     if offset != payload_size:
         raise ValueError("compressed horizon contains trailing bytes")
 
 
-def _decode_compressed_payload_python(
-    payload: npt.NDArray[np.uint8],
-) -> npt.NDArray[np.float32]:
-    output = np.empty((PIXEL_COUNT, AZIMUTH_COUNT), dtype=np.float32)
-    _decode_compressed_payload_into_python(payload, output)
-    return output
-
-
-def _decode_compressed_payload(
-    payload: npt.NDArray[np.uint8],
-    output: npt.NDArray[np.float32] | None = None,
-) -> npt.NDArray[np.float32]:
-    """Decode a complete payload, compiling the bounded loop when available."""
+def _get_cbin_decoder():
     global _COMPILED_DECODER
     if _COMPILED_DECODER is None:
         with _COMPILED_DECODER_LOCK:
             if _COMPILED_DECODER is None:
                 try:
                     from numba import njit
+                    from numba.extending import register_jitable
                 except ImportError:
                     _COMPILED_DECODER = _decode_compressed_payload_into_python
                 else:
-                    # The bounded downstream pipeline decompresses ahead while
-                    # the caller drives CUDA and durable output. Releasing the
-                    # GIL permits overlap without changing decoder arithmetic.
+                    register_jitable(_decode_compressed_block)
+                    # Release the GIL so downstream pipelines can decode ahead.
                     _COMPILED_DECODER = njit(cache=False, nogil=True)(
                         _decode_compressed_payload_into_python
                     )
+    return _COMPILED_DECODER
+
+
+def _decode_compressed_payload_python(payload: npt.NDArray[np.uint8], name: str = "") -> npt.NDArray[np.float32]:
+    version, offset, row_offsets = _cbin_payload_layout(payload, name)
+    output = np.empty((PIXEL_COUNT, AZIMUTH_COUNT), dtype=np.float32)
+    _decode_compressed_payload_into_python(payload, offset, version, row_offsets, output)
+    return output
+
+
+def _decode_compressed_payload(
+    payload: npt.NDArray[np.uint8],
+    output: npt.NDArray[np.float32] | None = None,
+    *,
+    name: str = "",
+) -> npt.NDArray[np.float32]:
+    version, offset, row_offsets = _cbin_payload_layout(payload, name)
     if output is None:
         output = np.empty((PIXEL_COUNT, AZIMUTH_COUNT), dtype=np.float32)
-    _COMPILED_DECODER(payload, output)
+    _get_cbin_decoder()(payload, offset, version, row_offsets, output)
     return output
+
+
+def read_compressed_horizon(file_handle: BinaryIO, pixel_index: int) -> npt.NDArray[np.float32]:
+    """Seek past earlier blocks and decode only the requested pixel's profile."""
+    file_handle.seek(0)
+    first_pixel = 0
+    row_end = None
+    try:
+        version, offset = _parse_cbin_header(file_handle.read(_CBIN_HEADER.size), str(getattr(file_handle, "name", "")))
+        if version == _CBIN_VERSION:
+            row = pixel_index // PATCH_SIZE
+            offsets = _parse_cbin_row_index(file_handle.read(_CBIN_INDEX_BYTES), offset)
+            offset = int(offsets[row])
+            first_pixel = row * PATCH_SIZE
+            if row + 1 < PATCH_SIZE:
+                row_end = int(offsets[row + 1])
+    except ValueError as exc:
+        raise HorizonFormatError(str(exc), code="horizon_file_read_failed") from exc
+    file_handle.seek(offset)
+    max_size = (MAX_COMPRESSED_BLOCK_BYTES if version >= _ESCAPE_CBIN_VERSION
+                else _LEGACY_MAX_COMPRESSED_BLOCK_BYTES)
+    for index in range(first_pixel, pixel_index + 1):
+        prefix = file_handle.read(2)
+        if len(prefix) != 2:
+            raise HorizonFormatError(
+                "Compressed horizon file ended while reading a block length.",
+                code="horizon_file_read_failed", details={"horizon_index": index},
+            )
+        length = int.from_bytes(prefix, "little")
+        if not 2 <= length <= max_size:
+            raise HorizonFormatError(
+                "Compressed horizon block length is invalid.",
+                code="horizon_file_read_failed",
+                details={"horizon_index": index, "encoded_length": length},
+            )
+        if row_end is not None:
+            block_end = file_handle.tell() + length
+            if (block_end > row_end or (block_end == row_end) != (index % PATCH_SIZE == PATCH_SIZE - 1)):
+                raise HorizonFormatError("Compressed horizon block conflicts with the row index.",
+                                         code="horizon_file_read_failed", details={"horizon_index": index})
+        if index < pixel_index:
+            file_handle.seek(length, os.SEEK_CUR)
+            continue
+        block = file_handle.read(length)
+        if len(block) != length:
+            raise HorizonFormatError(
+                "Compressed horizon file ended inside a block.",
+                code="horizon_file_read_failed", details={"horizon_index": index},
+            )
+        output = np.empty(AZIMUTH_COUNT, dtype=np.float32)
+        try:
+            _decode_compressed_block(block, 0, length, version, output)
+        except ValueError as exc:
+            raise HorizonFormatError(str(exc), code="horizon_block_decode_failed",
+                                     details={"horizon_index": index}) from exc
+        return output
+    raise ValueError("pixel_index must be nonnegative")
 
 
 def read_horizon_tile_with_timings(
@@ -272,12 +424,12 @@ def read_horizon_tile_with_timings(
             values = flat_output
     elif suffix == ".cbin":
         try:
-            payload = np.frombuffer(candidate.read_bytes(), dtype=np.uint8)
+            payload = _read_cbin_payload(candidate)
         except OSError as exc:
             raise ValueError(f"unable to read horizon tile: {candidate}") from exc
         file_read_seconds = time.perf_counter() - read_started
         decode_started = time.perf_counter()
-        values = _decode_compressed_payload(payload, flat_output)
+        values = _decode_compressed_payload(payload, flat_output, name=candidate.name)
     else:
         raise ValueError("horizon tile must have a .bin or .cbin extension")
     if suffix == ".bin":
@@ -375,19 +527,12 @@ class HorizonTileStore:
             if candidate.suffix.lower() == ".bin":
                 # The second size is the legacy payload plus seven metadata floats.
                 return candidate.stat().st_size in (RAW_FILE_BYTES, RAW_FILE_BYTES + 28)
-            if candidate.suffix.lower() != ".cbin" or candidate.stat().st_size <= 0:
+            if candidate.suffix.lower() != ".cbin":
                 return False
-            with candidate.open("rb") as handle:
-                for _ in range(PIXEL_COUNT):
-                    prefix = handle.read(2)
-                    if len(prefix) != 2:
-                        return False
-                    length = int.from_bytes(prefix, "little")
-                    if not 2 <= length <= MAX_COMPRESSED_BLOCK_BYTES:
-                        return False
-                    if len(handle.read(length)) != length:
-                        return False
-                return handle.read(1) == b""
+            payload = _read_cbin_payload(candidate)
+            version, offset, row_offsets = _cbin_payload_layout(payload, candidate.name)
+            _get_cbin_decoder()(payload, offset, version, row_offsets, None)
+            return True
         except (OSError, ValueError):
             return False
 

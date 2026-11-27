@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Iterable
 
 import numpy as np
@@ -262,6 +263,69 @@ def enu_to_moon_matrix(latitude_rad: float, longitude_rad: float) -> npt.NDArray
     north = (-sin_lat * cos_lon, -sin_lat * sin_lon, cos_lat)
     up = (cos_lat * cos_lon, cos_lat * sin_lon, sin_lat)
     return np.ascontiguousarray((east, north, up), dtype=np.float64)
+
+
+def projection_coefficients(dem):
+    """Stereographic coordinates in pixel units, using double precision."""
+    p = dem.projection
+    basis = enu_to_moon_matrix(p.latitude_origin_rad, p.longitude_origin_rad)
+    x0, dx, rx, y0, dy, ry = dem.geo_transform
+    inverse = np.array([[ry, -rx], [-dy, dx]]) / (dx * ry - rx * dy)
+    matrix = inverse @ basis[:2] * (2 * p.radius_m * p.scale)
+    offsets = inverse @ [p.false_easting_m - x0, p.false_northing_m - y0] - 0.5
+    return np.vstack((matrix, basis[2], np.r_[offsets, 0.0]))
+
+
+def observer_frames(dem, tile_x, tile_y, width, height):
+    """Pack the unit up, east and north vectors of each tile pixel."""
+    column, row = np.meshgrid(tile_x + np.arange(width) + .5,
+                              tile_y + np.arange(height) + .5)
+    transform = dem.geo_transform
+    p = dem.projection
+    xp = transform[0] + transform[1] * column + transform[2] * row - p.false_easting_m
+    yp = transform[3] + transform[4] * column + transform[5] * row - p.false_northing_m
+    rho = np.hypot(xp, yp)
+    angle = 2 * np.arctan2(rho, 2 * p.scale * p.radius_m)
+    sin_c, cos_c = np.sin(angle), np.cos(angle)
+    sin_origin, cos_origin = math.sin(p.latitude_origin_rad), math.cos(p.latitude_origin_rad)
+    yp_over_rho = np.divide(yp, rho, out=np.zeros_like(rho), where=rho > 0)
+    lat = np.arcsin(np.clip(cos_c * sin_origin + yp_over_rho * sin_c * cos_origin, -1, 1))
+    lon = p.longitude_origin_rad + np.arctan2(xp * sin_c, rho * cos_origin * cos_c - yp * sin_origin * sin_c)
+    lat = np.where(rho < 1e-9, p.latitude_origin_rad, lat)
+    lon = np.where(rho < 1e-9, p.longitude_origin_rad, lon)
+    sin_lat, cos_lat, sin_lon, cos_lon = np.sin(lat), np.cos(lat), np.sin(lon), np.cos(lon)
+    return np.stack((
+        cos_lat * cos_lon, cos_lat * sin_lon, sin_lat,
+        -sin_lon, cos_lon, np.zeros_like(lat),
+        -sin_lat * cos_lon, -sin_lat * sin_lon, cos_lat,
+    ), axis=-1).reshape(-1, 9)
+
+
+def local_projection(geometry, frames, *, primary_tile=None):
+    """Prepare observer-relative projection coefficients and integer DEM anchors."""
+    up = frames[:, :3] @ geometry[:3].T
+    east = frames[:, 3:6] @ geometry[:3].T
+    north = frames[:, 6:9] @ geometry[:3].T
+    denominator = 1 + up[:, 2]
+    base = np.divide(up[:, :2], denominator[:, None], out=np.full_like(up[:, :2], np.nan),
+                     where=denominator[:, None] > 0)
+    origin = base + geometry[3, :2]
+    if primary_tile is not None:
+        # At the observer the primary grid coordinates are known exactly.
+        x, y, width, height = primary_tile
+        cols, rows = np.meshgrid(x + np.arange(width), y + np.arange(height))
+        origin = np.column_stack((cols.ravel(), rows.ravel()))
+    # Very distant observers can project near the active DEM's antipode.
+    # Mark unrepresentable positions as outside without converting NaNs or
+    # out-of-range coordinates to integer raster indices.
+    representable = (np.isfinite(origin) & (np.abs(origin) < 2**30)).all(axis=1)
+    anchors = np.floor(np.where(representable[:, None], origin, 0)).astype(np.int32)
+    fractional_origin = np.where(representable[:, None], origin - anchors, np.nan)
+    east[:, :2] -= base * east[:, 2, None]
+    north[:, :2] -= base * north[:, 2, None]
+    # Fractional pixel origin, unshifted projection, denominator, east and north.
+    coefficients = np.column_stack((fractional_origin, base, denominator, east, north))
+    return coefficients.astype(np.float32), anchors
 
 
 def azimuth_direction(

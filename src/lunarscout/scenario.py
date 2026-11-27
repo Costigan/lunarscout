@@ -5,7 +5,6 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 import os
 from pathlib import Path
-import struct
 from typing import Any, BinaryIO, Literal
 
 import numpy as np
@@ -45,12 +44,6 @@ _ASPECT_RELATIVE_PATH = Path("aspect.tif")
 _ROUGHNESS_RELATIVE_PATH = Path("roughness.tif")
 _HORIZON_PATCH_SIZE = 128
 _HORIZON_SAMPLES = 1440
-_HORIZON_PATCH_PIXELS = _HORIZON_PATCH_SIZE * _HORIZON_PATCH_SIZE
-_HORIZON_TOTAL_SAMPLES = _HORIZON_PATCH_PIXELS * _HORIZON_SAMPLES
-_HORIZON_MAX_COMPRESSED_BYTES = 2 * _HORIZON_SAMPLES
-_HORIZON_MIN_ELEVATION_DEG = -50.0
-_HORIZON_MAX_ELEVATION_DEG = 50.0
-_HORIZON_SHORT_TO_ELEVATION_SCALE = _HORIZON_MAX_ELEVATION_DEG / 32767.0
 _BODY_ANGULAR_DIAMETER_DEG = {
     "sun": 0.536,
     "earth": 2.0,
@@ -930,43 +923,6 @@ class Scenario:
         return None
 
     @staticmethod
-    def _decode_compressed_horizon_block(encoded: bytes) -> np.ndarray:
-        if len(encoded) < 2:
-            raise HorizonFormatError(
-                "Compressed horizon block is too short.",
-                code="horizon_block_decode_failed",
-            )
-        values = np.empty(_HORIZON_SAMPLES, dtype=np.float32)
-        acc = struct.unpack(">h", encoded[:2])[0]
-        values[0] = acc * _HORIZON_SHORT_TO_ELEVATION_SCALE
-        read = 2
-        written = 1
-        while read < len(encoded) and written < _HORIZON_SAMPLES:
-            first = encoded[read]
-            read += 1
-            if (first & 0x80) == 0:
-                delta = first & 0x7F
-                if delta & 0x40:
-                    delta -= 0x80
-            else:
-                if read >= len(encoded):
-                    break
-                low = encoded[read]
-                read += 1
-                high = ((first << 1) & 0x80) | (first & 0x7F)
-                delta = struct.unpack(">h", bytes((high, low)))[0]
-            acc = ((acc + delta + 32768) % 65536) - 32768
-            values[written] = acc * _HORIZON_SHORT_TO_ELEVATION_SCALE
-            written += 1
-        if written != _HORIZON_SAMPLES:
-            raise HorizonFormatError(
-                "Compressed horizon block did not decode to 1440 samples.",
-                code="horizon_block_decode_failed",
-                details={"decoded_samples": written},
-            )
-        return values
-
-    @staticmethod
     def horizon_from_open_file(
         file_handle: BinaryIO,
         patch_x: int,
@@ -1000,32 +956,9 @@ class Scenario:
             )
 
         if file_name.endswith(".cbin"):
-            file_handle.seek(0, os.SEEK_SET)
-            for horizon_index in range(pixel_index + 1):
-                length_data = file_handle.read(2)
-                if len(length_data) != 2:
-                    raise HorizonFormatError(
-                        "Compressed horizon file ended while reading a block length.",
-                        code="horizon_file_read_failed",
-                        details={"horizon_index": horizon_index},
-                    )
-                encoded_len = int.from_bytes(length_data, "little", signed=False)
-                if encoded_len <= 0 or encoded_len > _HORIZON_MAX_COMPRESSED_BYTES:
-                    raise HorizonFormatError(
-                        "Compressed horizon block length is invalid.",
-                        code="horizon_file_read_failed",
-                        details={"horizon_index": horizon_index, "encoded_length": encoded_len},
-                    )
-                if horizon_index == pixel_index:
-                    encoded = file_handle.read(encoded_len)
-                    if len(encoded) != encoded_len:
-                        raise HorizonFormatError(
-                            "Compressed horizon file ended while reading encoded data.",
-                            code="horizon_file_read_failed",
-                            details={"horizon_index": horizon_index},
-                        )
-                    return Scenario._decode_compressed_horizon_block(encoded)
-                file_handle.seek(encoded_len, os.SEEK_CUR)
+            from ._numba_horizon.file_format import read_compressed_horizon
+
+            return read_compressed_horizon(file_handle, pixel_index)
 
         raise HorizonFormatError(
             "Horizon file must have a .bin or .cbin extension.",

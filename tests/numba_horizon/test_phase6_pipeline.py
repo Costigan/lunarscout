@@ -1,9 +1,11 @@
 from __future__ import annotations
 
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
+import struct
 import threading
 import time
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -25,6 +27,7 @@ from lunarscout._numba_horizon.pipeline import (
     partition_patches,
     run_bounded_pipeline,
 )
+from lunarscout.errors import HorizonFormatError
 from lunarscout.scenario import Scenario
 
 
@@ -342,6 +345,120 @@ def test_compressed_tile_is_readable_by_existing_scenario_reader(tmp_path: Path)
     with path.open("rb") as handle:
         actual = Scenario.horizon_from_open_file(handle, 0, 0)
     np.testing.assert_allclose(actual, degrees[0], atol=0.002)
+
+
+def test_versioned_tile_roundtrips_maximum_size_escape_block(tmp_path: Path) -> None:
+    store = HorizonTileStore(tmp_path)
+    degrees = np.zeros((2, AZIMUTH_COUNT), dtype=np.float32)
+    degrees[1, ::2] = 50.0
+    degrees[1, 1::2] = -50.0
+    path = store.write(0, 0, 0.0, degrees, compress=True, valid_width=2, valid_height=1)
+    assert store.is_complete(path)
+    with path.open("rb") as handle:
+        assert handle.read(8) == b"LCBN\x03\x00\x08\x02"
+        offsets = struct.unpack("<128I", handle.read(512))
+        assert offsets[0] == 520
+        assert offsets[1] == 520 + 127 * (AZIMUTH_COUNT + 3) + 4321
+        first_length = int.from_bytes(handle.read(2), "little")
+        handle.seek(first_length, 1)
+        assert int.from_bytes(handle.read(2), "little") == 4319
+        assert handle.read(8) == b"\x7f\xff\x3f\x80\x01\x3f\x7f\xff"
+        spot = Scenario.horizon_from_open_file(handle, 1, 0)
+    np.testing.assert_array_equal(spot, degrees[1])
+    np.testing.assert_array_equal(read_horizon_tile(path)[0, 1], spot)
+
+
+def test_scenario_seeks_over_earlier_compressed_blocks():
+    length = AZIMUTH_COUNT + 1
+    prefix = struct.pack("<H", length)
+
+    class CountingFile(BytesIO):
+        name = "test.cbin"
+
+        def __init__(self, data):
+            super().__init__(data)
+            self.reads = []
+
+        def read(self, n=-1):
+            self.reads.append((self.tell(), n))
+            return super().read(n)
+
+    header = b"LCBN\x02\x00\x0a\x00xy"
+    handle = CountingFile(header + (prefix + bytes(length)) * 2)
+    np.testing.assert_array_equal(Scenario.horizon_from_open_file(handle, 1, 0), 0.)
+    assert handle.reads == [(0, 8), (10, 2), (12 + length, 2), (14 + length, length)]
+
+
+def test_legacy_short_delta_with_escape_byte_stays_a_delta(tmp_path: Path) -> None:
+    block = b"\x00\x00\x3f" + bytes(AZIMUTH_COUNT - 2)
+    path = tmp_path / "horizon_00128_00256_000.cbin"
+    path.write_bytes((struct.pack("<H", len(block)) + block) * PIXEL_COUNT)
+    assert HorizonTileStore.is_complete(path)
+    tile = read_horizon_tile(path)
+    with path.open("rb") as handle:
+        spot = Scenario.horizon_from_open_file(handle, 127, 127)
+    np.testing.assert_array_equal(tile[127, 127], spot)
+    assert spot[0] == 0.0
+    assert spot[1] == pytest.approx(63 * 50 / 32767)
+
+
+@pytest.mark.parametrize(("contents", "message"), [
+    (b"LCBN\x02", "header is truncated"),
+    (b"LCBN\x04\x00\x08\x00", "unsupported compressed horizon version 4"),
+    (b"LCBN\x02\x00\x07\x00", "header length is invalid"),
+    (b"LCBN\x03\x00\x08\x00", "header length is invalid"),
+    (b"LCBN\x03\x00\x08\x02", "row index is truncated"),
+    (b"LCBN\x02\x00\x08\x00\x04\x00\x00\x00\x3f\x7f", "inside an absolute angle escape"),
+])
+def test_malformed_versioned_cbin_rejected_by_both_readers_and_store(tmp_path, contents, message):
+    path = tmp_path / "broken.cbin"
+    path.write_bytes(contents)
+    assert not HorizonTileStore.is_complete(path)
+    with pytest.raises(ValueError, match=message):
+        read_horizon_tile(path)
+    with path.open("rb") as handle, pytest.raises(HorizonFormatError, match=message):
+        Scenario.horizon_from_open_file(handle, 0, 0)
+
+
+def test_v3_scenario_reads_only_selected_row_and_validates_row_boundaries(tmp_path):
+    store = HorizonTileStore(tmp_path)
+    degrees = np.repeat(np.linspace(-15, 15, 128, dtype=np.float32), AZIMUTH_COUNT).reshape(128, -1)
+    path = store.write(0, 0, 0.0, degrees, compress=True, valid_width=1, valid_height=128)
+    full = read_horizon_tile(path)
+    with path.open("rb") as handle:
+        handle.seek(8 + 124 * 4)
+        row_offset = int.from_bytes(handle.read(4), "little")
+        reads = []
+
+        def read(size):
+            reads.append((handle.tell(), size))
+            return handle.read(size)
+
+        tracked = SimpleNamespace(name=handle.name, seek=handle.seek, tell=handle.tell, read=read)
+        np.testing.assert_array_equal(Scenario.horizon_from_open_file(tracked, 0, 124), full[124, 0])
+        assert reads == [(0, 8), (8, 512), (row_offset, 2), (row_offset + 2, AZIMUTH_COUNT + 1)]
+        assert handle.tell() == row_offset + AZIMUTH_COUNT + 3
+    with path.open("r+b") as handle:
+        handle.seek(8 + 124 * 4)
+        handle.write(struct.pack("<I", row_offset + 1))
+    assert not store.is_complete(path)
+    with pytest.raises(ValueError, match="row offset does not match"):
+        read_horizon_tile(path)
+    with path.open("rb") as handle, pytest.raises(HorizonFormatError):
+        Scenario.horizon_from_open_file(handle, 127, 123)
+
+
+def test_headerless_cbin_recognition_requires_tile_filename(tmp_path):
+    contents = struct.pack("<H", AZIMUTH_COUNT + 1) + bytes(AZIMUTH_COUNT + 1)
+    path = tmp_path / "horizon_00128_00256_000.cbin"
+    path.write_bytes(contents)
+    with path.open("rb") as handle:
+        np.testing.assert_array_equal(Scenario.horizon_from_open_file(handle, 0, 0), 0.)
+    assert not HorizonTileStore.is_complete(path)
+    wrong_name = tmp_path / "horizon_128_256_000.cbin"
+    path.rename(wrong_name)
+    with wrong_name.open("rb") as handle, pytest.raises(HorizonFormatError, match="legacy tile filename"):
+        Scenario.horizon_from_open_file(handle, 0, 0)
 
 
 @pytest.mark.parametrize("compress", [False, True])

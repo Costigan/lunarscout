@@ -1,0 +1,763 @@
+{
+  "time": {
+    "start": "2024-01-01T00:00:00.000000",
+    "last": "2031-12-31T22:00:00.000000",
+    "steps": 35064,
+    "step_hours": 2.0
+  },
+  "observed_ray": {
+    "row": 20639,
+    "column": 0,
+    "bin": 438,
+    "terrain_distance_m": 1.0,
+    "limiting_dem": 1,
+    "outer_position": [
+      2592.8050562032467,
+      6090.932113495518
+    ],
+    "observer_height_m": -3403.0,
+    "outer_height_m": -3399.699479477258,
+    "outer_minus_primary_m": 3.300520522741863,
+    "nearby_primary_edge_heights_m": [
+      -3407.5,
+      -3406.0,
+      -3405.5,
+      -3403.0,
+      -3398.5,
+      -3397.0,
+      -3395.5
+    ],
+    "nearby_primary_next_column_heights_m": [
+      -3411.0,
+      -3410.0,
+      -3409.0,
+      -3406.0,
+      -3402.5,
+      -3400.5,
+      -3399.0
+    ],
+    "nearby_outer_heights_m": [
+      [
+        -3362.453369140625,
+        -3390.027587890625,
+        -3417.14794921875,
+        -3443.774658203125
+      ],
+      [
+        -3358.939697265625,
+        -3384.802001953125,
+        -3411.056396484375,
+        -3436.5068359375
+      ],
+      [
+        -3354.854736328125,
+        -3379.79541015625,
+        -3403.954833984375,
+        -3430.400390625
+      ],
+      [
+        -3353.1943359375,
+        -3377.066650390625,
+        -3402.9931640625,
+        -3431.77880859375
+      ]
+    ]
+  },
+  "tiles": [
+    {
+      "tile": {
+        "tile_x": 27776,
+        "tile_y": 0,
+        "site": 4,
+        "stratum": "outermost_posts",
+        "coordinates": [
+          0,
+          27784
+        ]
+      },
+      "legacy_bytes": 23810944,
+      "escape_bytes": 23810948,
+      "escapes": 103,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 53,
+      "affected_bins": 103,
+      "affected_dem_perimeter_pixels": 53,
+      "pixels_gt_0_05_deg": 53,
+      "bins_gt_0_05_deg": 103,
+      "worst_delta_deg": 23.462629318237305,
+      "sun_observations_gt_5pp": 2442,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 48,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 48,
+      "max_sun_fraction_change": 0.6065609455108643,
+      "max_absolute_sun_hours": 46.736414417624474,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": [
+        {
+          "row": 0,
+          "column": 27778,
+          "sun_observations_gt_5pp": 44,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 27.938478272408247
+        },
+        {
+          "row": 0,
+          "column": 27779,
+          "sun_observations_gt_5pp": 43,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 30.06015820801258
+        },
+        {
+          "row": 0,
+          "column": 27818,
+          "sun_observations_gt_5pp": 52,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 32.929387986660004
+        },
+        {
+          "row": 0,
+          "column": 27819,
+          "sun_observations_gt_5pp": 67,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 40.087357359007
+        },
+        {
+          "row": 0,
+          "column": 27825,
+          "sun_observations_gt_5pp": 67,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 43.54088691622019
+        },
+        {
+          "row": 0,
+          "column": 27848,
+          "sun_observations_gt_5pp": 66,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 44.48076716437936
+        },
+        {
+          "row": 0,
+          "column": 27861,
+          "sun_observations_gt_5pp": 67,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 45.91679331101477
+        },
+        {
+          "row": 0,
+          "column": 27878,
+          "sun_observations_gt_5pp": 72,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 46.4720587618649
+        },
+        {
+          "row": 0,
+          "column": 27879,
+          "sun_observations_gt_5pp": 72,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 46.736414417624474
+        }
+      ]
+    },
+    {
+      "tile": {
+        "tile_x": 0,
+        "tile_y": 14208,
+        "site": 13,
+        "stratum": "outermost_posts",
+        "coordinates": [
+          14284,
+          0
+        ]
+      },
+      "legacy_bytes": 25239351,
+      "escape_bytes": 25239356,
+      "escapes": 36,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 18,
+      "affected_bins": 36,
+      "affected_dem_perimeter_pixels": 18,
+      "pixels_gt_0_05_deg": 18,
+      "bins_gt_0_05_deg": 35,
+      "worst_delta_deg": 23.229164123535156,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 2644,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 18,
+      "any_affected_pixels": 18,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 163,
+      "examples": [
+        {
+          "row": 14208,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 160,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 14209,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 162,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 14276,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 163,
+          "absolute_sun_hours": 0.0
+        }
+      ]
+    },
+    {
+      "tile": {
+        "tile_x": 0,
+        "tile_y": 20608,
+        "site": 17,
+        "stratum": "outermost_posts",
+        "coordinates": [
+          20639,
+          0
+        ]
+      },
+      "legacy_bytes": 23799043,
+      "escape_bytes": 23799047,
+      "escapes": 221,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 111,
+      "affected_bins": 221,
+      "affected_dem_perimeter_pixels": 111,
+      "pixels_gt_0_05_deg": 111,
+      "bins_gt_0_05_deg": 221,
+      "worst_delta_deg": 22.962125778198242,
+      "sun_observations_gt_5pp": 190,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 48,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 48,
+      "max_sun_fraction_change": 0.07904210686683655,
+      "max_absolute_sun_hours": 1.9693657010793686,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": [
+        {
+          "row": 20621,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 0.15170226246118546
+        },
+        {
+          "row": 20622,
+          "column": 0,
+          "sun_observations_gt_5pp": 4,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 0.7729738652706146
+        },
+        {
+          "row": 20652,
+          "column": 0,
+          "sun_observations_gt_5pp": 8,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 1.519152421504259
+        },
+        {
+          "row": 20653,
+          "column": 0,
+          "sun_observations_gt_5pp": 8,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 1.721595622599125
+        },
+        {
+          "row": 20658,
+          "column": 0,
+          "sun_observations_gt_5pp": 12,
+          "earth_los_changes": 0,
+          "absolute_sun_hours": 1.9693657010793686
+        }
+      ]
+    },
+    {
+      "tile": {
+        "tile_x": 26752,
+        "tile_y": 128,
+        "site": 36,
+        "stratum": "upper_right_edge",
+        "coordinates": [
+          238,
+          26781
+        ]
+      },
+      "legacy_bytes": 23864364,
+      "escape_bytes": 23864368,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 30080,
+        "tile_y": 15488,
+        "site": 44,
+        "stratum": "upper_right_edge",
+        "coordinates": [
+          15567,
+          30110
+        ]
+      },
+      "legacy_bytes": 23905029,
+      "escape_bytes": 23905033,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 28288,
+        "tile_y": 128,
+        "site": 37,
+        "stratum": "upper_right_edge",
+        "coordinates": [
+          209,
+          28354
+        ]
+      },
+      "legacy_bytes": 23750119,
+      "escape_bytes": 23750123,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 0,
+        "tile_y": 16768,
+        "site": 56,
+        "stratum": "other_edges",
+        "coordinates": [
+          16805,
+          111
+        ]
+      },
+      "legacy_bytes": 23910419,
+      "escape_bytes": 23910423,
+      "escapes": 82,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 41,
+      "affected_bins": 82,
+      "affected_dem_perimeter_pixels": 41,
+      "pixels_gt_0_05_deg": 41,
+      "bins_gt_0_05_deg": 82,
+      "worst_delta_deg": 23.522140502929688,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 1353,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 17,
+      "any_affected_pixels": 17,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 152,
+      "examples": [
+        {
+          "row": 16770,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 135,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 16776,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 152,
+          "absolute_sun_hours": 0.0
+        }
+      ]
+    },
+    {
+      "tile": {
+        "tile_x": 29696,
+        "tile_y": 30208,
+        "site": 79,
+        "stratum": "other_edges",
+        "coordinates": [
+          30288,
+          29795
+        ]
+      },
+      "legacy_bytes": 24279784,
+      "escape_bytes": 24279788,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 0,
+        "tile_y": 8576,
+        "site": 53,
+        "stratum": "other_edges",
+        "coordinates": [
+          8648,
+          92
+        ]
+      },
+      "legacy_bytes": 24109822,
+      "escape_bytes": 24109855,
+      "escapes": 175,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 88,
+      "affected_bins": 175,
+      "affected_dem_perimeter_pixels": 88,
+      "pixels_gt_0_05_deg": 88,
+      "bins_gt_0_05_deg": 175,
+      "worst_delta_deg": 20.914335250854492,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 846,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 18,
+      "any_affected_pixels": 18,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 88,
+      "examples": [
+        {
+          "row": 8656,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 2,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8658,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 3,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8660,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 7,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8661,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 14,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8662,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 24,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8668,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 44,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8669,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 48,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8681,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 66,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8697,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 84,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8699,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 85,
+          "absolute_sun_hours": 0.0
+        },
+        {
+          "row": 8702,
+          "column": 0,
+          "sun_observations_gt_5pp": 0,
+          "earth_los_changes": 88,
+          "absolute_sun_hours": 0.0
+        }
+      ]
+    },
+    {
+      "tile": {
+        "tile_x": 27776,
+        "tile_y": 10880,
+        "site": 103,
+        "stratum": "rugged_interior",
+        "coordinates": [
+          10971,
+          27857
+        ]
+      },
+      "legacy_bytes": 25468569,
+      "escape_bytes": 25468573,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 14592,
+        "tile_y": 13184,
+        "site": 110,
+        "stratum": "rugged_interior",
+        "coordinates": [
+          13192,
+          14611
+        ]
+      },
+      "legacy_bytes": 24837844,
+      "escape_bytes": 24837848,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 1280,
+        "tile_y": 2688,
+        "site": 82,
+        "stratum": "rugged_interior",
+        "coordinates": [
+          2773,
+          1358
+        ]
+      },
+      "legacy_bytes": 26290726,
+      "escape_bytes": 26290730,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 512,
+        "tile_y": 10880,
+        "site": 191,
+        "stratum": "other_interior",
+        "coordinates": [
+          10973,
+          526
+        ]
+      },
+      "legacy_bytes": 25701568,
+      "escape_bytes": 25701572,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 15104,
+        "tile_y": 14720,
+        "site": 220,
+        "stratum": "other_interior",
+        "coordinates": [
+          14789,
+          15219
+        ]
+      },
+      "legacy_bytes": 24246385,
+      "escape_bytes": 24246389,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    },
+    {
+      "tile": {
+        "tile_x": 26240,
+        "tile_y": 3200,
+        "site": 141,
+        "stratum": "other_interior",
+        "coordinates": [
+          3277,
+          26357
+        ]
+      },
+      "legacy_bytes": 23930031,
+      "escape_bytes": 23930035,
+      "escapes": 0,
+      "total_pixels": 16384,
+      "total_bins": 23592960,
+      "affected_pixels": 0,
+      "affected_bins": 0,
+      "affected_dem_perimeter_pixels": 0,
+      "pixels_gt_0_05_deg": 0,
+      "bins_gt_0_05_deg": 0,
+      "worst_delta_deg": 0.0,
+      "sun_observations_gt_5pp": 0,
+      "earth_los_changes": 0,
+      "sun_affected_pixels": 0,
+      "earth_affected_pixels": 0,
+      "any_affected_pixels": 0,
+      "max_sun_fraction_change": 0.0,
+      "max_absolute_sun_hours": 0.0,
+      "max_earth_flip_observations_at_pixel": 0,
+      "examples": []
+    }
+  ]
+}

@@ -153,7 +153,7 @@ def traverse_hierarchy(
         if (
             not np.isfinite(pixel_x) or not np.isfinite(pixel_y)
             or pixel_x < 0 or pixel_y < 0
-            or pixel_x >= width - 1 or pixel_y >= height - 1
+            or pixel_x >= width or pixel_y >= height
         ):
             break
         planar_x = (pixel_x - segment[0]) * map_resolution

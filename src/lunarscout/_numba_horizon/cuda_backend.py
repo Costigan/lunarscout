@@ -49,9 +49,18 @@ def cuda_session_setup(description: str):
 _KERNELS = None
 _PRODUCTION_MAX_REGISTERS = 80
 _PRODUCTION_THREADS = 128
+# Candidate failures ride in the private slope buffer until it reaches the
+# host. Each integer tag is exactly representable at this float32 spacing.
+_CANDIDATE_FAILURE_BASE = 2**40
+_CANDIDATE_FAILURE_UNIT = 2**20
+_CANDIDATE_FAILURE_STRIDE = 16
+_DIRECT_START, _DIRECT_RANGE, _DIRECT_RESOLUTION, _DIRECT_BUDGET = range(1, 5)
+_FITTED_RANGE, _FITTED_RESOLUTION, _FITTED_STALL, _FITTED_BUDGET = range(5, 9)
+_HANDOFF_PREFIX, _HANDOFF_ENTRY, _HANDOFF_TAIL, _HANDOFF_FITTED = range(9, 13)
 
 
-def _build_kernels(cuda):
+def _build_kernels(cuda, *, candidate=False, traversal_only=False,
+                   regular_grid=False, trace_traversal=False, handoff=False, handoff_prefix=False):
     from numba import float32, int32
     from numba.cuda import libdevice
 
@@ -184,16 +193,20 @@ def _build_kernels(cuda):
         height = elevation.shape[0]
         column = float32(column)
         row = float32(row)
-        column = float32(min(max(column, float32(0.0)), float32(width) - float32(1.0001)))
-        row = float32(min(max(row, float32(0.0)), float32(height) - float32(1.0001)))
+        if not (float32(0.0) <= column < width and float32(0.0) <= row < height):
+            return float32(-32000.0)
         x0 = int(math.floor(column))
         y0 = int(math.floor(row))
-        x1 = min(x0 + 1, width - 1)
-        y1 = min(y0 + 1, height - 1)
+        # The last row or column has no complete bilinear neighborhood.
+        if x0 == width - 1 or y0 == height - 1:
+            edge_x = min(int(column + float32(0.5)), width - 1)
+            edge_y = min(int(row + float32(0.5)), height - 1)
+            edge = elevation[edge_y, edge_x]
+            return edge if valid_elevation(edge) else float32(-32000.0)
         q00 = elevation[y0, x0]
-        q10 = elevation[y0, x1]
-        q01 = elevation[y1, x0]
-        q11 = elevation[y1, x1]
+        q10 = elevation[y0, x0 + 1]
+        q01 = elevation[y0 + 1, x0]
+        q11 = elevation[y0 + 1, x0 + 1]
         if not (
             valid_elevation(q00) and valid_elevation(q10)
             and valid_elevation(q01) and valid_elevation(q11)
@@ -338,8 +351,8 @@ def _build_kernels(cuda):
             if (
                 math.isnan(pixel_x) or math.isnan(pixel_y)
                 or pixel_x < 0.0 or pixel_y < 0.0
-                or pixel_x >= elevation.shape[1] - 1.0
-                or pixel_y >= elevation.shape[0] - 1.0
+                or pixel_x >= elevation.shape[1]
+                or pixel_y >= elevation.shape[0]
             ):
                 break
             planar_x = (pixel_x - segment[0]) * map_resolution
@@ -404,8 +417,8 @@ def _build_kernels(cuda):
             if (
                 math.isnan(pixel_x) or math.isnan(pixel_y)
                 or pixel_x < 0.0 or pixel_y < 0.0
-                or pixel_x >= elevation.shape[1] - 1.0
-                or pixel_y >= elevation.shape[0] - 1.0
+                or pixel_x >= elevation.shape[1]
+                or pixel_y >= elevation.shape[0]
             ):
                 break
             planar_x = (pixel_x - segment[0]) * map_resolution
@@ -487,8 +500,8 @@ def _build_kernels(cuda):
             if (
                 math.isnan(pixel_x) or math.isnan(pixel_y)
                 or pixel_x < float32(0.0) or pixel_y < float32(0.0)
-                or pixel_x >= float32(level0.shape[1] - 1)
-                or pixel_y >= float32(level0.shape[0] - 1)
+                or pixel_x >= float32(level0.shape[1])
+                or pixel_y >= float32(level0.shape[0])
             ):
                 break
             planar_x = (pixel_x - segment[0]) * map_resolution
@@ -672,17 +685,46 @@ def _build_kernels(cuda):
         trace_counts[index] = count
         maximum_slopes[index] = current if current > -1e29 else -np.inf
 
+    @cuda.jit(device=True, inline=True)
+    def next_grid_sample(at, target, origin, spacing):
+        index = int(math.floor(float32((at - origin) / spacing))) + 1
+        after = float32(origin + float32(index) * spacing)
+        if after <= at:
+            index += 1
+        target_index = int(math.floor(float32((target - origin) / spacing)))
+        if float32(origin + float32(target_index) * spacing) < target:
+            target_index += 1
+        return float32(origin + float32(max(index, target_index)) * spacing)
+
+    handoff_position = exit_distance = direct_sample = None
+    if handoff:
+        from .cuda_horizon_handoff import build_handoff_geometry
+
+        handoff_position, exit_distance, direct_sample = build_handoff_geometry(cuda)
+
     @cuda.jit(device=True)
     def hierarchy_maximum(
         start_x, start_y, a1, a2, a3, a4, b1, b2, b3, b4,
         s_start, s_end, s_start_chord, chord_c1, chord_c2, chord_c3,
         level0, mips, levels, observer_z, radius, map_resolution, pass_index,
-        initial,
+        initial, sample_start, sample_end, grid_origin=float32(0),
+        grid_spacing=float32(0), exclusive_stop=False, trace=None, trace_ray=-1,
+        trace_window=True, fitted_reached=None, direct_geometry=None,
     ):
-        if math.isnan(initial):
+        if math.isnan(initial) or (candidate and initial >= float32(_CANDIDATE_FAILURE_BASE)):
             # An earlier DEM pass hit the step limit; keep the marker.
             return initial
-        s = float32(max(s_start, float32(0.001)))
+        if candidate:
+            marker = _CANDIDATE_FAILURE_BASE + np.int64(pass_index) * (
+                _CANDIDATE_FAILURE_STRIDE * _CANDIDATE_FAILURE_UNIT
+            )
+            if not math.isfinite(s_start) or not math.isfinite(s_end) or s_end > float32(1000.001):
+                return float32(marker + _FITTED_RANGE * _CANDIDATE_FAILURE_UNIT)
+            if not math.isfinite(map_resolution) or map_resolution < float32(20):
+                return float32(marker + _FITTED_RESOLUTION * _CANDIDATE_FAILURE_UNIT)
+        start_floor = float32(0.04) if candidate else float32(0.001)
+        s = float32(max(sample_start, s_start, start_floor))
+        stop = float32(min(sample_end, s_end))
         current = float32(-1e30) if math.isinf(initial) else float32(initial)
         minimum_step = float32(
             float32(float32(0.5) * map_resolution) * float32(0.001)
@@ -699,31 +741,62 @@ def _build_kernels(cuda):
             float32(16.0) * s_end / float32(map_resolution * float32(0.001))
         ) + 1000
         step_count = 0
+        if trace_traversal:
+            sample_count = 0
+            cull_count = 0
+            bound_count = 0
         ray_out = False
-        while s <= s_end:
+        previous_s = float32(-1)
+        last_inside = s
+        while s <= stop:
+            if regular_grid and exclusive_stop and s == stop:
+                break
             step_count += 1
+            if candidate and not s > previous_s:
+                return float32(marker + _FITTED_STALL * _CANDIDATE_FAILURE_UNIT)
             if step_count > step_limit:
+                if candidate:
+                    return float32(marker + _FITTED_BUDGET * _CANDIDATE_FAILURE_UNIT)
                 return float32(np.nan)
+            previous_s = s
             delta = s - s_start
-            pixel_x = evaluate(
-                start_x, a1, a2, a3, a4, delta
-            )
-            pixel_y = evaluate(
-                start_y, b1, b2, b3, b4, delta
-            )
+            if handoff and direct_geometry is not None:
+                r0, u0, u1, denom, v0, v1, v2, x0, y0, ax, ay = direct_geometry
+                q = s*float32(1000)/r0
+                norm = math.sqrt(float32(1) + q*q)
+                curve = q*q/(norm + float32(1))
+                inv = float32(1)/(denom + q*v2 + curve)
+                px = x0 + (q*v0-u0*curve)*inv
+                py = y0 + (q*v1-u1*curve)*inv
+                if not (-ax <= px < level0.shape[1]-ax and -ay <= py < level0.shape[0]-ay):
+                    break
+                pixel_x = min(px+float32(ax), float32(level0.shape[1])-float32(.004))
+                pixel_y = min(py+float32(ay), float32(level0.shape[0])-float32(.004))
+                cz = q/norm
+                derivative = (v2+cz)*inv
+                scale = inv*float32(1000)/r0
+                direction_x = scale*(v0-u0*cz-(px-x0)*derivative/inv)
+                direction_y = scale*(v1-u1*cz-(py-y0)*derivative/inv)
+            else:
+                pixel_x = evaluate(start_x, a1, a2, a3, a4, delta)
+                pixel_y = evaluate(start_y, b1, b2, b3, b4, delta)
             if (
                 math.isnan(pixel_x) or math.isnan(pixel_y)
                 or pixel_x < float32(0.0) or pixel_y < float32(0.0)
-                or pixel_x >= float32(level0.shape[1] - 1)
-                or pixel_y >= float32(level0.shape[0] - 1)
+                or pixel_x >= float32(level0.shape[1])
+                or pixel_y >= float32(level0.shape[0])
             ):
                 break
-            planar_x = (pixel_x - start_x) * map_resolution
-            planar_y = (pixel_y - start_y) * map_resolution
-            planar_m = math.sqrt(planar_x * planar_x + planar_y * planar_y)
-            if s < float32(0.5):
+            if handoff:
+                last_inside = s
+            if handoff and direct_geometry is not None:
+                true_m = s*float32(1000)*math.sqrt(float32(2)/(norm*(norm + float32(1))))
+            elif s < float32(0.5):
                 true_m = float32(s * float32(1000.0))
             else:
+                planar_x = (pixel_x - start_x) * map_resolution
+                planar_y = (pixel_y - start_y) * map_resolution
+                planar_m = math.sqrt(planar_x * planar_x + planar_y * planar_y)
                 planar_m2 = float32(planar_m * planar_m)
                 planar_m3 = float32(planar_m2 * planar_m)
                 chord = float32(chord_c1 * planar_m)
@@ -737,6 +810,7 @@ def _build_kernels(cuda):
                 if side <= footprint:
                     break
                 level -= 1
+            first_level = level
             while level >= 0:
                 offset = levels[level, 1]
                 level_width = levels[level, 2]
@@ -754,6 +828,17 @@ def _build_kernels(cuda):
                     s = float32(s + advance)
                     ray_out = True
                     break
+                if trace_traversal:
+                    bound_count += 1
+                    if trace_window and level == first_level:
+                        ranges, sectors, _ = trace
+                        if step_count <= ranges.shape[1]:
+                            ranges[trace_ray, step_count - 1] = s
+                            address = offset + cell_y * level_width + cell_x
+                            # Separate address spaces for the base DEM and mip cells.
+                            sectors[trace_ray, step_count - 1] = (
+                                address // 8 + (0 if level == 0 else 1 << 30)
+                            )
                 maximum_height = hierarchy_bilinear_bound(
                     level0,
                     mips,
@@ -768,8 +853,11 @@ def _build_kernels(cuda):
                 minimum_y = float32(cell_y * scale)
                 maximum_x = float32(minimum_x + float32(scale))
                 maximum_y = float32(minimum_y + float32(scale))
-                dx = tangent(a1, a2, a3, a4, delta)
-                dy = tangent(b1, b2, b3, b4, delta)
+                if handoff and direct_geometry is not None:
+                    dx, dy = direction_x, direction_y
+                else:
+                    dx = tangent(a1, a2, a3, a4, delta)
+                    dy = tangent(b1, b2, b3, b4, delta)
                 inverse_x = (
                     float32(float32(1.0) / dx)
                     if abs(dx) > float32(1e-8) else float32(1e30)
@@ -782,7 +870,9 @@ def _build_kernels(cuda):
                 t2 = float32(float32(maximum_x - pixel_x) * inverse_x)
                 t3 = float32(float32(minimum_y - pixel_y) * inverse_y)
                 t4 = float32(float32(maximum_y - pixel_y) * inverse_y)
-                exit_distance = float32(min(max(t1, t2), max(t3, t4)))
+                exit_x = float32(max(t1, t2))
+                exit_y = float32(max(t3, t4))
+                exit_distance = float32(min(exit_x, exit_y))
                 fallback = float32(
                     float32(
                         float32(float32(scale) * map_resolution) * float32(0.5)
@@ -796,7 +886,11 @@ def _build_kernels(cuda):
                         distance_to_exit + float32(0.0001)
                         if distance_to_exit > float32(0.0) else fallback
                     )
-                    s = float32(s + advance)
+                    if regular_grid:
+                        s = next_grid_sample(s, float32(s + distance_to_exit),
+                                             grid_origin, grid_spacing)
+                    else:
+                        s = float32(s + advance)
                     break
                 block_m = float32(float32(scale) * map_resolution)
                 bound_m = cull_bound_distance(
@@ -812,23 +906,38 @@ def _build_kernels(cuda):
                         bound_m, observer_z, radius, maximum_height
                     )
                 if possible <= current:
+                    if trace_traversal:
+                        cull_count += 1
                     advance = float32(
                         distance_to_exit + float32(0.0001)
                         if distance_to_exit > float32(0.0) else fallback
                     )
-                    s = float32(s + advance)
+                    if regular_grid:
+                        s = next_grid_sample(s, float32(s + distance_to_exit),
+                                             grid_origin, grid_spacing)
+                    else:
+                        s = float32(s + advance)
                     break
                 if level == 0:
-                    height = bilinear(level0, pixel_x, pixel_y)
+                    if trace_traversal:
+                        sample_count += 1
                     slope = float32(-1e30)
-                    if valid_elevation(height):
-                        # Curved at every range; the flat near-field slope jumped by
-                        # d / 2R (0.008 deg) at 0.5 km (review finding M-B).
-                        slope = far_field_slope(
-                            true_m, observer_z, radius, height
-                        )
+                    if handoff and direct_geometry is not None:
+                        slope = direct_sample(level0, px, py, norm, s*float32(1000),
+                                              ax, ay, observer_z, radius, r0)
                         if slope > current:
                             current = slope
+                    else:
+                        height = bilinear(level0, pixel_x, pixel_y)
+                        if valid_elevation(height):
+                            # Curved at every range to avoid the slope jump
+                            # of d / 2R at the 0.5 km near-field boundary.
+                            slope = far_field_slope(true_m, observer_z, radius, height)
+                            if slope > current:
+                                current = slope
+                    if regular_grid:
+                        s = next_grid_sample(s, s, grid_origin, grid_spacing)
+                        break
                     magnitude = float32(math.sqrt(float32(
                         float32(dx * dx) + float32(dy * dy)
                     )))
@@ -867,15 +976,75 @@ def _build_kernels(cuda):
                     # directly here.  Do not constrain it to the current
                     # level-0 cell exit: distant outer-DEM rays intentionally
                     # cross multiple pixels under the angular error budget.
+                    if candidate and true_m < float32(2000.0):
+                        crossing_distance = exit_distance
+                        if exit_distance == float32(0.0):
+                            # At an exactly rounded grid line, allow enough motion
+                            # to change that coordinate in float32. A shallow
+                            # component must not suppress crossings on the other
+                            # axis. Cap the extra step at a quarter pixel of path.
+                            crossing_x = exit_x
+                            crossing_y = exit_y
+                            if exit_x == float32(0.0):
+                                crossing_x = float32(abs(pixel_x * inverse_x) * float32(5.960464477539063e-8))
+                            if exit_y == float32(0.0):
+                                crossing_y = float32(abs(pixel_y * inverse_y) * float32(5.960464477539063e-8))
+                            crossing_distance = min(crossing_x, crossing_y, float32(pixel_step * float32(0.25)))
+                        advance = float32(min(
+                            advance, max(float32(0.0001), float32(crossing_distance + float32(0.0001)))
+                        ))
                     s = float32(s + advance)
                     break
                 level -= 1
             if ray_out:
                 break
+        if handoff:
+            fitted_reached[0] = stop if s > stop and not ray_out else last_inside
+        if trace_traversal:
+            _, _, work = trace
+            work[trace_ray, 0] += step_count
+            work[trace_ray, 1] += sample_count
+            work[trace_ray, 2] += cull_count
+            work[trace_ray, 3] += bound_count
         return (
             current if current > float32(-1e29)
             else float32(-np.inf)
         )
+
+    if traversal_only:
+        return hierarchy_maximum
+
+    direct_bridge = None
+    if handoff:
+        @cuda.jit(device=True)
+        def direct_bridge(terrain, mips, levels, start, stop, step, radius, observer_z,
+                          resolution, pass_index, geometry, best):
+            if stop < start:
+                return best
+            r0, u0, u1, denominator, v0, v1, v2, x0, y0, ax, ay = geometry
+            count = int(math.ceil((stop - start) / step))
+            if count > 1024:
+                # Long unsupported fits occur on grazing edges. Retain
+                # hierarchy skipping on the direct path in that case.
+                zero = float32(0)
+                lo, hi = start*float32(.001), stop*float32(.001)
+                reached = cuda.local.array(1, dtype=float32)
+                best = hierarchy_maximum(
+                    zero, zero, zero, zero, zero, zero, zero, zero, zero, zero,
+                    lo, hi, lo, float32(1), zero, zero, terrain, mips, levels,
+                    observer_z, radius, resolution, pass_index, best, lo, hi,
+                    zero, zero, False, None, -1, True, reached, geometry,
+                )
+                if math.isnan(best):
+                    return best
+                x, y, norm = handoff_position(stop, r0, u0, u1, denominator, v0, v1, v2, x0, y0)
+                return max(best, direct_sample(terrain, x, y, norm, stop, ax, ay, observer_z, radius, r0))
+            for i in range(count + 1):
+                d = min(stop, start + float32(i)*step)
+                x, y, norm = handoff_position(d, r0, u0, u1, denominator, v0, v1, v2, x0, y0)
+                measured = direct_sample(terrain, x, y, norm, d, ax, ay, observer_z, radius, r0)
+                best = max(best, measured)
+            return best
 
     @cuda.jit(device=True)
     def interpolate_subpatch_segment(
@@ -1008,12 +1177,12 @@ def _build_kernels(cuda):
         for field in range(18):
             output[index, field] = segment[field]
 
-    @cuda_jit_cached(max_registers=_PRODUCTION_MAX_REGISTERS)
-    def subpatch_hierarchy_kernel(
+    @cuda.jit(device=True, inline=True)
+    def subpatch_hierarchy_impl(
         segments, primary_level0, primary_map, active_level0, active_mips,
         active_levels, active_map, active_projection, tile_column, tile_row,
         tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
-        output,
+        output, geometry, anchors, azimuths, handoffs, prefix_metres, range_limit,
     ):
         linear_index = cuda.grid(1)
         pixel_count = tile_width * tile_height
@@ -1032,6 +1201,13 @@ def _build_kernels(cuda):
             tile_column + column >= primary_level0.shape[1]
             or tile_row + row >= primary_level0.shape[0]
         ):
+            return
+        if candidate and (
+            tile_column + column == 0 or tile_row + row == 0
+            or tile_column + column == primary_level0.shape[1] - 1
+            or tile_row + row == primary_level0.shape[0] - 1
+        ):
+            # The exact direct-ray passes provide the whole perimeter horizon.
             return
         active_column_resolution = float32(math.sqrt(float32(
             float32(active_map[6] * active_map[6])
@@ -1132,13 +1308,132 @@ def _build_kernels(cuda):
             float32(active_column_resolution + active_row_resolution)
             * float32(0.5)
         )
+        if handoff:
+            initial = output[pixel, azimuth]
+            if math.isnan(initial) or initial >= float32(_CANDIDATE_FAILURE_BASE):
+                return
+            marker = _CANDIDATE_FAILURE_BASE + np.int64(pass_index) * (
+                _CANDIDATE_FAILURE_STRIDE * _CANDIDATE_FAILURE_UNIT
+            )
+            start = float32(1) if pass_index == 0 else handoffs[linear_index]
+            if not valid_elevation(observer_terrain) or start >= range_limit:
+                if pass_index + 1 < segments.shape[2]:
+                    handoffs[linear_index] = start
+                return
+            radius = active_projection[0]
+            r0 = radius + observer_z
+            ax, ay = anchors[pixel, 0], anchors[pixel, 1]
+            x0, y0 = geometry[pixel, 0], geometry[pixel, 1]
+            u0, u1, denominator = geometry[pixel, 2], geometry[pixel, 3], geometry[pixel, 4]
+            sin_az, cos_az = azimuths[azimuth, 0], azimuths[azimuth, 1]
+            v0 = sin_az*geometry[pixel, 5] + cos_az*geometry[pixel, 8]
+            v1 = sin_az*geometry[pixel, 6] + cos_az*geometry[pixel, 9]
+            v2 = sin_az*geometry[pixel, 7] + cos_az*geometry[pixel, 10]
+            direct = r0, u0, u1, denominator, v0, v1, v2, x0, y0, ax, ay
+            stop = exit_distance(start, range_limit, r0, u0, u1, denominator,
+                                 v0, v1, v2, x0, y0, -ax, -ay,
+                                 active_level0.shape[1]-ax, active_level0.shape[0]-ay)
+            if pass_index + 1 < segments.shape[2]:
+                handoffs[linear_index] = stop
+            if stop <= start:
+                return
+            # Both passes own their side of the boundary. The fitted origin
+            # remains separate from the physical sampling interval.
+            inner_end = max(start, stop - max(float32(.0001), stop*float32(1e-7)))
+            prefix_end = start
+            current = initial
+            if handoff_prefix and prefix_metres > start:
+                prefix_end = min(inner_end, prefix_metres)
+                current = direct_bridge(active_level0, active_mips, active_levels,
+                                        start, prefix_end, map_resolution*float32(.025), radius,
+                                        observer_z, map_resolution, pass_index, direct, current)
+                if math.isnan(current):
+                    output[pixel, azimuth] = float32(marker + _HANDOFF_PREFIX * _CANDIDATE_FAILURE_UNIT)
+                    return
+            bridge_step = map_resolution*float32(.25)
+            fit_start = max(prefix_end, s_start*float32(1000))
+            fit_stop = min(inner_end, s_end*float32(1000))
+            entry_steps = 0
+            while fit_start < fit_stop:
+                offset = fit_start*float32(.001) - s_start
+                x = evaluate(start_x, a1, a2, a3, a4, offset)
+                y = evaluate(start_y, b1, b2, b3, b4, offset)
+                if (float32(0) <= x < active_level0.shape[1]
+                        and float32(0) <= y < active_level0.shape[0]):
+                    break
+                entry_steps += 1
+                if entry_steps > 1024:
+                    fit_start = fit_stop
+                    break
+                fit_start += bridge_step
+            if fit_start >= fit_stop:
+                current = direct_bridge(active_level0, active_mips, active_levels,
+                                        prefix_end, inner_end, bridge_step, radius, observer_z,
+                                        map_resolution, pass_index, direct, current)
+                output[pixel, azimuth] = (float32(marker + _HANDOFF_ENTRY * _CANDIDATE_FAILURE_UNIT)
+                                          if math.isnan(current) else current)
+                return
+            if fit_start > prefix_end:
+                current = direct_bridge(active_level0, active_mips, active_levels,
+                                        prefix_end, fit_start, bridge_step, radius, observer_z,
+                                        map_resolution, pass_index, direct, current)
+                if math.isnan(current):
+                    output[pixel, azimuth] = float32(marker + _HANDOFF_ENTRY * _CANDIDATE_FAILURE_UNIT)
+                    return
+            reached = cuda.local.array(1, dtype=float32)
+            current = hierarchy_maximum(
+                    start_x, start_y, a1, a2, a3, a4, b1, b2, b3, b4,
+                    s_start, s_end, s_start_chord, chord_c1, chord_c2, chord_c3,
+                    active_level0, active_mips, active_levels, observer_z, radius, map_resolution,
+                    pass_index, current, fit_start*float32(.001), fit_stop*float32(.001),
+                    float32(0), float32(0), False, None, -1, True, reached,
+            )
+            if math.isnan(current):
+                output[pixel, azimuth] = float32(marker + _HANDOFF_FITTED * _CANDIDATE_FAILURE_UNIT)
+                return
+            trail = max(fit_start, reached[0]*float32(1000)-map_resolution)
+            current = direct_bridge(active_level0, active_mips, active_levels,
+                                    trail, inner_end, bridge_step, radius, observer_z,
+                                    map_resolution, pass_index, direct, current)
+            output[pixel, azimuth] = (float32(marker + _HANDOFF_TAIL * _CANDIDATE_FAILURE_UNIT)
+                                      if math.isnan(current) else current)
+            return
         output[pixel, azimuth] = hierarchy_maximum(
             start_x, start_y, a1, a2, a3, a4, b1, b2, b3, b4,
             s_start, s_end, s_start_chord, chord_c1, chord_c2, chord_c3,
             active_level0, active_mips, active_levels, observer_z,
             active_projection[0], map_resolution, pass_index,
-            output[pixel, azimuth],
+            output[pixel, azimuth], s_start, s_end,
         )
+
+    if handoff:
+        @cuda.jit(max_registers=_PRODUCTION_MAX_REGISTERS)
+        def subpatch_hierarchy_kernel(
+            segments, primary_level0, primary_map, active_level0, active_mips,
+            active_levels, active_map, active_projection, tile_column, tile_row,
+            tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+            output, geometry, anchors, azimuths, handoffs, prefix_metres, range_limit,
+        ):
+            subpatch_hierarchy_impl(
+                segments, primary_level0, primary_map, active_level0, active_mips,
+                active_levels, active_map, active_projection, tile_column, tile_row,
+                tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+                output, geometry, anchors, azimuths, handoffs, prefix_metres, range_limit,
+            )
+    else:
+        @cuda_jit_cached(max_registers=_PRODUCTION_MAX_REGISTERS)
+        def subpatch_hierarchy_kernel(
+            segments, primary_level0, primary_map, active_level0, active_mips,
+            active_levels, active_map, active_projection, tile_column, tile_row,
+            tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+            output,
+        ):
+            subpatch_hierarchy_impl(
+                segments, primary_level0, primary_map, active_level0, active_mips,
+                active_levels, active_map, active_projection, tile_column, tile_row,
+                tile_width, tile_height, subpatch_size, pass_index, observer_elevation,
+                output, None, None, None, None, float32(0), float32(0),
+            )
 
     return (
         mapping_kernel, helper_kernel, fixed_step_kernel, adaptive_kernel,
@@ -1259,6 +1554,19 @@ class CudaSession:
             self._production_pyramids = host_pyramids
             self._production_device_pyramids = device_pyramids
             return device_pyramids
+
+    def _seed_production_output(self, slot, device_pyramids, tile_column, tile_row,
+                                tile_width, tile_height, azimuth_count, observer_elevation_m):
+        """Extension point for the private candidate benchmark."""
+
+    def _launch_production_pass(self, slot, blocks, threads, pass_index, arguments):
+        if slot.stream is None:
+            self._subpatch_hierarchy_kernel[blocks, threads](*arguments)
+        else:
+            self._subpatch_hierarchy_kernel[blocks, threads, slot.stream](*arguments)
+
+    def _record_production_passes(self, slot, tile_column, tile_row, pass_times):
+        """Extension point for benchmark-specific pass measurements."""
 
     def build_max_pyramid(self, dem):
         """Build the production factor-four max pyramid on this CUDA device."""
@@ -1488,13 +1796,15 @@ class CudaSession:
             else:
                 slot.device_output.copy_to_device(slot.output_reset, stream=stream)
             output_reset_seconds = time.perf_counter() - reset_started
+            kernel_started = time.perf_counter()
+            self._seed_production_output(slot, device_pyramids, tile_column, tile_row,
+                                         tile_width, tile_height, segments.shape[0], observer_elevation_m)
             threads = _PRODUCTION_THREADS
             total_threads = pixel_count * segments.shape[0]
             blocks = (total_threads + threads - 1) // threads
             events = [
                 self._cuda.event(timing=True) for _ in range(len(pyramids) + 1)
             ]
-            kernel_started = time.perf_counter()
             if stream is None:
                 events[0].record()
             else:
@@ -1521,12 +1831,7 @@ class CudaSession:
                     np.int32(pass_index), np.float32(observer_elevation_m),
                     slot.device_output,
                 )
-                if stream is None:
-                    self._subpatch_hierarchy_kernel[blocks, threads](*arguments)
-                else:
-                    self._subpatch_hierarchy_kernel[blocks, threads, stream](
-                        *arguments
-                    )
+                self._launch_production_pass(slot, blocks, threads, pass_index, arguments)
                 if stream is None:
                     events[pass_index + 1].record()
                 else:
@@ -1546,6 +1851,7 @@ class CudaSession:
                 events[index].elapsed_time(events[index + 1]) / 1000.0
                 for index in range(len(pyramids))
             ]
+            self._record_production_passes(slot, tile_column, tile_row, pass_kernel_seconds)
             copy_started = time.perf_counter()
             if stream is None:
                 host_output = slot.device_output.copy_to_host()

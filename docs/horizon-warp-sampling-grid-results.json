@@ -1,0 +1,651 @@
+{
+  "before": {
+    "stage": "before warp grid measure",
+    "device": {
+      "index": "0",
+      "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "utilization.gpu": "0",
+      "power.draw": "27.66",
+      "pstate": "P5"
+    },
+    "compute_pids": []
+  },
+  "smoke": {
+    "rays": 32,
+    "policies": [
+      "adaptive_per_ray",
+      "adaptive_shared",
+      "one_pixel_per_ray",
+      "one_pixel_shared",
+      "half_pixel_per_ray",
+      "half_pixel_shared"
+    ],
+    "grid_and_ridges_checked": true
+  },
+  "rays": 24576,
+  "warps": 768,
+  "excluded_groups": [],
+  "dense_reference_rays": 3072,
+  "dense_reference_halving_max_deg": 0.014425817666221974,
+  "trace_depth": 128,
+  "launches_per_timing": 4,
+  "methods": {
+    "adaptive_per_ray": {
+      "mean_abs_error_deg": 0.0027686563401491293,
+      "max_abs_error_deg": 0.2700506917827994,
+      "rays_with_error_over_0_05_deg": 44,
+      "rays_changed_over_0_05_deg": 0,
+      "max_change_deg": 0.0,
+      "times_ms": [
+        3.4793360233306885,
+        3.469248056411743,
+        4.020567893981934,
+        4.066720008850098,
+        3.505671977996826,
+        4.05291223526001,
+        3.4880080223083496,
+        4.006328105926514,
+        4.005263805389404,
+        4.034823894500732,
+        3.4838480949401855,
+        3.5100960731506348
+      ],
+      "median_ms": 3.7576799392700195,
+      "paired_ratio_to_adaptive_per_ray": 1.0,
+      "trace": [
+        {
+          "iterations": [
+            1,
+            1
+          ],
+          "full_warp_iterations": 768,
+          "mean_first_bound_sectors": 4.4140625,
+          "median_range_spread_m": 523.529052734375,
+          "fraction_within_one_pixel": 0.3229166666666667
+        },
+        {
+          "iterations": [
+            2,
+            8
+          ],
+          "full_warp_iterations": 5376,
+          "mean_first_bound_sectors": 4.946242559523809,
+          "median_range_spread_m": 715.2445678710938,
+          "fraction_within_one_pixel": 0.08947172619047619
+        },
+        {
+          "iterations": [
+            9,
+            32
+          ],
+          "full_warp_iterations": 18432,
+          "mean_first_bound_sectors": 5.521267361111111,
+          "median_range_spread_m": 1006.9566650390625,
+          "fraction_within_one_pixel": 0.009331597222222222
+        },
+        {
+          "iterations": [
+            33,
+            64
+          ],
+          "full_warp_iterations": 24576,
+          "mean_first_bound_sectors": 5.898722330729167,
+          "median_range_spread_m": 1476.0894775390625,
+          "fraction_within_one_pixel": 0.0008138020833333334
+        },
+        {
+          "iterations": [
+            65,
+            128
+          ],
+          "full_warp_iterations": 49152,
+          "mean_first_bound_sectors": 6.30755615234375,
+          "median_range_spread_m": 1839.796630859375,
+          "fraction_within_one_pixel": 0.0
+        }
+      ],
+      "work": {
+        "iterations": 30950759,
+        "bilinear_lookups": 665165,
+        "culled_blocks": 30284888,
+        "height_bound_queries": 31114726
+      }
+    },
+    "adaptive_shared": {
+      "mean_abs_error_deg": 0.003032345473683442,
+      "max_abs_error_deg": 0.3571569575245803,
+      "rays_with_error_over_0_05_deg": 49,
+      "rays_changed_over_0_05_deg": 39,
+      "max_change_deg": 0.34971026607635025,
+      "times_ms": [
+        3.404576063156128,
+        3.4215199947357178,
+        3.4194159507751465,
+        3.461280107498169,
+        3.968183994293213,
+        3.455471992492676,
+        3.999079942703247,
+        3.4297521114349365,
+        3.4559359550476074,
+        3.976912021636963,
+        4.039463996887207,
+        3.9596879482269287
+      ],
+      "median_ms": 3.458608031272888,
+      "paired_ratio_to_adaptive_per_ray": 0.9820800709499897,
+      "trace": [
+        {
+          "iterations": [
+            1,
+            1
+          ],
+          "full_warp_iterations": 768,
+          "mean_first_bound_sectors": 1.5286458333333333,
+          "median_range_spread_m": 0.0,
+          "fraction_within_one_pixel": 1.0
+        },
+        {
+          "iterations": [
+            2,
+            8
+          ],
+          "full_warp_iterations": 5376,
+          "mean_first_bound_sectors": 2.204985119047619,
+          "median_range_spread_m": 260.10400390625,
+          "fraction_within_one_pixel": 0.26078869047619047
+        },
+        {
+          "iterations": [
+            9,
+            32
+          ],
+          "full_warp_iterations": 18432,
+          "mean_first_bound_sectors": 3.033908420138889,
+          "median_range_spread_m": 606.2720947265625,
+          "fraction_within_one_pixel": 0.07047526041666667
+        },
+        {
+          "iterations": [
+            33,
+            64
+          ],
+          "full_warp_iterations": 24576,
+          "mean_first_bound_sectors": 3.8099365234375,
+          "median_range_spread_m": 951.3092041015625,
+          "fraction_within_one_pixel": 0.029459635416666668
+        },
+        {
+          "iterations": [
+            65,
+            128
+          ],
+          "full_warp_iterations": 49152,
+          "mean_first_bound_sectors": 4.636311848958333,
+          "median_range_spread_m": 1283.416748046875,
+          "fraction_within_one_pixel": 0.00946044921875
+        }
+      ],
+      "work": {
+        "iterations": 30968136,
+        "bilinear_lookups": 659232,
+        "culled_blocks": 30308198,
+        "height_bound_queries": 31132759
+      },
+      "paired_ratio_to_own_per_ray": 0.9820800709499897
+    },
+    "one_pixel_per_ray": {
+      "mean_abs_error_deg": 0.0038154771066435597,
+      "max_abs_error_deg": 0.37728715109502886,
+      "rays_with_error_over_0_05_deg": 60,
+      "rays_changed_over_0_05_deg": 243,
+      "max_change_deg": 0.3698404596467988,
+      "times_ms": [
+        3.0868079662323,
+        3.106368064880371,
+        3.097071886062622,
+        3.675487995147705,
+        3.6559839248657227,
+        3.6395199298858643,
+        3.09987211227417,
+        3.563767910003662,
+        3.6410000324249268,
+        3.1385838985443115,
+        3.1386160850524902,
+        3.070319890975952
+      ],
+      "median_ms": 3.138599991798401,
+      "paired_ratio_to_adaptive_per_ray": 0.8924678385752332,
+      "trace": [
+        {
+          "iterations": [
+            1,
+            1
+          ],
+          "full_warp_iterations": 768,
+          "mean_first_bound_sectors": 4.4140625,
+          "median_range_spread_m": 523.529052734375,
+          "fraction_within_one_pixel": 0.3229166666666667
+        },
+        {
+          "iterations": [
+            2,
+            8
+          ],
+          "full_warp_iterations": 5376,
+          "mean_first_bound_sectors": 4.855654761904762,
+          "median_range_spread_m": 746.9844970703125,
+          "fraction_within_one_pixel": 0.12295386904761904
+        },
+        {
+          "iterations": [
+            9,
+            32
+          ],
+          "full_warp_iterations": 18432,
+          "mean_first_bound_sectors": 5.431586371527778,
+          "median_range_spread_m": 1163.4864501953125,
+          "fraction_within_one_pixel": 0.04861111111111111
+        },
+        {
+          "iterations": [
+            33,
+            64
+          ],
+          "full_warp_iterations": 24576,
+          "mean_first_bound_sectors": 6.0888671875,
+          "median_range_spread_m": 1571.533203125,
+          "fraction_within_one_pixel": 0.033203125
+        },
+        {
+          "iterations": [
+            65,
+            128
+          ],
+          "full_warp_iterations": 49152,
+          "mean_first_bound_sectors": 6.856689453125,
+          "median_range_spread_m": 1971.232421875,
+          "fraction_within_one_pixel": 0.027669270833333332
+        }
+      ],
+      "work": {
+        "iterations": 23817289,
+        "bilinear_lookups": 629522,
+        "culled_blocks": 23187767,
+        "height_bound_queries": 23963604
+      }
+    },
+    "one_pixel_shared": {
+      "mean_abs_error_deg": 0.003452405908047579,
+      "max_abs_error_deg": 0.28402825942070464,
+      "rays_with_error_over_0_05_deg": 51,
+      "rays_changed_over_0_05_deg": 222,
+      "max_change_deg": 0.32029974595643296,
+      "times_ms": [
+        3.0721120834350586,
+        3.0707359313964844,
+        3.070847988128662,
+        3.10971999168396,
+        3.1074318885803223,
+        3.107896089553833,
+        3.1129839420318604,
+        3.105015993118286,
+        3.1007039546966553,
+        3.6528480052948,
+        3.6069440841674805,
+        3.603231906890869
+      ],
+      "median_ms": 3.1076639890670776,
+      "paired_ratio_to_adaptive_per_ray": 0.8840447052110865,
+      "trace": [
+        {
+          "iterations": [
+            1,
+            1
+          ],
+          "full_warp_iterations": 768,
+          "mean_first_bound_sectors": 1.5286458333333333,
+          "median_range_spread_m": 0.0,
+          "fraction_within_one_pixel": 1.0
+        },
+        {
+          "iterations": [
+            2,
+            8
+          ],
+          "full_warp_iterations": 5376,
+          "mean_first_bound_sectors": 2.0052083333333335,
+          "median_range_spread_m": 118.00003051757812,
+          "fraction_within_one_pixel": 0.5141369047619048
+        },
+        {
+          "iterations": [
+            9,
+            32
+          ],
+          "full_warp_iterations": 18432,
+          "mean_first_bound_sectors": 2.7830403645833335,
+          "median_range_spread_m": 472.0001220703125,
+          "fraction_within_one_pixel": 0.2908528645833333
+        },
+        {
+          "iterations": [
+            33,
+            64
+          ],
+          "full_warp_iterations": 24576,
+          "mean_first_bound_sectors": 3.5523274739583335,
+          "median_range_spread_m": 826.000244140625,
+          "fraction_within_one_pixel": 0.1822509765625
+        },
+        {
+          "iterations": [
+            65,
+            128
+          ],
+          "full_warp_iterations": 49152,
+          "mean_first_bound_sectors": 4.530659993489583,
+          "median_range_spread_m": 1298.0003662109375,
+          "fraction_within_one_pixel": 0.12961832682291666
+        }
+      ],
+      "work": {
+        "iterations": 23830258,
+        "bilinear_lookups": 628999,
+        "culled_blocks": 23201258,
+        "height_bound_queries": 23977097
+      },
+      "paired_ratio_to_own_per_ray": 0.9900310034350851
+    },
+    "half_pixel_per_ray": {
+      "mean_abs_error_deg": 0.001325330330685084,
+      "max_abs_error_deg": 0.0922115025869541,
+      "rays_with_error_over_0_05_deg": 12,
+      "rays_changed_over_0_05_deg": 192,
+      "max_change_deg": 0.2910127726685108,
+      "times_ms": [
+        3.8703598976135254,
+        3.8636560440063477,
+        3.9020559787750244,
+        4.4319281578063965,
+        4.444575786590576,
+        4.412911891937256,
+        4.439328193664551,
+        4.406199932098389,
+        4.432839870452881,
+        4.422872066497803,
+        3.896944046020508,
+        4.452784061431885
+      ],
+      "median_ms": 4.417891979217529,
+      "paired_ratio_to_adaptive_per_ray": 1.109569079412057,
+      "trace": [
+        {
+          "iterations": [
+            1,
+            1
+          ],
+          "full_warp_iterations": 768,
+          "mean_first_bound_sectors": 4.4140625,
+          "median_range_spread_m": 523.529052734375,
+          "fraction_within_one_pixel": 0.3229166666666667
+        },
+        {
+          "iterations": [
+            2,
+            8
+          ],
+          "full_warp_iterations": 5376,
+          "mean_first_bound_sectors": 5.108444940476191,
+          "median_range_spread_m": 797.5475463867188,
+          "fraction_within_one_pixel": 0.06584821428571429
+        },
+        {
+          "iterations": [
+            9,
+            32
+          ],
+          "full_warp_iterations": 18432,
+          "mean_first_bound_sectors": 6.19189453125,
+          "median_range_spread_m": 1416.015625,
+          "fraction_within_one_pixel": 0.001247829861111111
+        },
+        {
+          "iterations": [
+            33,
+            64
+          ],
+          "full_warp_iterations": 24576,
+          "mean_first_bound_sectors": 7.373453776041667,
+          "median_range_spread_m": 2099.92138671875,
+          "fraction_within_one_pixel": 0.0
+        },
+        {
+          "iterations": [
+            65,
+            128
+          ],
+          "full_warp_iterations": 49152,
+          "mean_first_bound_sectors": 8.425191243489584,
+          "median_range_spread_m": 3009.102294921875,
+          "fraction_within_one_pixel": 0.0
+        }
+      ],
+      "work": {
+        "iterations": 26525019,
+        "bilinear_lookups": 1252558,
+        "culled_blocks": 25272460,
+        "height_bound_queries": 26796292
+      }
+    },
+    "half_pixel_shared": {
+      "mean_abs_error_deg": 0.0012366287487466695,
+      "max_abs_error_deg": 0.12382499453186568,
+      "rays_with_error_over_0_05_deg": 15,
+      "rays_changed_over_0_05_deg": 198,
+      "max_change_deg": 0.24984008326996587,
+      "times_ms": [
+        3.815119981765747,
+        3.8165600299835205,
+        4.452415943145752,
+        3.822887897491455,
+        4.397280216217041,
+        3.858880043029785,
+        4.35149621963501,
+        3.8184399604797363,
+        3.845968008041382,
+        3.8293440341949463,
+        4.391551971435547,
+        4.387176036834717
+      ],
+      "median_ms": 3.8524240255355835,
+      "paired_ratio_to_adaptive_per_ray": 1.0983098283592219,
+      "trace": [
+        {
+          "iterations": [
+            1,
+            1
+          ],
+          "full_warp_iterations": 768,
+          "mean_first_bound_sectors": 1.5286458333333333,
+          "median_range_spread_m": 0.0,
+          "fraction_within_one_pixel": 1.0
+        },
+        {
+          "iterations": [
+            2,
+            8
+          ],
+          "full_warp_iterations": 5376,
+          "mean_first_bound_sectors": 2.480654761904762,
+          "median_range_spread_m": 354.0000915527344,
+          "fraction_within_one_pixel": 0.2300967261904762
+        },
+        {
+          "iterations": [
+            9,
+            32
+          ],
+          "full_warp_iterations": 18432,
+          "mean_first_bound_sectors": 3.950900607638889,
+          "median_range_spread_m": 1003.0,
+          "fraction_within_one_pixel": 0.036783854166666664
+        },
+        {
+          "iterations": [
+            33,
+            64
+          ],
+          "full_warp_iterations": 24576,
+          "mean_first_bound_sectors": 5.346110026041667,
+          "median_range_spread_m": 1652.0,
+          "fraction_within_one_pixel": 0.006266276041666667
+        },
+        {
+          "iterations": [
+            65,
+            128
+          ],
+          "full_warp_iterations": 49152,
+          "mean_first_bound_sectors": 6.687235514322917,
+          "median_range_spread_m": 2360.00048828125,
+          "fraction_within_one_pixel": 0.0
+        }
+      ],
+      "work": {
+        "iterations": 26539787,
+        "bilinear_lookups": 1247832,
+        "culled_blocks": 25291953,
+        "height_bound_queries": 26812138
+      },
+      "paired_ratio_to_own_per_ray": 0.9827404360459777
+    }
+  },
+  "after": {
+    "stage": "after warp grid measure",
+    "device": {
+      "index": "0",
+      "uuid": "GPU-af0214a8-2b36-e02e-5c5d-cacb95f862c3",
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "utilization.gpu": "2",
+      "power.draw": "27.22",
+      "pstate": "P0"
+    },
+    "compute_pids": [
+      "345392"
+    ]
+  },
+  "screening_timing": {
+    "adaptive_per_ray": {
+      "times_ms": [
+        3.4807519912719727,
+        3.4665040969848633,
+        3.4652559757232666,
+        3.464024066925049,
+        3.4676239490509033,
+        3.4678640365600586,
+        3.4628400802612305,
+        3.4629600048065186,
+        3.4624879360198975,
+        3.4648959636688232,
+        3.4620959758758545,
+        3.5036959648132324
+      ],
+      "median_ms": 3.465075969696045,
+      "paired_ratio_to_adaptive_per_ray": 1.0
+    },
+    "adaptive_shared": {
+      "times_ms": [
+        3.4121921062469482,
+        3.412992000579834,
+        3.411600112915039,
+        3.4304559230804443,
+        3.415623903274536,
+        3.4164719581604004,
+        3.4124960899353027,
+        3.4055678844451904,
+        3.4109039306640625,
+        3.4065840244293213,
+        3.4084079265594482,
+        3.4084160327911377
+      ],
+      "median_ms": 3.4118961095809937,
+      "paired_ratio_to_adaptive_per_ray": 0.9845395704049198,
+      "paired_ratio_to_own_per_ray": 0.9845395704049198
+    },
+    "one_pixel_per_ray": {
+      "times_ms": [
+        3.0942800045013428,
+        3.0907680988311768,
+        3.0891520977020264,
+        3.131920099258423,
+        3.0976080894470215,
+        3.3760159015655518,
+        3.0905039310455322,
+        3.0689198970794678,
+        3.0917201042175293,
+        3.0853359699249268,
+        3.0847439765930176,
+        3.1199679374694824
+      ],
+      "median_ms": 3.091244101524353,
+      "paired_ratio_to_adaptive_per_ray": 0.8915369316156314
+    },
+    "one_pixel_shared": {
+      "times_ms": [
+        3.063999891281128,
+        3.15775990486145,
+        3.0657119750976562,
+        3.0640079975128174,
+        3.1032159328460693,
+        3.1009440422058105,
+        3.5938639640808105,
+        3.057904005050659,
+        3.058903932571411,
+        3.056328058242798,
+        3.0559439659118652,
+        3.0566799640655518
+      ],
+      "median_ms": 3.0640039443969727,
+      "paired_ratio_to_adaptive_per_ray": 0.8839818795774628,
+      "paired_ratio_to_own_per_ray": 0.990630931292741
+    },
+    "half_pixel_per_ray": {
+      "times_ms": [
+        3.854127883911133,
+        3.8954880237579346,
+        3.852816104888916,
+        3.8542559146881104,
+        3.890671968460083,
+        3.849695920944214,
+        3.8492720127105713,
+        3.8492400646209717,
+        3.8537120819091797,
+        3.8462319374084473,
+        3.841536045074463,
+        3.8434879779815674
+      ],
+      "median_ms": 3.851256012916565,
+      "paired_ratio_to_adaptive_per_ray": 1.1115700692532604
+    },
+    "half_pixel_shared": {
+      "times_ms": [
+        3.809528112411499,
+        3.8033359050750732,
+        3.8062400817871094,
+        3.8112640380859375,
+        3.8035359382629395,
+        3.803623914718628,
+        3.807215929031372,
+        3.8039920330047607,
+        3.810256004333496,
+        3.8057119846343994,
+        3.803152084350586,
+        3.8337759971618652
+      ],
+      "median_ms": 3.8059760332107544,
+      "paired_ratio_to_adaptive_per_ray": 1.0983816987131425,
+      "paired_ratio_to_own_per_ray": 0.9885758152705437
+    }
+  }
+}

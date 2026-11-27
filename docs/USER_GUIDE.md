@@ -646,8 +646,10 @@ protects an existing completed output until replacement publication.
 
 Horizon generation is CUDA-only and therefore has no `backend` argument. The
 first DEM supplies the output grid; later DEMs extend the terrain coverage in
-the order supplied. Each DEM continues a ray where the previous DEM's coverage
-ended, so the DEMs may differ in extent, resolution and projection, but all
+the order supplied. In a multi-DEM run, each ray continues at its own
+coverage boundary through successive DEMs. The marcher uses the last row or
+column's nearest post when a complete bilinear neighborhood is unavailable.
+DEMs may differ in extent, resolution and projection, but all
 must share one reference sphere radius; otherwise the call raises
 `ls.GridError` with code `horizon_dem_radius_mismatch`. Lunarscout cannot
 check that the DEMs' elevations use the same vertical datum beyond that
@@ -678,8 +680,10 @@ horizons = scenario.generate_horizons(
 )
 ```
 
-Valid existing tiles are structurally checked and skipped by default.
-`overwrite=True` regenerates all tiles. `skip_failed_patches=True` records a
+By default, generation skips tiles found in the existing file inventory.
+`overwrite=True` regenerates all tiles, including legacy compressed tiles
+whose horizons need to be regenerated to recover clipped jumps.
+`skip_failed_patches=True` records a
 patch whose own calculation fails, finishes the remaining patches, and then
 raises `ls.HorizonGenerationError` with code `horizon_patches_failed` listing
 the failed patches; CUDA faults, cancellation and storage errors still stop
@@ -954,26 +958,36 @@ in little-endian ``float32`` with no header.  Total size: exactly
 ``128 × 128 × 1,440 × 4 = 94,371,840`` bytes.
 
 **Compressed ``.cbin`` format.**  Each pixel's 1,440-sample horizon is encoded
-independently as a variable-length byte block.  The file consists of one
-unsigned 16-bit little-endian length prefix per block, followed by the block's
-encoded bytes.  There is no file header or trailer.
+independently as a variable-length byte block. New files start with the
+four ASCII bytes ``LCBN``, the unsigned 16-bit little-endian version ``3``,
+and the unsigned 16-bit little-endian header length ``520``. The remaining
+512 header bytes hold 128 unsigned 32-bit little-endian offsets from the
+start of the file, one per tile row. Each offset points to the length prefix
+of that row's first pixel. Every block has an unsigned 16-bit little-endian
+length followed by its encoded bytes.
+
+LunarScout also reads v2 files, which have an eight-byte header and no row
+index. It recognizes headerless v1 files by the standard tile filename and
+an in-range first block length. Both formats use sequential lookup for
+single-pixel reads.
 
 The compression scheme quantises ``float32`` degrees to a signed 16-bit
 integer: ``quantised = round(saturate(horizon, -50.0, 50.0) × 32767 / 50.0)``.
 The first sample is stored as a signed 16-bit big-endian value.  Subsequent
 samples use a variable-length signed delta:
 
-- If the delta fits in 7 signed bits (−64 to 63) it occupies one byte.
-- Otherwise it occupies two bytes in big-endian with the high bit of the
-  first byte set.
+- Deltas from −64 to +62 use one byte.
+- Other deltas from −16,384 to +16,383 use two bytes in big-endian with
+  the high bit of the first byte set.
+- Larger jumps use the byte ``0x3F`` followed by the new absolute angle as
+  a signed 16-bit big-endian value. The next delta is relative to that angle.
 
-The maximum block length is ``2 × 1,440`` bytes.
+The maximum block length in versions 2 and 3 is ``2 + 3 × 1,439 = 4,319`` bytes.
 
-The complete file is ``2 × 128 × 128`` length-prefix bytes followed by a
-variable number of block payloads.  Readers decode block-by-block and
-validate that exactly 1,440 samples are produced from each block.  A valid
-tile is the only proof of completion; structural validation rejects
-truncated blocks and out-of-range lengths.
+A valid tile contains exactly ``128 × 128`` length-prefixed blocks after
+the header. Tile validation checks every block for exactly 1,440 samples
+and rejects incorrect row offsets, truncated values, unsupported versions
+and trailing bytes.
 
 The generator combines an ordered list of DEMs cumulatively: the horizon from
 an earlier DEM participates in hierarchy culling for later DEMs.
@@ -1035,10 +1049,10 @@ Other known sampling limits:
 - Each pixel's horizon is sampled along 1,440 rays, 0.25 degrees apart. Rays
   are 87 m apart at 20 km and 436 m apart at 100 km, so a narrow ridge or
   peak can fall between rays.
-- A ray stops once it reaches the last row or column of a DEM, so terrain
-  within the outermost cell is undersampled (a 200 m wall in the last
-  column of a 300-column DEM read 42.2 degrees instead of 46.9). Where this
-  matters, supply an outer DEM that extends past the primary DEM.
+- When a fitted ray samples the last row or column of a DEM, it reads the
+  elevation at the nearest post directly. This lets inward rays continue
+  from an edge post. The pass stops when the ray leaves the array. To cover
+  terrain beyond the primary DEM, supply an outer DEM.
 - Compressed `.cbin` tiles store horizons as 16-bit integers spanning -50 to
   +50 degrees, so a horizon steeper than +50 degrees is stored as +50 and an
   unobstructed direction as -50. Near the poles the Sun never rises high

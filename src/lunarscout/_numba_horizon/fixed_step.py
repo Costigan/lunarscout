@@ -54,8 +54,8 @@ def traverse_level0_fixed_step(
         if (
             not np.isfinite(pixel_x) or not np.isfinite(pixel_y)
             or pixel_x < 0 or pixel_y < 0
-            or pixel_x >= elevation_m.shape[1] - 1
-            or pixel_y >= elevation_m.shape[0] - 1
+            or pixel_x >= elevation_m.shape[1]
+            or pixel_y >= elevation_m.shape[0]
         ):
             break
         planar_x = (pixel_x - segment[0]) * np.float32(map_resolution_m)
@@ -112,8 +112,8 @@ def traverse_level0_adaptive(
         if (
             not np.isfinite(pixel_x) or not np.isfinite(pixel_y)
             or pixel_x < 0 or pixel_y < 0
-            or pixel_x >= elevation_m.shape[1] - 1
-            or pixel_y >= elevation_m.shape[0] - 1
+            or pixel_x >= elevation_m.shape[1]
+            or pixel_y >= elevation_m.shape[0]
         ):
             break
         planar_x = (pixel_x - segment[0]) * np.float32(map_resolution_m)

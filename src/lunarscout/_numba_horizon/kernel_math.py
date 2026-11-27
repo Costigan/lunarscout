@@ -73,10 +73,14 @@ def evaluate_planar_chord(segment: npt.ArrayLike, planar_m: float) -> np.float32
 
 
 def sample_bilinear(elevation: npt.NDArray[np.float32], column: float, row: float) -> np.float32:
-    column = float(np.clip(column, 0.0, elevation.shape[1] - 1.0001))
-    row = float(np.clip(row, 0.0, elevation.shape[0] - 1.0001))
+    height, width = elevation.shape
+    if not (0.0 <= column < width and 0.0 <= row < height):
+        return INVALID_ELEVATION_M
     x0, y0 = int(np.floor(column)), int(np.floor(row))
-    x1, y1 = min(x0 + 1, elevation.shape[1] - 1), min(y0 + 1, elevation.shape[0] - 1)
+    if x0 == width - 1 or y0 == height - 1:
+        value = elevation[min(int(row + 0.5), height - 1), min(int(column + 0.5), width - 1)]
+        return value if is_valid_elevation(float(value)) else INVALID_ELEVATION_M
+    x1, y1 = x0 + 1, y0 + 1
     values = (
         elevation[y0, x0], elevation[y0, x1],
         elevation[y1, x0], elevation[y1, x1],

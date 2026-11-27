@@ -396,6 +396,25 @@ def _write_polar_dem(
     return ls.write_geotiff(path, elevation.astype(np.float32), georef)
 
 
+@pytest.mark.skipif(
+    os.environ.get("LUNARSCOUT_REQUIRE_NUMBA_CUDA") != "1",
+    reason="set LUNARSCOUT_REQUIRE_NUMBA_CUDA=1 for the explicit real-GPU probe",
+)
+def test_public_nested_horizons_pass_the_per_observer_boundary(tmp_path: Path):
+    primary = _write_polar_dem(tmp_path / "inner.tif", np.zeros((11, 11)),
+                               origin_x=72000, origin_y=25000)
+    middle = _write_polar_dem(tmp_path / "middle.tif", np.full((30, 30), 2.),
+                              origin_x=71800, origin_y=25200)
+    outer = _write_polar_dem(tmp_path / "outer.tif", np.full((80, 80), 32.),
+                             origin_x=71200, origin_y=25800)
+    directory = ls.generate_horizons(tmp_path / "horizons", [primary, middle, outer], compress=False)
+    tile = read_horizon_tile(HorizonTileStore(directory).find_existing_path(0, 0, 0))
+    # North from the two positions exits the middle at about 211 and 233 m.
+    # The outer terrain starts there, so this tests the complete handoff chain.
+    assert tile[5, 10, 0] == pytest.approx(np.degrees(np.arctan(32 / 211.445)), abs=.04)
+    assert tile[5, 9, 0] == pytest.approx(np.degrees(np.arctan(32 / 232.59)), abs=.04)
+
+
 def test_pole_patch_selection_covers_patches_near_the_pole(tmp_path: Path) -> None:
     from lunarscout._numba_horizon.pipeline import enumerate_patches
     from lunarscout.products import _load_dem
