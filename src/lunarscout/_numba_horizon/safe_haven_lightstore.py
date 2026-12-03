@@ -190,7 +190,7 @@ def light_patch_planes(
     patch_column: int,
     sun_vectors_m: npt.ArrayLike,
     earth_vectors_m: npt.ArrayLike,
-    settings: LightStoreSettings = LightStoreSettings(),
+    settings: LightStoreSettings | None = None,
 ) -> npt.NDArray[np.uint64]:
     """The three packed planes of one patch for the given Sun and Earth vectors.
 
@@ -199,6 +199,8 @@ def light_patch_planes(
     route); the vectors are Moon-ME, one row per step. Pixels outside the DEM stay clear in every
     plane.
     """
+    if settings is None:
+        settings = LightStoreSettings()
     sun, earth = checked_vectors(sun_vectors_m, earth_vectors_m)
     tile_y, tile_x, valid_height, valid_width = patch_geometry(dem, patch_row, patch_column)
     if hasattr(session, "light_patch_planes"):

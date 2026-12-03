@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+import subprocess
 import sys
 import tomllib
 
@@ -17,6 +18,23 @@ import lunarscout as ls
 
 _TIMES = [datetime(2027, 1, 1, tzinfo=timezone.utc)]
 _POINT = ls.LonLat(0.0, -89.5)
+
+
+def test_horizon_worker_imports_without_lightstore_extra() -> None:
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys; sys.modules['zstandard'] = None;"
+            "from lunarscout._numba_horizon.worker import main;"
+            "main(['--help'])",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "usage:" in result.stdout
 
 
 @pytest.mark.parametrize(

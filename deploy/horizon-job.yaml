@@ -65,7 +65,7 @@ spec:
       terminationGracePeriodSeconds: 120
       containers:
         - name: worker
-          image: gitlab-registry.nrp-nautilus.io/costigan/lunarscout-worker:cdccc11   # EDIT (image tag)
+          image: gitlab-registry.nrp-nautilus.io/costigan/lunarscout-worker:1fcede4-nrp   # EDIT (image tag)
           command: ["lunarscout-horizon-worker"]
           envFrom:
             - configMapRef:
